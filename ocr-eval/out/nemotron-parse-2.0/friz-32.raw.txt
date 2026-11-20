@@ -1,0 +1,46 @@
+<x_0.2979><y_0.1625>_CONSIDERATIONS AS TO THE FORM OF DAMS_ 17<x_0.7305><y_0.1742><class_Page-header>
+
+<x_0.248><y_0.1898>natural level of the bank and is joined to the high ground by
+an earth embankment or wall.<x_0.7314><y_0.2195><class_Text>
+
+<x_0.249><y_0.2258>A dam therefore must, in general, have these several parts:
+(1) a body called the overflow, rollway, or spillway; (2) a
+water-tight skin or diaphragm; (3) a water-tight connection
+with the bed and banks; (4) an apron; (5) abutments.<x_0.7314><y_0.293><class_Text>
+
+<x_0.25><y_0.2961>The cross-section of the dam is governed, first, by the
+necessity of opposing a sufficient resistance to the pressure of
+the water. This is determined by a simple computation in
+which the principle to be observed is: That the moment of the
+forces tending to overturn the dam must be less than the
+moment of the forces tending to resist overturning. Of course
+these rigorous principles of statics apply but imperfectly to this
+case, and the results are of but limited value. The method
+assumes an unyielding foundation, which is true only of rock.
+It ignores the strength which the dam derives from its connec-
+tion with abutments natural or artificial, and it assumes the
+impossibility of one layer of the dam yielding with reference to
+another. Still it is an aid to a correct comprehension of the
+problem.<x_0.7344><y_0.5398><class_Text>
+
+<x_0.251><y_0.543>Let Fig. 4 represent a dam sustaining the pressure of water.
+Consider one foot in length of such a dam. Let H represent<x_0.7324><y_0.575><class_Text>
+
+<x_0.251><y_0.5781>the height of the dam, h the
+greatest height of water to be
+expected, in floods, above the
+top. The weight of a cubic foot
+of water varies somewhat with
+the temperature, the maximum
+being 62.4 pounds. For conven-
+ience of calculation we take it at
+16 cubic feet to the 1000 pounds,
+being 62.5 pounds per cubic foot.
+The pressure against the face of
+the dam is<x_0.5059><y_0.7844><class_Text>
+
+<x_0.5176><y_0.5852><x_0.7266><y_0.7789><class_Picture>
+
+<x_0.6006><y_0.7867>FIG. 4.<x_0.6445><y_0.7969><class_Caption>
+
+<x_0.4316><y_0.7961>\(\text{6}2.5H\left(\frac{H}{2}+k\right).\)<x_0.5527><y_0.825><class_Formula>

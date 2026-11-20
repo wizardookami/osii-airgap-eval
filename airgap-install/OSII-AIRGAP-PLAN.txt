@@ -1,0 +1,768 @@
+OSII air-gapped install with premade lists: step-by-step
+========================================================
+
+This is the simplest version of the procedure. Whoever does the download
+never unpacks OSII and never runs uv: the Python and npm package lists were
+made ahead of time and come with this file in the "premade" folder. The
+download side only fetches files and saves them in one bundle folder. On the
+air-gapped side, OSII runs in a container as a non-root user (UID 1001).
+
+CHOICES TO MAKE BEFORE DOWNLOADING
+
+  A. Base image (pick one):
+     - Iron Bank tesseract 5.5.4 (UBI 9), the default. Includes Tesseract, so
+       OSII's own OCR routes and Tika's OCR work. Steps 1.2, 1.3 and 3.2.
+     - Iron Bank UBI 8 minimal, without Tesseract. Smaller and with fewer
+       packages to approve, but scanned PDFs then need Nemotron Parse (C) for
+       OCR. Steps 1.2-U, 1.3-U and 3.2-U instead.
+  B. Language models (step 1.10): download only the ones you want to move.
+     The table in 1.10 lists each tested model with its size and test results.
+  C. Nemotron Parse OCR (optional, steps 1.11 and 3.12): NVIDIA's OCR model
+     for scanned documents, about 10 GB more. Most accurate practical OCR in
+     testing; slower than Tesseract and needs the GPU.
+
+  Part 1  Download (connected RHEL 8 machine with Docker or Podman)
+  Part 2  Transfer
+  Part 3  Install and start (air-gapped machine with Docker or Podman)
+  Part 4  Check, stop and restart
+
+THE PREMADE FILES (folder "premade", about 2 MB, checksums in premade/SHA256SUMS)
+
+  requirements/core.txt and 5 module files   Every Python package OSII needs,
+                                             pinned with sha256 hashes, made
+                                             from OSII's own lock files.
+  requirements/build-tools.txt               hatchling, setuptools, editables
+                                             and their dependencies, needed to
+                                             install OSII's own packages.
+  module-locks/<module>/uv.lock              Lock files for the 5 processor
+                                             modules. OSII does not ship them;
+                                             make dev needs them offline.
+  npm-packages.txt                           The 567 dashboard packages, one
+                                             name@version per line.
+  image-build/Dockerfile                     The OSII image, built on the Iron
+                                             Bank tesseract 5.5.4 image.
+  image-build-ubi8/Dockerfile                The OSII image on Iron Bank UBI 8
+                                             minimal, without Tesseract.
+  requirements/nemotron.txt                  Nemotron Parse's Python packages
+                                             (PyTorch with CUDA 12.8, etc.),
+                                             pinned with sha256 hashes.
+  nemotron/server.py, start-nemotron.sh      The Nemotron Parse server that
+                                             OSII's Banyan module calls, and
+                                             its start script.
+  osii-files/nemotron/                       4 OSII files changed so Banyan
+                                             works with Nemotron (see 3.4).
+  osii-files/thinking-off/                   2 OSII files changed so thinking
+                                             can be turned off (see 3.4).
+
+They match OSII commit 3e8054b9f1e3ebeea9d29e6cc7a5f2205b4b05a5. A different
+OSII commit needs new premade files.
+
+WHAT IS DOWNLOADED
+
+ #  Item                                   Version / pin                       Size
+ 1  OSII source code                       commit 3e8054b9f1e3 (2026-11-13)    5 MB
+ 2  Iron Bank tesseract image (saved)      tesseract-ocr/tesseract:5.5.4       770 MB
+ 3  RPMs for the image                     make, xz, zstd (UBI 9)              1 MB
+ 4  Tesseract language data                eng, osd (tessdata_fast 4.1.0)      14 MB
+ 5  uv                                     0.13.7                              16 MB
+ 6  Python                                 3.12.16, build 20261026             33 MB
+ 7  Node.js                                22.23.5 LTS                         30 MB
+ 8  Apache Tika server jar                 3.3.3                               71 MB
+ 9  Python packages (152 wheel files)      from premade/requirements           461 MB
+10  Dashboard packages (npm cache)         from premade/npm-packages.txt       400 MB
+11  Ollama                                 0.40.16                             1.5 GB
+12  Language models (your choice, 1.10)    see the table in 1.10               5-19 GB each
+13  Embedding model: Nomic Embed v1.5      nomic-embed-text:v1.5               274 MB
+
+Optional, Nemotron Parse OCR (1.11):
+14  Nemotron Parse 2.0 model               revision 4e021c03edc9               3.4 GB
+15  C-RADIOv2-H encoder code               revision 0d8f4c18c877               0.3 MB
+16  Nemotron Python packages (68 wheels)   from premade/requirements/nemotron  3.8 GB
+
+With the UBI 8 base (choice A), items 2-4 are replaced by the Iron Bank
+UBI 8 minimal image (saved) and its tool RPMs (tar, gzip, xz, zstd,
+findutils, make).
+
+Total: about 21 GB with one 17 GB model and no Nemotron; add about 7 GB
+for Nemotron and the size of each further model.
+
+
+==============================================================================
+PART 1. DOWNLOAD (connected RHEL 8 machine)
+==============================================================================
+
+Run the steps in order, in one shell session, as a normal user. RHEL 8 ships
+Podman rather than Docker; every "docker" command below also works as
+"podman". If your network uses a TLS inspection proxy, also export
+SSL_CERT_FILE (for pip) and NODE_EXTRA_CA_CERTS (for npm), each pointing to
+the corporate CA bundle in PEM format.
+
+--- 1.0 Prerequisites and bundle folder ---
+
+rpm -q curl tar xz zstd findutils
+
+Install only the ones reported as "not installed", for example:
+
+sudo dnf install -y xz zstd findutils
+
+Then create the bundle folder and copy the premade files into it. Replace
+/path/to/premade with wherever you saved the premade folder.
+
+export BUNDLE_NAME=osii-bundle
+export BUNDLE=$HOME/$BUNDLE_NAME
+mkdir -p $BUNDLE/osii $BUNDLE/images $BUNDLE/uv $BUNDLE/python $BUNDLE/node $BUNDLE/tika $BUNDLE/ollama/models $BUNDLE/wheels $HOME/osii-download-tmp
+cp -r /path/to/premade $BUNDLE/premade
+cd $BUNDLE/premade && sha256sum -c SHA256SUMS
+
+--- 1.1 OSII source ---
+
+cd $BUNDLE/osii
+curl -fL -o OSII-3e8054b9f1e3ebeea9d29e6cc7a5f2205b4b05a5.tar.gz https://github.com/sandialabs/OSII/archive/3e8054b9f1e3ebeea9d29e6cc7a5f2205b4b05a5.tar.gz
+
+--- 1.2 Iron Bank tesseract image (default base; with UBI 8, do 1.2-U) ---
+
+Log in with your Platform One username. For the password, paste the CLI
+secret from registry1.dso.mil (your username > User Profile > CLI secret).
+
+docker login registry1.dso.mil
+docker pull registry1.dso.mil/ironbank/opensource/tesseract-ocr/tesseract:5.5.4
+docker save -o $BUNDLE/images/tesseract-5.5.4.tar registry1.dso.mil/ironbank/opensource/tesseract-ocr/tesseract:5.5.4
+
+--- 1.3 RPMs and language data for the image (default base; with UBI 8, do 1.3-U) ---
+
+The image lacks make, xz and zstd. Running dnf inside that same image
+downloads exactly the versions it needs; all three are signed by Red Hat.
+
+mkdir -p $BUNDLE/premade/image-build/rpms $BUNDLE/premade/image-build/tessdata
+docker run --rm --user 0 -v $BUNDLE/premade/image-build/rpms:/rpms registry1.dso.mil/ironbank/opensource/tesseract-ocr/tesseract:5.5.4 sh -c "dnf -y install --downloadonly --downloaddir=/rpms xz zstd make && chown -R $(id -u):$(id -g) /rpms"
+ls $BUNDLE/premade/image-build/rpms
+
+Expect make-4.3-*.el9, xz-5.2.5-*.el9 and zstd-1.5.5-*.el9.
+
+The container runs as root so dnf can work, and the "chown" at the end hands
+the RPMs back to your user. Without it they stay owned by root, and step 1.12's
+chmod fails on them. ($(id -u) and $(id -g) are filled in by your shell before
+the container starts, so they are your own user and group IDs.)
+
+(On RHEL with SELinux enforcing, add ":Z" after "/rpms" in the -v option if
+the container cannot write there.)
+
+The image also has no tesseract language data:
+
+cd $BUNDLE/premade/image-build/tessdata
+curl -fL -o eng.traineddata https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/eng.traineddata
+curl -fL -o osd.traineddata https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/osd.traineddata
+sha256sum eng.traineddata osd.traineddata
+
+Expect:
+7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2  eng.traineddata
+9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff  osd.traineddata
+
+--- 1.2-U Iron Bank UBI 8 minimal image (UBI 8 base only, instead of 1.2) ---
+
+docker login registry1.dso.mil
+docker pull registry1.dso.mil/ironbank/redhat/ubi/ubi8-minimal:8.10
+docker save -o $BUNDLE/images/ubi8-minimal-8.10.tar registry1.dso.mil/ironbank/redhat/ubi/ubi8-minimal:8.10
+
+--- 1.3-U Tool RPMs for the UBI 8 image (UBI 8 base only, instead of 1.3) ---
+
+UBI 8 minimal lacks tar, gzip, xz, zstd, find/xargs and make. microdnf
+inside the same image downloads them from the UBI repositories, so no Red
+Hat subscription is needed. Tesseract is not installed in this image.
+
+mkdir -p $BUNDLE/premade/image-build-ubi8/rpms
+docker run --rm --user 0 -v $BUNDLE/premade/image-build-ubi8/rpms:/rpms -w /rpms registry1.dso.mil/ironbank/redhat/ubi/ubi8-minimal:8.10 sh -c "microdnf download --resolve --archlist=x86_64,noarch tar gzip xz zstd findutils make && chown -R $(id -u):$(id -g) /rpms"
+ls $BUNDLE/premade/image-build-ubi8/rpms
+
+Keep --archlist: without it, 32-bit copies are downloaded and the install
+fails. Add ":Z" after "/rpms" if SELinux blocks the write.
+
+Python packages: the UBI 8 image has an older C library (glibc 2.28) than
+the tesseract image (2.34). Run step 1.8 on a RHEL 8 machine, as Part 1
+assumes, so pip picks wheels that run on both.
+
+--- 1.4 uv 0.13.7 ---
+
+cd $BUNDLE/uv
+curl -fLO https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-unknown-linux-gnu.tar.gz
+curl -fLO https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-unknown-linux-gnu.tar.gz.sha256
+sha256sum -c uv-x86_64-unknown-linux-gnu.tar.gz.sha256
+
+--- 1.5 Python 3.12.16 ---
+
+cd $BUNDLE/python
+curl -fL -o 'cpython-3.12.16+20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz' 'https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.12.16%2B20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz'
+curl -fsSL https://github.com/astral-sh/python-build-standalone/releases/download/20261026/SHA256SUMS | grep ' cpython-3.12.16+20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz$' > SHA256SUMS.python
+sha256sum -c SHA256SUMS.python
+
+--- 1.6 Node.js 22.23.5 ---
+
+cd $BUNDLE/node
+curl -fLO https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz
+curl -fsSL https://nodejs.org/dist/v22.23.5/SHASUMS256.txt | grep ' node-v22.23.5-linux-x64.tar.xz$' > SHASUMS256.node
+sha256sum -c SHASUMS256.node
+
+--- 1.7 Apache Tika 3.3.3 ---
+
+Without this jar, OSII tries to download it on its first start.
+
+cd $BUNDLE/tika
+curl -fLO https://archive.apache.org/dist/tika/3.3.3/tika-server-standard-3.3.3.jar
+curl -fLO https://archive.apache.org/dist/tika/3.3.3/tika-server-standard-3.3.3.jar.sha512
+echo "$(cat tika-server-standard-3.3.3.jar.sha512)  tika-server-standard-3.3.3.jar" | sha512sum -c -
+
+--- 1.8 Python packages: pip download from the premade requirements ---
+
+The downloaded Python is unpacked to a temporary folder only to run pip. pip
+checks every wheel against the hashes in the requirements files.
+
+tar -xzf $BUNDLE/python/cpython-3.12.16+20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz -C $HOME/osii-download-tmp
+export PY=$HOME/osii-download-tmp/python/bin/python3.12
+cd $BUNDLE
+$PY -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r premade/requirements/core.txt
+$PY -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r premade/requirements/llm-wiki-enrichers.txt
+$PY -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r premade/requirements/osii-tesseract.txt
+$PY -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r premade/requirements/tabular-dataset-processors.txt
+$PY -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r premade/requirements/tika-adapter.txt
+$PY -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r premade/requirements/banyan.txt
+$PY -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r premade/requirements/build-tools.txt
+ls wheels | wc -l
+
+Expect 152.
+
+--- 1.9 Dashboard packages: npm cache from the premade list ---
+
+The downloaded Node is unpacked to a temporary folder only to run npm.
+"npm cache add" stores each package and its registry record in the cache
+folder. (OSII's package-lock.json leaves out the download address for some
+packages, so npm needs those records offline; plain tarballs are not enough.)
+
+tar -xJf $BUNDLE/node/node-v22.23.5-linux-x64.tar.xz -C $HOME/osii-download-tmp
+export PATH=$HOME/osii-download-tmp/node-v22.23.5-linux-x64/bin:$PATH
+npm cache add --cache $BUNDLE/npm-cache $(cat $BUNDLE/premade/npm-packages.txt)
+du -sh $BUNDLE/npm-cache
+
+Expect about 400 MB. npm checks each package's integrity as it is added, and
+again when it installs on the air-gapped side.
+
+--- 1.10 Ollama 0.40.16 and the models you choose ---
+
+Every model below was tested with OSII (2026-11-18 to 20). All are American
+in origin with licenses that do not exclude government use. Pick the chat
+and summary model(s) to move. The embedding model is required.
+
+  Model                  Size     Test results (details in the test report)
+  gemma4:26b             18.7 GB  Fastest: AFI summaries 16-59 s, 11/11 AFI
+                                  questions. Textbook reasoning 12/15 with
+                                  thinking off, 15/15 with thinking on (about
+                                  6x slower). Needs osii-files/thinking-off
+                                  (3.4) or OSII's summaries come back empty.
+                                  Google, Apache 2.0.
+  gpt-oss:20b            13.8 GB  Summaries 24-91 s, 11/11 AFI questions,
+                                  13.5/15 textbook reasoning. OpenAI, Apache
+                                  2.0 plus a short use policy.
+  granite4.1:30b         17.5 GB  Summaries 62-322 s on a 24 GB card (split
+                                  across two GPUs; fits one 48 GB card),
+                                  11/11 AFI questions, 12.5/15 textbook
+                                  reasoning. IBM, Apache 2.0.
+  granite4.1:8b           5.3 GB  Smallest. Summaries 21-91 s, 11/11 AFI
+                                  questions; lost the main subject of one
+                                  AFI. IBM, Apache 2.0.
+  nomic-embed-text:v1.5   0.3 GB  Required: search embeddings.
+
+Also tested, as OCR models, and not suggested for that use: Granite Docling
+(ibm/granite-docling:258m, 0.5 GB, 18.6% character error, dropped tables)
+and Granite Vision (granite3.2-vision:2b, 2.4 GB, summarized pages instead
+of transcribing them).
+
+Download Ollama and start a temporary server:
+
+cd $BUNDLE/ollama
+curl -fLO https://github.com/ollama/ollama/releases/download/v0.40.16/ollama-linux-amd64.tar.zst
+curl -fsSL https://github.com/ollama/ollama/releases/download/v0.40.16/sha256sum.txt | grep 'ollama-linux-amd64.tar.zst$' > sha256sum.ollama
+sha256sum -c sha256sum.ollama
+mkdir -p $HOME/osii-download-tmp/ollama
+tar -I zstd -xf ollama-linux-amd64.tar.zst -C $HOME/osii-download-tmp/ollama
+OLLAMA_HOST=127.0.0.1:11439 OLLAMA_MODELS=$BUNDLE/ollama/models $HOME/osii-download-tmp/ollama/bin/ollama serve > $HOME/osii-download-tmp/ollama-serve.log 2>&1 &
+alias opull='OLLAMA_HOST=127.0.0.1:11439 $HOME/osii-download-tmp/ollama/bin/ollama pull'
+
+Required:
+
+opull nomic-embed-text:v1.5
+
+Then run only the lines for the models you chose:
+
+opull gemma4:26b
+opull gpt-oss:20b
+opull granite4.1:30b
+opull granite4.1:8b
+
+Optional, OCR models (not suggested; see above):
+
+opull ibm/granite-docling:258m
+opull granite3.2-vision:2b
+
+Check and stop the temporary server:
+
+OLLAMA_HOST=127.0.0.1:11439 $HOME/osii-download-tmp/ollama/bin/ollama list
+kill %1
+
+(Port 11439 avoids any Ollama already running. "ollama pull" verifies each
+file's digest. If "kill %1" reports no such job: pkill -f 'ollama serve')
+
+Write down the model names you pulled; the air-gapped side needs them in
+3.7 and 3.9.
+
+--- 1.11 (Optional) Nemotron Parse OCR ---
+
+Skip this step if you are not moving Nemotron. It downloads the model, the
+encoder code it loads at start, and its Python packages (PyTorch for CUDA
+12.8 and Transformers), all pinned to the tested versions.
+
+A small temporary environment provides the Hugging Face download tool:
+
+mkdir -p $BUNDLE/nemotron
+$PY -m venv $HOME/osii-download-tmp/hfenv
+$HOME/osii-download-tmp/hfenv/bin/pip install -q huggingface_hub==1.33.0
+export HF=$HOME/osii-download-tmp/hfenv/bin/hf
+
+The model (3.4 GB), at the tested revision:
+
+$HF download nvidia/NVIDIA-Nemotron-Parse-2.0 --revision 4e021c03edc92e715d5d788921a927d0cbb4b4d1 --local-dir $BUNDLE/nemotron/nemotron-parse-2.0
+sha256sum $BUNDLE/nemotron/nemotron-parse-2.0/model.safetensors
+
+Expect 8257a724e949ce2609bd36afbc31707a8f36b5e9008b7bc5d26b7d4557afe3ba.
+
+The encoder code (0.3 MB of Python files; the encoder's weights are inside
+the model above), saved as a Hugging Face cache:
+
+HF_HOME=$BUNDLE/nemotron/hf-home $HF download nvidia/C-RADIOv2-H --include "*.py"
+ls $BUNDLE/nemotron/hf-home/hub/models--nvidia--C-RADIOv2-H/snapshots
+
+Expect 0d8f4c18c877166eda07ddae1386bcad256b7a6a (the tested revision). If a
+different name appears, the encoder code has changed since testing.
+
+The Python packages (68 wheels, 3.8 GB). torch and torchvision come from
+PyTorch's own index, so both indexes are given; pip checks every wheel
+against the hashes in the file:
+
+$PY -m pip download --no-cache-dir --only-binary=:all: --no-deps -d $BUNDLE/nemotron/wheels --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cu128 -r $BUNDLE/premade/requirements/nemotron.txt
+ls $BUNDLE/nemotron/wheels | wc -l
+
+Expect 68.
+
+License: Nemotron Parse 2.0 is NVIDIA OpenMDW-1.1 (use without
+restriction); the C-RADIO encoder code is Apache 2.0.
+
+--- 1.12 Checksum manifest and one tar file ---
+
+Make every file readable by any user first: Ollama saves two model metadata
+files readable only by their owner, which would block the air-gapped side.
+
+chmod -R a+rX $BUNDLE
+cd $BUNDLE
+find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+cd $HOME && tar -cf $BUNDLE_NAME.tar $BUNDLE_NAME
+ls -lh $BUNDLE_NAME.tar
+
+$HOME/osii-download-tmp is scratch space. Do not transfer it; delete it
+afterward.
+
+
+==============================================================================
+PART 2. TRANSFER
+==============================================================================
+
+Move osii-bundle.tar to the air-gapped machine by your approved process.
+
+
+==============================================================================
+PART 3. INSTALL AND START (air-gapped machine)
+==============================================================================
+
+The machine needs Docker or Podman. For the GPU it also needs the NVIDIA
+driver (550 or newer) and the NVIDIA Container Toolkit, both from your own
+approved sources. Neither is in the bundle. The CUDA Toolkit (nvcc) is not
+needed: Ollama ships its own CUDA libraries and uses only the driver.
+
+Check before starting:
+
+nvidia-smi
+nvidia-ctk --version
+docker info | grep -i runtimes
+
+nvidia-smi shows the driver version at the top. nvidia-ctk prints the
+Container Toolkit version, and the runtimes line should include "nvidia".
+If either is missing, the toolkit is not installed; it comes as RPMs from
+NVIDIA's libnvidia-container repository (nvidia-container-toolkit,
+nvidia-container-toolkit-base, libnvidia-container-tools,
+libnvidia-container1), followed by
+"sudo nvidia-ctk runtime configure --runtime=docker" and a Docker restart.
+
+--- 3.1 Unpack and verify the bundle ---
+
+sudo mkdir -p /media/osii-bundle-src
+sudo tar -xf osii-bundle.tar -C /media/osii-bundle-src
+export BUNDLE=/media/osii-bundle-src/osii-bundle
+cd $BUNDLE && sha256sum --quiet -c SHA256SUMS && echo checksums-ok
+
+--- 3.2 Load the Iron Bank image and build the OSII image ---
+
+No network is used: the build installs the 3 RPMs (after checking their Red
+Hat signatures) and the language data from the bundle.
+
+docker load -i $BUNDLE/images/tesseract-5.5.4.tar
+docker build --network none -t osii:3e8054b $BUNDLE/premade/image-build
+docker run --rm osii:3e8054b sh -c 'id; command -v make xz zstd tesseract; tesseract --list-langs'
+
+Expect uid=1001(tess), four paths, and the languages eng and osd.
+
+GPU check: this should print the GPU table. The image does not contain
+nvidia-smi; the Container Toolkit adds it. An error like 'could not select
+device driver "" with capabilities: [[gpu]]' means the toolkit is missing.
+
+docker run --rm --gpus all osii:3e8054b nvidia-smi
+
+--- 3.2-U Load the UBI 8 image and build the OSII image (UBI 8 base only, instead of 3.2) ---
+
+docker load -i $BUNDLE/images/ubi8-minimal-8.10.tar
+docker build --network none -t osii:3e8054b $BUNDLE/premade/image-build-ubi8
+docker run --rm osii:3e8054b sh -c 'id; command -v tar gzip xz zstd find make'
+docker run --rm --gpus all osii:3e8054b nvidia-smi
+
+Expect uid=1001, six paths, and the GPU table. The image has no Tesseract,
+so use Nemotron (3.12) for scanned PDFs. In the steps below, the user is
+UID 1001 instead of "tess"; the paths are the same.
+
+--- 3.3 Create the data folder and start the container ---
+
+OSII's install and data live in a host folder, so the container can be
+replaced without losing them. It must be owned by UID 1001.
+
+sudo mkdir -p /srv/osii
+sudo chown 1001:1001 /srv/osii
+
+For a test with no network at all:
+
+docker run -d --name osii --network none -v $BUNDLE:/media/osii-bundle:ro -v /srv/osii:/opt/osii osii:3e8054b sleep infinity
+
+For use from a browser on this machine, use "--network host" instead of
+"--network none" (OSII listens only on 127.0.0.1, so it is still reachable
+only from this machine; see 3.11 for other machines), and add "--gpus all"
+for the GPU. With SELinux
+enforcing, add ":Z" to both -v options (for example /srv/osii:/opt/osii:Z).
+
+docker exec -it osii /bin/bash
+
+Steps 3.4 to 3.12 run inside the container, as the image's user (tess, or
+UID 1001 on the UBI 8 base). For Nemotron (3.12), the container must be
+started with "--gpus all".
+
+--- 3.4 Unpack uv, Python, Node, OSII, Ollama, the models and Tika ---
+
+export BUNDLE=/media/osii-bundle
+mkdir -p /opt/osii/bin /opt/osii/ollama /opt/osii/tika-cache /opt/osii/logs
+tar -xzf $BUNDLE/uv/uv-x86_64-unknown-linux-gnu.tar.gz -C /tmp
+install -m 0755 /tmp/uv-x86_64-unknown-linux-gnu/uv /tmp/uv-x86_64-unknown-linux-gnu/uvx /opt/osii/bin/
+tar -xzf $BUNDLE/python/cpython-3.12.16+20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz -C /opt/osii
+tar -xJf $BUNDLE/node/node-v22.23.5-linux-x64.tar.xz -C /opt/osii
+tar -xzf $BUNDLE/osii/OSII-3e8054b9f1e3ebeea9d29e6cc7a5f2205b4b05a5.tar.gz -C /opt/osii
+mv /opt/osii/OSII-3e8054b9f1e3ebeea9d29e6cc7a5f2205b4b05a5 /opt/osii/OSII
+cp -a $BUNDLE/npm-cache /opt/osii/npm-cache
+tar -I zstd -xf $BUNDLE/ollama/ollama-linux-amd64.tar.zst -C /opt/osii/ollama
+cp -a $BUNDLE/ollama/models /opt/osii/ollama/models
+cp $BUNDLE/tika/tika-server-standard-3.3.3.jar /opt/osii/tika-cache/
+
+Put the premade lock files into the processor modules:
+
+for M in llm-wiki-enrichers osii-tesseract tabular-dataset-processors tika-adapter banyan; do cp $BUNDLE/premade/module-locks/$M/uv.lock /opt/osii/OSII/osii-processor-modules/$M/uv.lock; done
+
+Changed OSII files, only for the options you chose. Each set replaces a few
+files of OSII commit 3e8054b; a new OSII commit needs them redone.
+
+If you are moving Nemotron (choice C):
+
+cp -r $BUNDLE/premade/osii-files/nemotron/. /opt/osii/OSII/
+
+  These 4 files let OSII's Banyan module run Nemotron on long scanned books:
+  - Banyan loads OpenCV only when used (the Iron Bank images lack libxcb,
+    so Banyan would not start).
+  - Banyan's page resolution is a setting (BANYAN_PDF_DPI) and pages are
+    rendered one at a time instead of all into memory.
+  - Extraction may run longer than 120 s (OSII_EXTRACTION_TIMEOUT_SECONDS),
+    and so may summaries (OSII_SYNTHESIS_TIMEOUT_SECONDS).
+  - A blank line goes between text blocks, so words don't run together.
+
+If you chose gemma4:26b, or want thinking off for any model:
+
+cp -r $BUNDLE/premade/osii-files/thinking-off/. /opt/osii/OSII/
+
+  These 2 files send OSII_OLLAMA_THINK to Ollama for summaries and chat, and
+  make the model-bridge timeout a setting (OSII_MODEL_CALL_TIMEOUT_SECONDS).
+  Without them, Gemma 4 spends its output budget thinking and OSII receives
+  empty summaries and chat answers.
+
+--- 3.5 Offline settings ---
+
+Save them in a file so later shells can load them with one command:
+
+cat > /opt/osii/osii-env.sh <<'EOF'
+export PATH=/opt/osii/bin:/opt/osii/python/bin:/opt/osii/node-v22.23.5-linux-x64/bin:/opt/osii/ollama/bin:$PATH
+export UV_OFFLINE=1 UV_PYTHON_DOWNLOADS=never UV_CACHE_DIR=/opt/osii/uv-cache
+export npm_config_offline=true npm_config_cache=/opt/osii/npm-cache npm_config_update_notifier=false npm_config_audit=false npm_config_fund=false
+export HAYSTACK_TELEMETRY_ENABLED=False DO_NOT_TRACK=1 HF_HUB_OFFLINE=1 FASTMCP_CHECK_FOR_UPDATES=off
+export OLLAMA_HOST=127.0.0.1:11434 OLLAMA_MODELS=/opt/osii/ollama/models OLLAMA_NO_CLOUD=1
+export OLLAMA_KEEP_ALIVE=-1 OLLAMA_MAX_LOADED_MODELS=2 OLLAMA_CONTEXT_LENGTH=32768
+EOF
+. /opt/osii/osii-env.sh
+python3.12 --version; node --version; uv --version
+
+(OLLAMA_CONTEXT_LENGTH=32768 suits the 48 GB Quadro RTX 8000; use 8192 on a
+24 GB card.)
+
+--- 3.6 Build the Python environments from the wheels ---
+
+Core:
+
+cd /opt/osii/OSII
+uv venv --python /opt/osii/python/bin/python3.12 osii-env
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels -r $BUNDLE/premade/requirements/core.txt
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels --no-deps -e osii-core -e osii-mcp -e osii-core/services/local-extractor -e osii-core/services/local-tesseract -e osii-core/services/local-synthesizer -e osii-core/services/local-embedder -e osii-core/services/local-enricher -e osii-core/services/model-provider-bridge
+
+Each processor module (the loop runs the same three commands per module):
+
+for M in llm-wiki-enrichers osii-tesseract tabular-dataset-processors tika-adapter banyan; do
+  cd /opt/osii/OSII/osii-processor-modules/$M
+  uv venv --python /opt/osii/python/bin/python3.12 osii-env
+  uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels -r $BUNDLE/premade/requirements/$M.txt
+  uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels --no-deps -e . -e ../../osii-core
+done
+
+Check that make dev will accept them. Expect "Would make no changes":
+
+cd /opt/osii/OSII && UV_PROJECT_ENVIRONMENT=$PWD/osii-env uv sync --frozen --dry-run --package osii --extra rag-haystack --package osii-mcp --package osii-local-extractor --package osii-local-tesseract --package osii-local-synthesizer --package osii-local-embedder --package osii-local-enricher --package osii-model-provider-bridge
+
+--- 3.7 OSII's .env ---
+
+Set CHAT_MODEL to the model OSII should use for chat and summaries, one of
+those pulled in 1.10 (for example gemma4:26b). It is saved in osii-env.sh
+for 3.9 and restarts. Other pulled models can be picked later in Setup.
+
+echo "export CHAT_MODEL=gemma4:26b" >> /opt/osii/osii-env.sh
+. /opt/osii/osii-env.sh
+
+cd /opt/osii/OSII
+cp .env.example .env
+sed -i -e 's#^OLLAMA_BASE_URL=.*#OLLAMA_BASE_URL=http://127.0.0.1:11434#' -e "s#^OLLAMA_CHAT_MODEL=.*#OLLAMA_CHAT_MODEL=$CHAT_MODEL#" -e "s#^OLLAMA_SYNTHESIS_MODEL=.*#OLLAMA_SYNTHESIS_MODEL=$CHAT_MODEL#" -e 's#^OLLAMA_EMBEDDING_MODEL=.*#OLLAMA_EMBEDDING_MODEL=nomic-embed-text:v1.5#' -e 's#^OSII_OLLAMA_ALLOWED_MODELS=.*#OSII_OLLAMA_ALLOWED_MODELS=#' -e 's#^OSII_INTAKE_PRESET=.*#OSII_INTAKE_PRESET=summary-search#' -e 's#^OSII_ENABLE_BANYAN=.*#OSII_ENABLE_BANYAN=false#' .env
+echo "OSII_TIKA_CACHE_DIR=/opt/osii/tika-cache" >> .env
+
+If you copied osii-files/thinking-off (3.4), also add:
+
+cat >> .env <<'EOF'
+OSII_OLLAMA_THINK=false
+OSII_MODEL_CALL_TIMEOUT_SECONDS=900
+EOF
+
+If you are moving Nemotron (osii-files/nemotron copied in 3.4), also turn on
+the Banyan module, point it at the Nemotron server (started in 3.12), and
+allow long extractions:
+
+sed -i -e 's#^OSII_ENABLE_BANYAN=.*#OSII_ENABLE_BANYAN=true#' .env
+cat >> .env <<'EOF'
+OSII_EXTRACTION_TIMEOUT_SECONDS=7200
+OSII_SYNTHESIS_TIMEOUT_SECONDS=1800
+BANYAN_PDF_DPI=300
+EOF
+cat > osii-processor-modules/banyan/.env <<'EOF'
+NEMOPARSE_ENDPOINT="http://127.0.0.1:8110/v1"
+NEMOPARSE_MODEL="nvidia/NVIDIA-Nemotron-Parse-2.0"
+NEMOPARSE_API_KEY=""
+EOF
+
+(7200 s covers a 758-page book at about 7 s a page. At 200 dpi, small
+print was misread in testing, so 300 is set.)
+
+--- 3.8 Add documents ---
+
+mkdir -p /opt/osii/OSII/osii-data/source
+
+Copy documents there. From the host, for example:
+docker cp mydocs/. osii:/opt/osii/OSII/osii-data/source/
+
+--- 3.9 Start Ollama and preload the models ---
+
+nohup ollama serve >> /opt/osii/logs/ollama.log 2>&1 &
+curl -fs http://127.0.0.1:11434/api/version
+curl -fs -m 300 http://127.0.0.1:11434/api/embed -d '{"model":"nomic-embed-text:v1.5","input":"warmup","keep_alive":-1}' > /dev/null && echo embed-loaded
+curl -fs -m 600 http://127.0.0.1:11434/api/generate -d "{\"model\":\"$CHAT_MODEL\",\"keep_alive\":-1}" > /dev/null && echo chat-loaded
+
+--- 3.10 Start OSII ---
+
+cd /opt/osii/OSII
+make dev
+
+Expect "Resolved N packages" for each module (nothing installed), "added 592
+packages" from npm, then "[ready] OSII is running." With --network host, open
+http://localhost:5173 on this machine.
+
+--- 3.11 (Optional) Open OSII from other machines ---
+
+OSII binds every service to 127.0.0.1, and that is set in OSII's own
+scripts/dev_stack.py. Only the dashboard port (5173) needs to be reachable,
+because the dashboard forwards /api, /artifact and /chat-api to the backend
+itself. Both options below need the container started with --network host.
+
+OSII has no user login: anyone who can reach the page can read, upload and
+delete documents and use the models. Allow only the machines that need it.
+
+Option A, SSH tunnel (no changes on the server; encrypted; each user must
+have an SSH login on this machine). On the user's machine:
+
+ssh -N -L 5173:127.0.0.1:5173 user@osii-host
+
+then open http://localhost:5173 there. Windows 10/11 includes ssh.exe, so
+the same command works in PowerShell.
+
+Option B, LAN proxy (plain HTTP, no login on this machine needed). In a
+second shell inside the container (docker exec -it osii /bin/bash):
+
+. /opt/osii/osii-env.sh
+LISTEN_HOST=0.0.0.0 LISTEN_PORT=8090 nohup node $BUNDLE/premade/osii-lan-proxy.mjs > /opt/osii/logs/lan-proxy.log 2>&1 &
+
+Users open http://<this machine's IP or name>:8090. Set LISTEN_HOST to one
+of this machine's addresses to listen on that interface only. On the host,
+open the port to the allowed network only, for example:
+
+sudo firewall-cmd --permanent --add-rich-rule='rule family=ipv4 source address=10.1.2.0/24 port port=8090 protocol=tcp accept'
+sudo firewall-cmd --reload
+
+Why a proxy and not a port forward: Vite answers 403 "Blocked request. This
+host is not allowed" to any host name other than localhost or an IP address.
+osii-lan-proxy.mjs (Node standard library only, no packages) rewrites the
+Host header to 127.0.0.1:5173 and passes WebSockets through. Stop it with
+"kill %1" in the shell that started it.
+
+"docker run -p" does not help here: with --network host the ports are
+already the host's, and with a bridge network OSII's 127.0.0.1 is inside the
+container and unreachable from outside.
+
+--- 3.12 (Optional) Nemotron Parse OCR ---
+
+Only if 1.11 was done, osii-files/nemotron was copied in 3.4 and the .env
+lines for Nemotron were added in 3.7. The server runs inside the OSII
+container on 127.0.0.1:8110 and shares the GPU with Ollama; it needs about
+3 GB of GPU memory. It uses its own Python environment, separate from OSII's.
+
+Install (once), in a second shell inside the container:
+
+. /opt/osii/osii-env.sh
+export BUNDLE=/media/osii-bundle
+mkdir -p /opt/osii/nemotron
+cp -a $BUNDLE/nemotron/nemotron-parse-2.0 $BUNDLE/nemotron/hf-home /opt/osii/nemotron/
+cp $BUNDLE/premade/nemotron/server.py $BUNDLE/premade/nemotron/start-nemotron.sh /opt/osii/nemotron/
+uv venv --python /opt/osii/python/bin/python3.12 /opt/osii/nemotron/env
+uv pip install --python /opt/osii/nemotron/env/bin/python --no-index --find-links $BUNDLE/nemotron/wheels -r $BUNDLE/premade/requirements/nemotron.txt
+/opt/osii/nemotron/env/bin/python -I -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
+
+Expect "2.11.0+cu128 True". False means the container was started without
+--gpus all.
+
+Start (and after every restart):
+
+nohup sh /opt/osii/nemotron/start-nemotron.sh >> /opt/osii/logs/nemotron.log 2>&1 &
+curl -s http://127.0.0.1:8110/health
+
+Expect {"status": "ok", ...} after about 30 seconds while the model loads.
+The log shows each page and its time.
+
+Route PDFs to Nemotron (once), with OSII running: in the dashboard open
+Setup > Extractor routes, set the ".pdf" route's extractor to
+banyan.nemotron-parse, keep toolbox.tesseract-opencv, local.tesseract-page-ocr
+and tika as fallbacks, and save. (Warnings that an extractor is "not present
+in the extractor registry" are harmless.) On the UBI 8 base, the Tesseract
+fallbacks cannot run; Tika still extracts PDFs that already have text.
+
+Expect about 7 s per page. OSII picks the extractor by file extension, so
+PDFs that already have a text layer are OCR'd too once this route is set.
+What the server changes in Nemotron's output (page coordinates, tables as
+markdown rows, no text for charts) is described at the top of server.py.
+
+
+==============================================================================
+PART 4. CHECK, STOP AND RESTART
+==============================================================================
+
+Health check, from a second shell (docker exec -it osii /bin/bash). Every port
+should print 200, except 9998 (Tika has no /health page and prints 404):
+
+for p in 5173 8080 8081 8085 8092 8093 8094 8095 8097 8098 8099 8100 8102 8511 9998; do printf '%s ' $p; curl -s -m 5 -o /dev/null -w '%{http_code}\n' http://127.0.0.1:$p/health; done
+
+With Nemotron, also check 8101 (Banyan) and 8110 (the Nemotron server):
+
+for p in 8101 8110; do printf '%s ' $p; curl -s -m 5 -o /dev/null -w '%{http_code}\n' http://127.0.0.1:$p/health; done
+
+Stop: press Ctrl+C once in the make dev shell. The KeyboardInterrupt
+tracebacks and make's "Error 130" are normal. Then stop Ollama from the same
+shell with "kill %1". The image has no pkill; from another shell use:
+
+for d in /proc/[0-9]*; do [ "$(cat $d/comm 2>/dev/null)" = ollama ] && kill ${d#/proc/}; done
+
+Restart later (the install is kept in /srv/osii on the host):
+
+docker start osii          (only if the container was stopped)
+docker exec -it osii /bin/bash
+. /opt/osii/osii-env.sh
+then the "nohup ollama serve" line and the two preload curl lines from 3.9,
+then, if used, the "nohup sh /opt/osii/nemotron/start-nemotron.sh" line
+from 3.12,
+then: cd /opt/osii/OSII && make dev
+and, if used, the osii-lan-proxy line from 3.11 in another shell.
+
+To stop the Nemotron server (the image has no pkill):
+
+for d in /proc/[0-9]*; do [ "$(tr '\0' '\n' < $d/cmdline 2>/dev/null | head -1)" = /opt/osii/nemotron/env/bin/python ] && kill ${d#/proc/}; done
+
+If the container is ever removed, run the docker run line from 3.3 again.
+Everything installed in 3.4 to 3.8 is in /srv/osii and is reused.
+
+
+==============================================================================
+TESTED (2026-11-18)
+==============================================================================
+
+- Premade files generated from OSII's lock files at the pinned commit.
+- Steps 1.8 and 1.9 run in a fresh Rocky Linux 8.10 container: 152 wheels
+  (all hashes checked) and a 400 MB npm cache in 15 seconds.
+- Air-gapped side on the Iron Bank tesseract 5.5.4 image (RHEL 9.9) with no
+  network, as UID 1001, with the untouched OSII source from GitHub plus the
+  premade lock files: all environments built from the wheels, the uv sync
+  check reported no changes, make dev installed nothing, npm installed 592
+  packages, every service was healthy, and a scanned PDF was OCR'd correctly
+  through Tika and tesseract 5.5.4.
+- GPU: in the OSII image with --gpus and no network, Ollama found the GPU
+  with its own CUDA 13 libraries (driver 580, no nvcc anywhere) and ran
+  nomic-embed-text 100% on the GPU.
+- Not tested in this exact form: the full install inside the /srv/osii host
+  folder (the test used the image's own /opt/osii; a UID 1001-owned host
+  folder was checked to mount writable), --network host and --gpus, Granite
+  chat and summaries (only the embedding model was loaded), docker save/load,
+  and Podman.
+
+Added 2026-11-20:
+
+- All models in 1.10 were run through OSII in a test container on the
+  tesseract base (results in the test report). Gemma 4 needed the
+  thinking-off files.
+- Nemotron, step 1.11: the 68 wheels downloaded with both indexes and all
+  are built for glibc 2.28 or older; the two Hugging Face downloads were
+  checked against the tested revisions (model config and encoder files).
+- Nemotron, step 3.12, on the tesseract base with --gpus all and no network
+  use: the hash-checked offline install took 14 s, torch saw the GPU, the
+  server loaded with HF_HUB_OFFLINE=1 from the bundle's encoder cache, and
+  OCR'd a test page in 6.7 s. Through OSII's Banyan module, full books ran
+  at about 7 s a page (621 pages in 99 minutes, including the summary).
+- osii-files/nemotron and osii-files/thinking-off are the files used in
+  that test container.
+- Not tested: the UBI 8 base with the GPU, Nemotron on the UBI 8 base, and
+  steps 1.2-U, 1.3-U and 3.2-U as written (the UBI 8 minimal image itself
+  was tested 2026-11-18 with OSII's services and no GPU work).

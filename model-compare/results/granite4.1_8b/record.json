@@ -1,0 +1,282 @@
+{
+ "model": "granite4.1:8b",
+ "summaries": [
+  {
+   "doc": "afi17-130",
+   "chars": 52260,
+   "seconds": 20.5,
+   "summary_chars": 4075,
+   "metadata": {
+    "input_characters": 52260,
+    "input_windows": 1,
+    "model_calls": 2,
+    "strategy": "single_pass",
+    "model": "granite4.1:8b",
+    "document_title": "Air Force Instruction 17-130 Cybersecurity Program Management",
+    "title_method": "text_llm",
+    "document_metadata": {
+     "schema_version": 1,
+     "method": "text_llm",
+     "model": "granite4.1:8b",
+     "title": {
+      "value": "Air Force Instruction 17-130",
+      "qualifier": null,
+      "evidence": "AIR FORCE INSTRUCTION 17-130"
+     },
+     "author": {
+      "value": "Secretary of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "date": {
+      "value": "13 FEBRUARY 2020",
+      "qualifier": null,
+      "evidence": "13 FEBRUARY 2020"
+     },
+     "descriptive_title": {
+      "value": "Air Force Instruction 17-130 Cybersecurity Program Management",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "agency": {
+      "value": "Department of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "document_type": {
+      "value": "Instruction",
+      "qualifier": null,
+      "evidence": "AIR FORCE INSTRUCTION 17-130"
+     }
+    },
+    "provider": "ollama",
+    "endpoint_type": "ollama-native"
+   }
+  },
+  {
+   "doc": "afi1-1",
+   "chars": 112949,
+   "seconds": 49.1,
+   "summary_chars": 2757,
+   "metadata": {
+    "input_characters": 112949,
+    "input_windows": 2,
+    "model_calls": 4,
+    "strategy": "bounded_map_reduce",
+    "model": "granite4.1:8b",
+    "document_title": "Department of the Air Force Support Services Overview",
+    "title_method": "text_llm",
+    "document_metadata": {
+     "schema_version": 1,
+     "method": "text_llm",
+     "model": "granite4.1:8b",
+     "title": {
+      "value": "Department of the Air Force (DAF) Support Services Overview",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "author": {
+      "value": null,
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "date": {
+      "value": null,
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "descriptive_title": {
+      "value": "Department of the Air Force Support Services Overview",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "agency": {
+      "value": "Department of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "document_type": {
+      "value": "overview",
+      "qualifier": "Quoted evidence could not be verified in the extracted text. synthesized summary of support services",
+      "evidence": null
+     }
+    },
+    "provider": "ollama",
+    "endpoint_type": "ollama-native"
+   }
+  },
+  {
+   "doc": "dafi36-3003",
+   "chars": 213878,
+   "seconds": 90.9,
+   "summary_chars": 4979,
+   "metadata": {
+    "input_characters": 213878,
+    "input_windows": 3,
+    "model_calls": 5,
+    "strategy": "bounded_map_reduce",
+    "model": "granite4.1:8b",
+    "document_title": "Air Force Reserve and National Guard Military Leave Policies",
+    "title_method": "text_llm",
+    "document_metadata": {
+     "schema_version": 1,
+     "method": "text_llm",
+     "model": "granite4.1:8b",
+     "title": {
+      "value": "DAFI36-3003",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "author": {
+      "value": "Secretary of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text. Opr (AF/A1PA)",
+      "evidence": null
+     },
+     "date": {
+      "value": "26 FEBRUARY 2026",
+      "qualifier": null,
+      "evidence": "26 FEBRUARY 2026"
+     },
+     "descriptive_title": {
+      "value": "Air Force Reserve and National Guard Military Leave Policies",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "agency": {
+      "value": "Department of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "document_type": {
+      "value": "Instruction",
+      "qualifier": null,
+      "evidence": "INSTRUCTION 36-3003"
+     }
+    },
+    "provider": "ollama",
+    "endpoint_type": "ollama-native"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "leave-accrual",
+   "question": "How many days of leave does a member accrue for each month of active duty?",
+   "answer": "A member accrues 2.5 days of leave for each month of active duty, or equivalently, 0.5 days for every 6 days of active duty.\n\n**Answer:** 2.5 days per month of active duty.",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.1,
+   "eval_tokens": 51,
+   "tok_per_s": 102.9
+  },
+  {
+   "id": "leave-carryover",
+   "question": "What is the maximum number of days of leave a member may normally carry into the next fiscal year?",
+   "answer": "The maximum number of days of leave a member may normally carry into the next fiscal year is 60 days.\n\nThis conclusion is drawn from section 2.4.2, which explicitly states: \"Members may not carry leave in excess of 60 days into the next fiscal year (FY).\" The excerpt provides the necessary detail to answer the question directly.",
+   "correct": true,
+   "trap": false,
+   "seconds": 1.8,
+   "eval_tokens": 72,
+   "tok_per_s": 100.8
+  },
+  {
+   "id": "neck-tattoo",
+   "question": "How many neck tattoos are authorized, and what is the maximum size?",
+   "answer": "One neck tattoo is authorized, and it must not exceed 1 inch in any direction. \n\nFigure 3.16 shows the approved location for the neck tattoo, which is behind a vertical line at the opening of each ear orifice around the back to a vertical line at the opening of the other ear orifice, including behind the ear.",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.1,
+   "eval_tokens": 70,
+   "tok_per_s": 98.5
+  },
+  {
+   "id": "ring-tattoo",
+   "question": "What is the maximum width of a ring tattoo?",
+   "answer": "The maximum width of a ring tattoo is 3/8-inch below the knuckle and above the finger joint on one finger of each hand. \n\n(Answer derived directly from the excerpt: \"Ring tattoos are limited to a single band on one finger of each hand, no more than 3/8-inch in width below the knuckle and above the finger joint (portion closest to the palm).\")",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.4,
+   "eval_tokens": 82,
+   "tok_per_s": 98.5
+  },
+  {
+   "id": "njp-appeal",
+   "question": "Within how many days must a member file an appeal of nonjudicial punishment?",
+   "answer": "Within five calendar days, a member must file an appeal of nonjudicial punishment.\n\nThe excerpt states: \"Informs the member that the appeal can be filed anytime within **five** calendar days.\" (Section 4.5.2.2) \n\nNot stated.",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.3,
+   "eval_tokens": 56,
+   "tok_per_s": 105.4
+  },
+  {
+   "id": "njp-waived",
+   "question": "What happens if the member does not file an appeal within that time?",
+   "answer": "If a member does not file an appeal within five calendar days after being informed of the punishment, appellate rights will be waived and the imposed nonjudicial punishment (NJP) will stand as decided by the imposing commander.\n\nNot stated. \n\nThe excerpt specifies that if an appeal is not filed within five days, appellate rights are waived, but it does not explicitly state what happens to the member after this period beyond the waiver of appeal rights. However, based on the context provided, the NJP imposed will be enforced as decided by the imposing commander.",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.6,
+   "eval_tokens": 111,
+   "tok_per_s": 99.5
+  },
+  {
+   "id": "hard-18-days",
+   "question": "A member serves 18 days of active duty. How many days of leave do they accrue for that period?",
+   "answer": "For each month of active duty, a member accrues 2.5 days of leave, or equivalently, 0.5 days for every 6 days of active duty. Therefore, serving 18 days of active duty results in accruing 1.5 days of leave (since \\( \\frac{18}{6} \\times 0.5 = 1.5 \\) days). \n\nDAFI36-3003 26 FEBRUARY 2026\n\n2.4.1. Accrual. Members accrue 2.5 days of leave for each month of active duty, or 0.5 days for every 6 days of active duty. See Table 2.1 below.\n\nTable 2.1. Leave Accrual to Date of Separation.\nDay of\nmonth of\nseparation\n\nOct\n\nNov\n\nDec\n\nJan\n\nFeb\n\n1-6\n\n0.5\n\n3\n\n5.5\n\n8\n\n10.5 13\n\n7-12\n\n1\n\n3.5\n\n6\n\n8.5\n\n11\n\n13-18\n\n1.5\n\n4\n\n6.5\n\n9\n\n11.5 14\n\n19-24\n\n2\n\n4.5\n\n7\n\n9.5\n\n12\n\nMar Apr\n\nMay Jun\n\n15.5 18\n\n13.5 16\n\nAug Sep\n\n20.5 23\nThus, a member serving 18 days accrues 1.5 days of leave.",
+   "correct": true,
+   "trap": false,
+   "seconds": 4.3,
+   "eval_tokens": 310,
+   "tok_per_s": 100.6
+  },
+  {
+   "id": "hard-extension",
+   "question": "Can the appeal deadline be extended? If so, by whom and under what conditions?",
+   "answer": "Yes, the appeal deadline can be extended by the imposing commander for good cause if a written application is received within the five-day appeal period. \n\n(Answered based on paragraph 4.5.2.3: \"The commander may grant an extension of time to appeal for good cause and upon written application received within the five-day appeal period.\")",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.1,
+   "eval_tokens": 71,
+   "tok_per_s": 101.9
+  },
+  {
+   "id": "hard-ring-plus-hand",
+   "question": "May a member have both a ring tattoo and a separate tattoo on the same hand? Give the size limit for each.",
+   "answer": "Yes, a member may have both a ring tattoo and a separate tattoo on the same hand. The ring tattoo is limited to a single band on one finger of each hand, no more than 3/8-inch in width below the knuckle and above the finger joint. Each hand may also have one additional tattoo that does not exceed 1 inch in any direction. \n\n(Answered directly from the excerpt.)",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.4,
+   "eval_tokens": 84,
+   "tok_per_s": 100.3
+  },
+  {
+   "id": "trap-hair",
+   "question": "According to this excerpt, what is the maximum hair bulk allowed for members?",
+   "answer": "Not stated. \n\nThe excerpt does not mention any maximum hair bulk allowance for members.",
+   "correct": true,
+   "trap": true,
+   "seconds": 1.3,
+   "eval_tokens": 18,
+   "tok_per_s": 104.3
+  },
+  {
+   "id": "trap-njp-leave",
+   "question": "According to this excerpt, how many days of leave does a member accrue each month?",
+   "answer": "Not stated. \n\nThe excerpt does not contain information about how many days of leave a member accrues each month.",
+   "correct": true,
+   "trap": true,
+   "seconds": 1.5,
+   "eval_tokens": 24,
+   "tok_per_s": 103.4
+  }
+ ],
+ "load_seconds": 5.8,
+ "loaded": [
+  {
+   "name": "granite4.1:8b",
+   "size": 10756596694,
+   "size_vram": 10756596694,
+   "context_length": 32768
+  }
+ ]
+}

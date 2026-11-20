@@ -1,0 +1,401 @@
+diff --git a/osii-core/osii/domain/artifacts/extraction_variants.py b/osii-core/osii/domain/artifacts/extraction_variants.py
+index 694266a..00d16b7 100644
+--- a/osii-core/osii/domain/artifacts/extraction_variants.py
++++ b/osii-core/osii/domain/artifacts/extraction_variants.py
+@@ -341,7 +341,7 @@ def extract_document_variant(
+             meta["file"]["mime"], meta["hash"]["sha256"], meta["file"]["size_bytes"],
+             {**meta.get("meta", {}), **{key: meta["file"][key] for key in ("mtime_utc", "birthtime_utc") if key in meta["file"]}})
+         saved = SidecarProcessingCommitter(osii_root).commit(ProcessingCommit(request_id, file_id, request, response,
+-            descriptor, source=source, make_primary=bool(promote), text_separator="",
++            descriptor, source=source, make_primary=bool(promote), text_separator="\n\n",  # test change: matches remote.py
+             provenance={**provenance.get("config", {}), "expert_context": expert_context,
+                         "expert_context_supplied": bool(expert_context)}))
+         return {**result, **saved.result}
+diff --git a/osii-core/osii/processors/remote.py b/osii-core/osii/processors/remote.py
+index 7b18959..64f44f2 100644
+--- a/osii-core/osii/processors/remote.py
++++ b/osii-core/osii/processors/remote.py
+@@ -41,6 +41,7 @@ from osii.domain.storage.commits import (InputRevision, ProcessingCommit, ScopeI
+ from osii.domain.read.contracts import ReadScope
+ from osii.domain.storage.sidecar_commits import SidecarProcessingCommitter
+ from osii.extraction.base import ExtractionArtifact, ExtractionSegment, ExtractionState
++from osii.domain.storage.objects import append_text_file
+ from osii.extraction.common import (
+     build_result_dict,
+     init_doc_context,
+@@ -245,7 +246,8 @@ class RemoteExtractor:
+         self.version = descriptor["version"]
+         self.display_name = descriptor["display_name"]
+         self.description = descriptor["description"]
+-        self._client = ProcessorClient(self.base_url)
++        # Test change: OCR of a long scanned PDF runs far past the 120 s default.
++        self._client = ProcessorClient(self.base_url, timeout=float(os.environ.get("OSII_EXTRACTION_TIMEOUT_SECONDS", "7200")))
+ 
+     def describe(self) -> dict[str, Any]:
+         return dict(self._descriptor)
+@@ -314,6 +316,10 @@ class RemoteExtractor:
+                 raise RuntimeError(detail)
+             state.units_attempted = len(response.segments)
+             for index, segment in enumerate(response.segments, start=1):
++                if index > 1:
++                    # Test change: keep extractor blocks apart in text.txt (outside every segment span),
++                    # so adjacent blocks do not run together ("PHYSICS.In order").
++                    append_text_file(osii_store, doc_ctx["file_id"], "\n\n")
+                 persist_segment(
+                     osii_store=osii_store,
+                     doc_ctx=doc_ctx,
+@@ -379,7 +385,13 @@ class RemoteSynthesizer:
+         self.version = descriptor["version"]
+         self.display_name = descriptor["display_name"]
+         self.description = descriptor["description"]
+-        self._client = ProcessorClient(self.base_url)
++        # A long document is summarized in several model calls (map-reduce), and the
++        # whole job must finish inside this single HTTP request. Allow it more than
++        # the 120 s ProcessorClient default. Override with OSII_SYNTHESIS_TIMEOUT_SECONDS.
++        self._client = ProcessorClient(
++            self.base_url,
++            timeout=float(os.environ.get("OSII_SYNTHESIS_TIMEOUT_SECONDS", "1800")),
++        )
+ 
+     def describe(self) -> dict[str, Any]:
+         return dict(self._descriptor)
+diff --git a/osii-core/osii/rag/generation.py b/osii-core/osii/rag/generation.py
+index 289e462..55d152e 100644
+--- a/osii-core/osii/rag/generation.py
++++ b/osii-core/osii/rag/generation.py
+@@ -1,3 +1,5 @@
++import os
++
+ import requests
+ 
+ from osii.rag.config import ChatSettings
+@@ -49,6 +51,10 @@ def run_messages(*, provider: str, settings: ChatSettings, model: str,
+                  messages: list[dict], max_tokens: int) -> str:
+     """Generate a bounded Markdown artifact using the configured chat connection."""
+     if provider == "ollama":
++        # Test change: honor OSII_OLLAMA_THINK here too (chat calls Ollama directly, not through the bridge);
++        # otherwise thinking models spend the num_predict budget on thinking and return no answer.
++        think = os.environ.get("OSII_OLLAMA_THINK", "").strip().lower()
++        think_option = {} if not think else {"think": {"false": False, "true": True}.get(think, think)}
+         response = requests.post(
+             f"{settings.ollama_base_url}/api/chat",
+             json={
+@@ -56,6 +62,7 @@ def run_messages(*, provider: str, settings: ChatSettings, model: str,
+                 "stream": False,
+                 "messages": messages,
+                 "options": {"num_predict": max_tokens},
++                **think_option,
+             },
+             timeout=120,
+         )
+diff --git a/osii-core/osii/volume/api.py b/osii-core/osii/volume/api.py
+index 2e19521..d90c9a6 100644
+--- a/osii-core/osii/volume/api.py
++++ b/osii-core/osii/volume/api.py
+@@ -86,11 +86,11 @@ def create_app(path: Path | None = None, *, api_prefix: str = "/api/volume") ->
+             from urllib.parse import urlsplit
+ 
+             parsed = urlsplit(origin)
+-            if parsed.scheme not in {"http", "https"} or parsed.hostname not in {
+-                "localhost",
+-                "127.0.0.1",
+-                "::1",
+-            }:
++            # Test change: extra dashboard host names from OSII_ALLOWED_ORIGIN_HOSTS (comma list).
++            allowed = {"localhost", "127.0.0.1", "::1"} | {
++                h.strip().lower() for h in os.getenv("OSII_ALLOWED_ORIGIN_HOSTS", "").split(",") if h.strip()
++            }
++            if parsed.scheme not in {"http", "https"} or parsed.hostname not in allowed:
+                 return JSONResponse(
+                     status_code=403,
+                     content={"detail": "Only the local dashboard may access this API"},
+diff --git a/osii-core/services/model-provider-bridge/app/main.py b/osii-core/services/model-provider-bridge/app/main.py
+index 12306fd..131b43a 100644
+--- a/osii-core/services/model-provider-bridge/app/main.py
++++ b/osii-core/services/model-provider-bridge/app/main.py
+@@ -18,6 +18,15 @@ from pydantic import BaseModel, Field
+ 
+ from app.env_credentials import resolve_secret
+ 
++# Test change: one model call (synthesis, chat, metadata) may take longer than
++# 180 s with a 30B model. Override with OSII_MODEL_CALL_TIMEOUT_SECONDS.
++MODEL_CALL_TIMEOUT = float(os.environ.get("OSII_MODEL_CALL_TIMEOUT_SECONDS", "900"))
++# Test change: OSII_OLLAMA_THINK=false (or true / low / medium / high) is sent as
++# Ollama's "think" field. False stops thinking models (such as Gemma 4) from
++# spending the output-token budget on reasoning. Unset: field not sent.
++_think = os.environ.get("OSII_OLLAMA_THINK", "").strip().lower()
++OLLAMA_THINK = {} if not _think else {"think": {"false": False, "true": True}.get(_think, _think)}
++
+ from osii.processor_sdk import (
+     Capability,
+     Embedder,
+@@ -267,7 +276,7 @@ class ProviderSynthesizer(Synthesizer):
+         temperature = max(0.0, min(float(request.config.get("temperature", 0.2)), 2.0))
+         def complete(messages, *, metadata=False):
+             if self.provider == "ollama":
+-                provider_payload = {"model": model, "messages": messages, "stream": False, "options": {"num_predict": max_tokens, "temperature": temperature}}
++                provider_payload = {"model": model, "messages": messages, "stream": False, **OLLAMA_THINK, "options": {"num_predict": max_tokens, "temperature": temperature}}
+                 if metadata:
+                     from osii.processor_sdk import DocumentMetadata
+                     fields = ("descriptive_title", "title", "author", "date", "agency", "document_type")
+@@ -275,10 +284,10 @@ class ProviderSynthesizer(Synthesizer):
+                     schema["properties"] = {name: schema["properties"][name] for name in fields}
+                     schema["required"] = list(fields)
+                     provider_payload["format"] = schema
+-                payload = CLIENTS[self.provider].request("POST", "/api/chat", payload=provider_payload, timeout=180, capability="synthesis")
++                payload = CLIENTS[self.provider].request("POST", "/api/chat", payload=provider_payload, timeout=MODEL_CALL_TIMEOUT, capability="synthesis")
+                 markdown = payload.get("message", {}).get("content", "")
+             else:
+-                payload = CLIENTS[self.provider].request("POST", "/chat/completions", payload={"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}, timeout=180, capability="synthesis")
++                payload = CLIENTS[self.provider].request("POST", "/chat/completions", payload={"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}, timeout=MODEL_CALL_TIMEOUT, capability="synthesis")
+                 choices = payload.get("choices") or []
+                 markdown = choices[0].get("message", {}).get("content", "") if choices else ""
+             return markdown, payload.get("usage", {})
+@@ -309,7 +318,7 @@ class DocumentMetadataEnricher(Enricher):
+         response = requests.post(context.gateway_url.rstrip("/") + "/chat/completions",
+             headers={"Authorization": "Bearer " + context.token},
+             json={"model": context.bindings["chat"], "messages": [{"role": "user", "content": metadata_prompt(text, "")}],
+-                  "max_tokens": 1600, "temperature": 0}, timeout=180)
++                  "max_tokens": 1600, "temperature": 0}, timeout=MODEL_CALL_TIMEOUT)
+         response.raise_for_status()
+         content = response.json()["choices"][0]["message"]["content"]
+         metadata = parse_document_metadata(content, text=text, model=context.bindings["chat"])
+@@ -477,8 +486,8 @@ def gateway_chat(
+             client,
+             "POST",
+             "/api/chat",
+-            payload={"model": actual_model, "messages": request.messages, "stream": False, "options": options},
+-            timeout=180,
++            payload={"model": actual_model, "messages": request.messages, "stream": False, **OLLAMA_THINK, "options": options},
++            timeout=MODEL_CALL_TIMEOUT,
+         )
+         content = payload.get("message", {}).get("content", "")
+         return {
+@@ -496,7 +505,7 @@ def gateway_chat(
+     }
+     if request.temperature is not None:
+         provider_payload["temperature"] = request.temperature
+-    payload = _gateway_request(client, "POST", "/chat/completions", payload=provider_payload, timeout=180)
++    payload = _gateway_request(client, "POST", "/chat/completions", payload=provider_payload, timeout=MODEL_CALL_TIMEOUT)
+     payload["osii"] = {"connection": alias, "provider_type": provider_type}
+     return payload
+ 
+@@ -537,9 +546,9 @@ def chat(provider: str, request: ChatRequest) -> dict[str, Any]:
+         raise HTTPException(status_code=404, detail="Unknown provider")
+     model = request.model or _model(provider, "chat")
+     if provider == "ollama":
+-        payload = CLIENTS[provider].request("POST", "/api/chat", payload={"model": model, "messages": request.messages, "stream": False}, timeout=180, capability="chat")
++        payload = CLIENTS[provider].request("POST", "/api/chat", payload={"model": model, "messages": request.messages, "stream": False, **OLLAMA_THINK}, timeout=MODEL_CALL_TIMEOUT, capability="chat")
+         content = payload.get("message", {}).get("content", "")
+         return {"model": model, "provider": provider, "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}]}
+-    payload = CLIENTS[provider].request("POST", "/chat/completions", payload={"model": model, "messages": request.messages, "max_tokens": request.max_tokens}, timeout=180, capability="chat")
++    payload = CLIENTS[provider].request("POST", "/chat/completions", payload={"model": model, "messages": request.messages, "max_tokens": request.max_tokens}, timeout=MODEL_CALL_TIMEOUT, capability="chat")
+     payload["provider"] = provider
+     return payload
+diff --git a/osii-dashboard/dashboard/src/features/files/components/GroundedSegmentEditor.tsx b/osii-dashboard/dashboard/src/features/files/components/GroundedSegmentEditor.tsx
+index 13cb2fe..39cec04 100644
+--- a/osii-dashboard/dashboard/src/features/files/components/GroundedSegmentEditor.tsx
++++ b/osii-dashboard/dashboard/src/features/files/components/GroundedSegmentEditor.tsx
+@@ -134,6 +134,8 @@ export function GroundedSegmentEditor({
+     return () => { window.removeEventListener("beforeunload", warn); onEditingChange?.(false); };
+   }, [isEditing, onEditingChange]);
+   const segmentRefs = useRef<Record<string, HTMLElement | null>>({});
++  // Test change: the segment whose page was last jumped to, so Previous/Next segments can page away from it.
++  const jumpedToSegmentId = useRef<string | null>(null);
+   useEffect(() => {
+     if (isEditing) return;
+     const editedById = new Map(
+@@ -147,6 +149,7 @@ export function GroundedSegmentEditor({
+ 
+     setDraftSegments(next);
+     setSegmentPage(0);
++    jumpedToSegmentId.current = null;
+   }, [baseSegments, editedQuery.data?.segments, readOnly, showEdits, isEditing]);
+ 
+   const matchingSegments = useMemo(() => {
+@@ -175,10 +178,17 @@ export function GroundedSegmentEditor({
+ 
+   useEffect(() => {
+     const targetId = activeSearchSegmentId || activeSegmentId;
+-    if (!targetId) return;
++    if (!targetId) { jumpedToSegmentId.current = null; return; }
+ 
+     const targetIndex = draftSegments.findIndex(segment => segment.id === targetId);
+-    if (targetIndex >= 0 && Math.floor(targetIndex / segmentPageSize) !== segmentPage) { setSegmentPage(Math.floor(targetIndex / segmentPageSize)); return; }
++    if (targetIndex < 0) return;
++    const targetPage = Math.floor(targetIndex / segmentPageSize);
++    // Jump to the selected segment's page only when the selection changes, not when the user pages.
++    if (jumpedToSegmentId.current !== targetId) {
++      jumpedToSegmentId.current = targetId;
++      if (targetPage !== segmentPage) { setSegmentPage(targetPage); return; }
++    }
++    if (targetPage !== segmentPage) return;
+     const node = segmentRefs.current[targetId];
+     if (node) {
+       node.scrollIntoView({
+diff --git a/osii-dashboard/dashboard/vite.config.ts b/osii-dashboard/dashboard/vite.config.ts
+index 2cfe668..859da29 100644
+--- a/osii-dashboard/dashboard/vite.config.ts
++++ b/osii-dashboard/dashboard/vite.config.ts
+@@ -9,6 +9,7 @@ export default defineConfig({
+   plugins: [react()],
+   server: {
+     port: 5173,
++    allowedHosts: true,
+     proxy: {
+       "/api": `http://127.0.0.1:${apiPort}`,
+       "/artifact": `http://127.0.0.1:${apiPort}`,
+diff --git a/osii-processor-modules/banyan/src/banyan_extract/converter/pdf_to_image.py b/osii-processor-modules/banyan/src/banyan_extract/converter/pdf_to_image.py
+index ff9dd4b..c2dd555 100644
+--- a/osii-processor-modules/banyan/src/banyan_extract/converter/pdf_to_image.py
++++ b/osii-processor-modules/banyan/src/banyan_extract/converter/pdf_to_image.py
+@@ -1,33 +1,34 @@
++import os
++
+ import pymupdf
+ 
+ from PIL import Image
+ 
+-def convert_pdf_to_images(file_path, dpi=200):
++# Test change: render resolution is configurable (BANYAN_PDF_DPI, default 200) and pages are produced
++# one at a time, so a long book is not held in memory as full-resolution images all at once.
++DEFAULT_DPI = int(os.environ.get("BANYAN_PDF_DPI", "200"))
++
++
++def convert_pdf_to_images(file_path, dpi=None):
+     """
+-    Converts pdf to images
++    Converts pdf to images, one page at a time
+     Args:
+         file_path (str): The path to the PDF file.
+     Return:
+-        list of PIL images
++        iterator of PIL images
+     """
+-    images = []
+-    pdf_file = pymupdf.open(file_path) 
+-    for page in pdf_file:
+-        pix = page.get_pixmap(dpi=dpi)
+-        images.append(pix.pil_image())
+-    return images
++    with pymupdf.open(file_path) as pdf_file:
++        for page in pdf_file:
++            yield page.get_pixmap(dpi=dpi or DEFAULT_DPI).pil_image()
+ 
+-def convert_bytes_to_images(byte_stream, dpi=200):
++def convert_bytes_to_images(byte_stream, dpi=None):
+     """
+-    Converts pdf byte stream to images
++    Converts pdf byte stream to images, one page at a time
+     Args:
+         byte_stream (BytesIO): The byte-stream from the pdf
+     Return:
+-        list of PIL images
++        iterator of PIL images
+     """
+-    images = []
+-    pdf_file = pymupdf.open("pdf", byte_stream)
+-    for page in pdf_file:
+-        pix = page.get_pixmap(dpi=dpi)
+-        images.append(pix.pil_image())
+-    return images
++    with pymupdf.open("pdf", byte_stream) as pdf_file:
++        for page in pdf_file:
++            yield page.get_pixmap(dpi=dpi or DEFAULT_DPI).pil_image()
+diff --git a/osii-processor-modules/banyan/src/banyan_extract/processor/nemoparse_processor.py b/osii-processor-modules/banyan/src/banyan_extract/processor/nemoparse_processor.py
+index cbe28b7..243a953 100644
+--- a/osii-processor-modules/banyan/src/banyan_extract/processor/nemoparse_processor.py
++++ b/osii-processor-modules/banyan/src/banyan_extract/processor/nemoparse_processor.py
+@@ -21,10 +21,9 @@ from ..converter.pdf_to_image import convert_pdf_to_images, convert_bytes_to_ima
+ from ..output.nemoparse_output import NemoparseData, NemoparseOutput
+ from ..ocr.nemotron_ocr import NemotronOCR, ModelVersion
+ 
+-from ..utils.evaluate_extraction import evaluate_extraction
++# OpenCV-based helpers are imported where used (test change: the headless container lacks libxcb).
+ from ..utils.image_rotation import rotate_image, is_valid_rotation_angle
+ from ..utils.rotation_detection import detect_rotation_angle_with_fallback
+-from ..utils.kmeans import apply_kmeans
+ 
+ class NemoparseProcessor(Processor):
+ 
+@@ -203,6 +202,7 @@ class NemoparseProcessor(Processor):
+                 # Continue with original image
+ 
+         if apply_highcontrast_filter:
++            from ..utils.kmeans import apply_kmeans
+             print("Applying kmeans filter")
+             image = apply_kmeans(image, input_filename=input_filename, output_dir=self.output_dir, save_fig=True)
+ 
+@@ -219,6 +219,7 @@ class NemoparseProcessor(Processor):
+ 
+         if not re_run:
+             return output
++        from ..utils.evaluate_extraction import evaluate_extraction
+ 
+         # Evaluate the initial pass to get our starting metrics
+         should_rerun, missed_percentage = evaluate_extraction(
+diff --git a/osii-processor-modules/tika-adapter/tika_adapter/runtime.py b/osii-processor-modules/tika-adapter/tika_adapter/runtime.py
+index f1b593e..7c445a3 100644
+--- a/osii-processor-modules/tika-adapter/tika_adapter/runtime.py
++++ b/osii-processor-modules/tika-adapter/tika_adapter/runtime.py
+@@ -72,7 +72,7 @@ class ManagedTika:
+             from jdk4py import JAVA
+             if self.stop.is_set():
+                 return
+-            self.process = subprocess.Popen([str(JAVA), '-jar', str(jar), '--host', '127.0.0.1', '--port', str(self.port), '--noFork'])
++            self.process = subprocess.Popen([str(JAVA), '-jar', str(jar), '--host', '0.0.0.0', '--port', str(self.port), '--noFork'])
+             while not self.stop.wait(.5):
+                 if self.process.poll() is not None:
+                     raise RuntimeError(f'Apache Tika exited with code {self.process.returncode}; see the module log.')
+diff --git a/scripts/dev_stack.py b/scripts/dev_stack.py
+index a37d8a5..dddaf74 100644
+--- a/scripts/dev_stack.py
++++ b/scripts/dev_stack.py
+@@ -82,7 +82,7 @@ def processor_module_services(uv: str, env: dict[str, str]) -> list[Service]:
+         services.append(Service(
+             processor.id,
+             (uv, "run", *(("--no-sync",) if automatic else ()), "--python", env.get("UV_PYTHON", "3.12"),
+-             "--project", ".", *extras, "python", *processor.command, "--host", "127.0.0.1", "--port", str(port)),
++             "--project", ".", *extras, "python", *processor.command, "--host", "0.0.0.0", "--port", str(port)),
+             root, port, environment=(("UV_PROJECT_ENVIRONMENT", str(root / "osii-env")),),
+             start_automatically=automatic, display_name=processor.display_name,
+             description=processor.description, health_path=processor.health_path,
+@@ -254,7 +254,7 @@ def build_environment(core_only: bool) -> dict[str, str]:
+             "OSII_INVENTORY_DB": str(inventory_database),
+             "UPLOAD_ORIGINALS_ROOT": str(uploads_root),
+             "OSII_BACKEND_BASE_URL": f"http://127.0.0.1:{api_port}",
+-            "MCP_HOST": "127.0.0.1",
++            "MCP_HOST": "0.0.0.0",
+             "MCP_PORT": mcp_port,
+             "DEBUG": "true",
+             "OSII_CONFIG_DIR": str(configuration_root),
+@@ -407,7 +407,7 @@ def service_commands(
+                 "uvicorn",
+                 "osii.main:app",
+                 "--host",
+-                "127.0.0.1",
++                "0.0.0.0",
+                 "--port",
+                 api_port,
+                 "--reload",
+@@ -464,7 +464,7 @@ def service_commands(
+                 "dev",
+                 "--",
+                 "--host",
+-                "127.0.0.1",
++                "0.0.0.0",
+                 "--port",
+                 dashboard_port,
+             ),
+@@ -482,9 +482,9 @@ def service_commands(
+         )
+         for name, package, default_port, env_name, directory in reversed(processors):
+             port = env.get(env_name, default_port)
+-            services.insert(0, Service(name, (uv, "run", "--no-sync", "--package", package, "python", "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", port, "--reload", "--reload-dir", "app"), REPOSITORY_ROOT / "osii-core" / "services" / directory, int(port)))
++            services.insert(0, Service(name, (uv, "run", "--no-sync", "--package", package, "python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", port, "--reload", "--reload-dir", "app"), REPOSITORY_ROOT / "osii-core" / "services" / directory, int(port)))
+         bridge_port = env.get("OSII_MODEL_BRIDGE_PORT", "8095")
+-        services.insert(4, Service("model-bridge", (uv, "run", "--no-sync", "--package", "osii-model-provider-bridge", "python", "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", bridge_port, "--reload", "--reload-dir", "app"), REPOSITORY_ROOT / "osii-core" / "services" / "model-provider-bridge", int(bridge_port)))
++        services.insert(4, Service("model-bridge", (uv, "run", "--no-sync", "--package", "osii-model-provider-bridge", "python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", bridge_port, "--reload", "--reload-dir", "app"), REPOSITORY_ROOT / "osii-core" / "services" / "model-provider-bridge", int(bridge_port)))
+         services.extend(processor_module_services(uv, env))
+     return services
+ 

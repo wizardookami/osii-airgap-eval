@@ -1,0 +1,134 @@
+DENSITIES
+
+20
+
+DENSITIES OF THE ELEMENTS
+
+Average densities of liquid and solid elements in grams per c.c. at ordinary temperatures
+unless otherwise stated. For gaseous densities see p. 26. The density of a specimen may
+
+depend considerably on its state and previous treatment, ¢.2. the density
+
+of a cast metal is
+
+increased by drawing, rolling, or hammering. See Koppel in L.B.M.
+
+|
+
+|
+
+|
+
+|
+
+|
+
+|
+
+Element. | Density. Element.
+
+-
+
+| Aluminium . . .,.2°65 Indium . . . . | 7°12 Samarium . 7-8
+
+' Antimony . . .| 6:62 Iodine . . . .: 49% Scandium . . . ?)
+Argon (ligq.). . .| 1°4/-185° | Iridium . . . .i22°41 Selenium,amorph.. 4°8
+
+| ATE q i
+
+Arsenic . . . .' §73 Iron (pure) . . .! 7:86 i. cryst. 45
+
+| Barium . | 3-75 Krypton (hq.) . 2°16 yn liq. . 4°27
+
+" Beryllium ' 1°93 Lanthanum. . .| 612 Silicon . . ¢. 2°3
+
+| Bismuth . . 1 9°80 Lead . . 11°37 Silver. . 10°%
+
+| Boron. 1 25(0). Lithium . | ‘534 Sodium . . 971
+
+| Bromine . . | 3102/25° | Magnesium. <1 1'74 Strontium . . . 2°54
+
+| Cadmium .' 864 Manganese . 17°39 Sulphur, rhombic 2'07
+
+| Cesium . . . 187 Mercury (see p.22)'13'56/15° , monoclinic’ 196
+Calcium . . . .i 155/29° | Molybdenum . .! & », amorphous 1°92
+
+| Carbon— | Neodymium . . | y » liquid 113°! 1-81
+
+| Diamond. 352 Neon (lig.) . So @ Tantalum . . 16:6
+
+| Graphite . . 2'3 Nickel 0 8 Tellurium 6°25
+
+| Cerium . . . . 6°68 Niobium. . . . 1275 Terbium . rr @
+
+' Chlorine (liq.) . 2°49/0° Nitrogen (liq.) .! °79/-1969 Thallium 11°
+
+'" Chromium . . .' 650 Osmium . . . , 225 Thorium. 11°3
+
+Cobalt . ' 86 Oxygen (lig.) . .| 127/235 Tin . . 7°29
+
+. Copper . 893 Palladium . . .i11°4 Titanium 354
+Erbium . . . . 4770) Phosphorus, red .| 2°20 Tungsten 17-188
+Fluorine (lig.) . . K 111/-187° ’ yellow | 1°83 Uranium 1 187
+
+. Gadolinium. . .! (?) Platinum . '21°50 Vanadium . . .' §'§
+Gallium . .. 595 Potassium . .| +862 Xenon (liq.) | 38
+Germanium. . 547 Praseodymium .! 648 Ytterbium €))
+Gold . . . . .'19'32 Radium . Jo @ Yttrium .  38Q@)
+Helium (lig) . . -15/B.P. | Rhodium . 12°44 Zinc . . . C7
+
+liq) . '07/B.P. | Rubidium i 1'532 Zirconium . 4°18
+o ’ " +086/M.P}] Ruthenium . . 1273 |
+
+The densities of the alkali metals Li, Na, K, Rb, Cs are due to Richards and Brink, 1907 ; of He at
+—268°+6, Onnes, 1908; of W, Gin, 1908 ; of Ta, Nb, and Th, von Bolton, 1905, 1907, 1908 ; of Ca,
+Goodwin, 1904; of Rh and Ir, Holborn, Henning, and Austin, 1904 ; of Br, Andrews and Carlton, 1907.
+
+DENSITIES OF COMMON SUBSTANCES
+
+Average densities in grams per c.c. at ordinary temperatures.
+
+alkalies, and other solutions, see pp. 23 ef seg. ; of “chemical compounds,” p. 109 ; of gases,
+p. 26 ; of other minerals, p. 126.
+
+|
+|
+|
+|
+| Hydrogen
+|
+|
+|
+I
+|
+
+Substance. | Density. Substance. Density. Substance. Density.
+Metals & Alloys. Coins (English) Woods (seasoned).
+‘Iron, cast . . .. 71-77 n SIVEr§ . .| 10°31 | Agh; mahogany .| ‘6-8
+Cy wrought . . 78-79 Constantan (Eu- } 888 |Bamboo . . . . C4
+
+wire . . . 7°7 reka)ff. . . Beach ; oak ; teak 7"
+” La. German silver § 89 ’ ’ JI
+Steel . . . . 1 77-79 GC 1 22 Box . 9-1°1
+. Brass (ordy.)*. . 84-87 unmetal .| 80-84 lCedar. . . ‘5—6
+Brass weights . .' ¢ 84 Magnalium **. | ¢ 2 Ebon I'-1
+' Bronze (Cu, Sn) . | 8:7-8'9 Manganintt . ., 85 Lignum vite 12-19 |
+' Coins (English) phosphor bronze 1} 87-89 Pitchpine ; walnut | 6-7 |
+. ,, bronzet. 8:96 atinoid §§. . . 9 Red pine (deal) 5-7
+gold 1772 | Pt (90), Ir (10). 2162 | White pine . 4-5
+| ®¢66Cu 342Zn. ¢ 93 Cu, 4Sn, 1 Zn. 3 91} Au, 8§ Cu. § 92} Ag, 7} Cu. | 60 Cu, 40 Ni. '
+
+4 60 Cu, 15 Ni, 25 Zn.
+
+For densities of acids,
+
+* ¢. 70 Al, 30 Mg.
+
+tt 84 Cu, 12 Mn, 4 Ni.
+
+§§ Described as German silver with a little tungsten.
+
+. — -~ — — er—— — —— ———
+
+13 92} Cu, 7 Sn, § P. '
+

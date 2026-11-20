@@ -1,0 +1,8 @@
+<loc_266><loc_26><loc_283><loc_37>20
+<loc_270><loc_30><loc_282><loc_41>DENSITIES
+<loc_141><loc_60><loc_474><loc_89>Average densities of liquid and solid elements in grams. The c.c. at ordinary temperatures unless otherwise stated on its state and previous treatment, e.g., the density of a cast metal is
+<loc_71><loc_90><loc_481><loc_279>
+<loc_141><loc_280><loc_474><loc_320>Gold . . . , 268-6, Onnes, r Goodwin, 1904; of Br.
+<loc_140><loc_321><loc_475><loc_340>Silver . . . , 26 ; of other min.
+<loc_71><loc_341><loc_481><loc_428>
+<loc_344><loc_478><loc_446><loc_495><logo>

@@ -1,0 +1,49 @@
+253 OF ENGINEERING FORMULZ.
+
+Prurive Excines,
+
+G = Number of gallons to be raised in 24 hours.
+
+¥ = Number of cube feet raised in 24 hours,
+
+4h = Height in feet io which the water is to be
+
+raised.
+
+HT = Actual i bi required
+ee ba " or ; ¥
+4702000 f Hl
+
+20 per cent. must be added to overcome a
+friction, &e., and 50 or 60 por cent. more is usually
+allowed for contingencies. making a total of 70 or
+80 per cent. additional power,
+To rx rE DIAMETER 0F A SINGLE-ACTING Prair,
+T, = Length of stroke in feet.
+(= Number of galls. to be deiivered per minute.
+F = Number of cub. ft. to be delivered per minute,
+
+Il
+
+N = Number of strokes per minute,
+
+D = Diameter of Jump in inclies
+
+= -00545 DLN
+
+x= 034 be L N. Note—These formulae
+Bi ZN eive the net diameter or
+
+\/ StL N the punp~pluneer; it is
+
+usual to inercase the area
+
+Dh EB of the plunger Ith, to
+» nN (31. allow for leakage. Nc.
+UsrrtL Nuvupens For Poms.
+D = Diameter of pump in inches,
+8 = Stroke of pump in inches.
+1.28 x "785 = cubic inches,
+DS x 002833 = gallons.
+DS x 0004545 = cnbie feet.
+DE Rx 028880 Ths. fresh water,

@@ -1,0 +1,50 @@
+102 RELATIVITY AND GRAVITATION
+
+from a distant source (star) to the earth, if r, be, approxi-
+mately, the shortest distance of the ray from the origin,
+e.g., from the sun's centre. In the latter case, if R be the
+sun's radius, we have 4L/R=>5"88/6"97.10° radians =1"""75, so
+that
+
+A=1"75 R .
+To
+
+This is Einstein's famous formula for the displacement of
+star images seen in comparative angular proximity to the
+sun’s disc. It can be considered as fairly well verified by the
+results of the Eclipse Expedition at Sobral, Brazil,* of May 29,
+1919, which were ultimately estimated to give, when reduced
+to 7o=R, the value 1/98 with a probable error of about six
+per cent. This is certainly more than a mere order-of-magni-
+tude coincidence, and speaks strongly in favour of Einstein's
+theory.
+
+The displacements according to Einstein's formula should, of course,
+be away from the sun and purely radial. The displacements measured
+on the Sobral plates deviated from radial directions, at least for four out
+of the seven stars, considerably, to wit by 35°, 16°, 8, and 6° for the stars
+numbered 11, 6, 2, and 10, whose distances from the sun's centre were
+about 8, 4, 2, and 5R respectively. These deviations or the presence of
+transversal displacement components may well be due to the distortion
+of the coelostat-mirror by the sun’s heat, as pointed out by Prof. H. N.
+Russell. Yet a refined investigation of this point during the next eclipse
+seems very desirable, and, as I understand, will be taken special care of
+at the Eclipse Expedition of September 20, 1922, at which it is designed
+to avoid the use of a mirror. The field of stars near the sun, during totality,
+will then be almost as favourable as in 1919.1
+
+34. Shift of spectrum lines. Consider an atom, say of
+nitrogen, placed in the photosphere of the sun, at rest or
+practically so. Then its line-element or the element of its
+‘proper time’ will be, by (80), and writing for the present s
+instead of s/c, »
+
+— 2L
+ds=dt Vu =d! ( - Rr ’
+
+*The measurements of the Principe Expedition, made under un-
+favourable weather conditions, seem by far less reliable.
+
+tSome preliminary details will be found in Monthly Notices of the Roy.
+Astr. Soc. for May 1920, p. 628.
+

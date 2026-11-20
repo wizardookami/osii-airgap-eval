@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "e3d75d8114ca482d8fc6fbccffbe02e3",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "# Integrated Synthesis: U.S. Air Force Culture, Conduct Standards, Performance Expectations, Discipline Frameworks, and Support Office Roles  \n\n**Source IDs:** AFI\u202f1\u20111 (18\u202fAug\u202f2023; Change\u202f1\u202f24\u202fAug\u202f2025), DAFI\u202f36\u20112406, 5\u202fCFR\u202f2635.101, DoDI\u202f1020.03, DAFMAN\u202f36\u20112905, etc.  \n\n---\n\n## 1. Core Values & Mission (AFI\u202f1\u20111 \u00a71.2\u2013\u00a71.3)  \n- **Core Values:** *Integrity First, Service Before Self, Excellence In All We Do* \u2013 each expressed through specific virtues guiding daily behavior.  \n- **Mission Statement:** \u201cFly, Fight, and Win\u2026 Airpower anytime, anywhere.\u201d  \n- **Vision:** Trusted joint partnership with compelling airpower capabilities while excelling as stewards of resources.  \n\n---\n\n## 2. Major Performance Areas (MPAs) & Airmen Leadership Qualities (ALQs) (Derived from AFI\u202f1\u20112)  \n\n| MPA | ALQs (Brief Definition) |\n|-----|--------------------------|\n| **Executing the Mission** | \u2022 *Job Proficiency* \u2013 professional skill in assigned duties.<br>\u2022 *Initiative* \u2013 independent action producing meaningful results.<br>\u2022 *Adaptability* \u2013 adjusting to changing conditions while accomplishing tasks. |\n| **Leading People** | \u2022 *Teamwork* \u2013 collaborative effort toward unit excellence.<br>\u2022 *Emotional Intelligence* \u2013 self\u2011awareness and effective management of personal & others\u2019 emotions.<br>\u2022 *Communication* \u2013 clear, timely verbal/non\u2011verbal messaging tailored to audience. |\n| **Managing Resources** | \u2022 *Stewardship* \u2013 responsible handling of time, equipment, people, funds, facilities.<br>\u2022 *Accountability* \u2013 ownership of actions/behaviors and transparent reporting. |\n| **Improving the Unit** | \u2022 *Decision Making* \u2013 well\u2011informed, timely choices weighing constraints & benefits.<br>\u2022 *Innovation* \u2013 creative problem solving with calculated risk\u2011taking. |\n\nThese ALQs are evaluated on a proficiency scale (e.g., \u201cMeets,\u201d \u201cExceeds\u201d) per DAFI\u202f36\u20112406.\n\n---\n\n## 3. Conduct Standards (AFI\u202f1\u20111 \u00a7\u00a72.2\u20132.13)  \n\n| Domain | Key Requirements |\n|--------|-------------------|\n| **Professional Relationships** | Strictly professional interactions; prohibition of fraternization or undue familiarity that could erode morale, discipline, or respect for authority. |\n| **Ethical Conduct** (5\u202fCFR\u202f2635.101) | Public service is a trust; conflicts of interest, misuse of non\u2011public information, and financial improprieties are prohibited; specific gift\u2011acceptance rules apply to internal hierarchies and external sources. |\n| **Duty Performance** | Emphasis on timely, efficient work; responsiveness; dependability; quality & quantity balance; adherence to mission command principles (trust, shared awareness, commander\u2019s intent). |\n| **Wingmen Concept** | All Airmen act as \u201cwingmen,\u201d safeguarding peers and intervening when distress or risky behavior is observed. |\n| **Discrimination & Harassment** | Zero tolerance for unlawful discrimination, sexual harassment, bullying, hazing, or retaliation (DAFI\u202f36\u20112710; DoDI\u202f1020.03). |\n| **Substance Abuse** | Prohibited use of illegal drugs and misuse of alcohol; ADAPT program provides counseling & treatment pathways (AFI\u202f44\u2011121). |\n| **Financial Responsibility** | Personal fiscal fitness required; accurate LES review, timely voucher filing, proper GTCC use, and dependent support obligations are mandatory (DAFI\u202f36\u20112906). |\n| **Dependent Care & Deployability** | Maintain care plans enabling worldwide deployability on short notice (DoDI\u202f1342.19; AFI\u202f36\u20112908). |\n\n---\n\n## 4. Appearance Standards (AFI\u202f1\u20111 \u00a73)  \n\n- **Dress & Appearance:** Must meet five elements \u2013 neatness, cleanliness, safety, uniformity, military image (DAFI\u202f36\u20112903).  \n- **Grooming:** Specific hair, facial hair, and hygiene standards; commanders enforce compliance.  \n- **Uniform Wear:** Authorized for duty, travel, social functions with prescribed combinations; prohibited in contexts that could imply endorsement or discredit the Service (e.g., political rallies, extremist events).  \n- **Physical Fitness:** Mandatory PFA & BCA per DAFMAN\u202f36\u20112905 to sustain readiness and health.  \n\n---\n\n## 5. Leadership Structure (AFI\u202f1\u20111 \u00a7\u00a7A2)  \n\n- **Chain of Command & Supervision:** Loyalty up/down the chain; issues resolved at lowest feasible level (A2.2).  \n- **Command Chief Master Sergeant (CCMSG):** Senior enlisted advisor on operational effectiveness, professional development, and welfare of Airmen (A2.3).  \n- **First Sergeant:** Unit\u2011level leader ensuring commander\u2019s policies are understood, enforcing standards of conduct/appearance, and coordinating support services for personnel/families.  \n\n---\n\n## 6. Roles & Responsibilities of Key Support Offices (AFI\u202f1\u20111 \u00a7\u00a7A2.5)  \n\n### 6.1 Chaplaincy and Religious Affairs (A2.5.1)  \n- **Religious Support:** Provides free exercise of religion through rites, pastoral care, education, practices, programs, and",
+ "citations": [
+  {
+   "file_id": "afi1-1",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 112949,
+  "input_windows": 2,
+  "model_calls": 4,
+  "strategy": "bounded_map_reduce",
+  "model": "granite4.1:30b",
+  "document_title": "Air Force Culture and Conduct Instruction",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "granite4.1:30b",
+   "title": {
+    "value": "Air Force Instruction 1-1",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "author": {
+    "value": "Department of the Air Force",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "date": {
+    "value": "18 August 2023 (with Change\u202f1 dated 24 August 2025)",
+    "qualifier": "Quoted evidence could not be verified in the extracted text. original publication date with amendment date noted",
+    "evidence": null
+   },
+   "descriptive_title": {
+    "value": "Air Force Culture and Conduct Instruction",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "agency": {
+    "value": "United States Air Force (Department of the Air Force)",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "document_type": {
+    "value": "Instruction",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

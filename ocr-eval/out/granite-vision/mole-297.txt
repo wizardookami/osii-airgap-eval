@@ -1,0 +1,17 @@
+<doc> 288 
+ of ENGINEERING FORMULA: 
+ Pumping Engines. 
+ G = Number of gallons to be raised in 24 hours. 
+ a = Height in feet to which the water is to be 
+ required. 
+ To find the Diameter of A Finial-Acting Pump, 
+ allow for contingencies. 
+ To find the Diameter of A Finial-Acting Pump, 
+ allow for contingencies. 
+ 20 per cent. additional p-wars. 
+ G = Number of gallons to be delivered per minute. 
+ a = Height in feet to which the water is to be 
+ required. 
+ To find the Diameter of A Finial-Acting Pump, 
+ allow for contingencies. 
+ 20 per cent. additional p-wars. </doc>

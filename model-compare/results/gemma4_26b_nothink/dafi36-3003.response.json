@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "08142bb0b02e4ec88107699bfd34ee0a",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "# Department of the Air Force Military Leave Program Guidance (DAFI 36-3003)\n\nThis document synthesizes policies and procedures regarding leave, absence, and parental support for the Regular Air Force (RegAF), United States Space Force (USSF), Air Force Reserve (AFR), and Air National Guard (ANG) [dafi36-3003].\n\n## Leave Accrual and Accumulation\nMembers accrue leave at a rate of 2.5 days per month of active duty, or 0.5 days for every 6 days of active duty [dafi36-3003].\n\n*   **Accumulation Limits:** Members must reduce balances to 60 days by the end of the fiscal year (FY) to avoid \"use or lose\" scenarios, unless eligible for Special Leave Accrual (SLA) [dafi36-3003].\n*   **Career Cap:** Payment for accrued leave upon separation, retirement, or death is limited to a maximum of 60 days over a military career [dafi36-3003].\n*   **Enlisted Exception:** Enlisted members may exercise a one-time option to sell up to 30 days of SLA if they would otherwise lose accumulated leave in excess of 90 days; this counts toward the 60-day career cap [dafi36-3003].\n\n## Leave Classifications\n\n### Chargeable Leave\nDeducted from a member's annual leave balance [dafi36-3003]:\n*   **Annual:** For vacation, rest, family needs, or post-deployment/PCS [dafi36-3003].\n*   **Advance:** Granted based on expected future accrual (up to 30 days) [dafi36-3003].\n*   **Emergency:** For personal or family emergencies involving immediate family [dafi36-3003].\n*   **En Route:** Used in connection with a Permanent Change of Station (PCS) [dafi36-3003].\n*   **Terminal:** Taken during retirement or separation from active duty [dafi36-3003].\n*   **EML:** Environmental and Morale Leave for overseas installations with adverse conditions [dafi36-3003].\n\n### Non-Chargeable Leave and Programs\n\n#### 1. Parental Leave (MPLP)\nSupports members following qualifying birth, adoption of a minor, or long-term foster care placement [dafi36-3003]:\n*   **Active Duty Parental Leave (ADPL):** 12 weeks for covered service members [dafi36-3003].\n*   **Inactive Duty Parental Leave (IDPL):** 12 periods (4-hour IDT increments) for RC or SFAS-NSD members [dafi36-3003].\n    *   **Retroactivity:** Applicable to qualifying events between 1 October 2024 and 7 August 2025; must be used by 7 August 2026 [dafi36-3003].\n    *   **Eligibility/Extensions:** RC members may qualify for IDPL after one year if they met specific criteria (e.g., $\\ge$ 90 days active duty, in-residence PME, or hospitalization) [dafi36-3003]. The period is extended day-for-day based on the circumstance, not to exceed 2 years from the event [dafi36-3003].\n    *   **Transition:** Members moving from active duty to Selected/Ready Reserve may receive proportionate IDPL (one period per full week of unused ADPL) [dafi36-3003].\n*   **Reserve Component Maternity Leave (RCML):** For \"covered members\" (Selected Reserve/Participating IRR) who give birth; must be used within 8 weeks post-birth in max six 4-hour increments [dafi36-3003].\n\n#### 2. Convalescent and Bereavement Leave\n*   **Convalescent:** For medical recuperation; typically up to 30 days (except pregnancy/childbirth) [dafi36-3003]. **Maternity Convalescent Leave** is specifically for birth parent recovery and must be taken immediately following childbirth and prior to parental leave [dafi36-3003].\n*   **Bereavement:** Up to 14 days for the death of a spouse or child [dafi36-3003]. Members with $\\ge$ 30 days of ordinary leave must use it until their balance is below 30 before using bereavement leave [dafi36-3003]. Excludes stillbirths, miscarriages, or deaths resulting from member misconduct [dafi36-3003].\n\n#### 3. Permissive Temporary Duty (PTDY)\nAuthorized non-chargeable absences for specific needs [dafi36-3003]:\n*   **House Hunting:** Up to 10 days near new duty station [dafi36-3003].\n*   **Relocation:** Up to 20 days (CONUS) or 30 days (OCONUS) for pre-separation/retirement job/residence searches [dafi36-3003].\n*   **SkillBridge:** Up to 180 days for post-service training [dafi",
+ "citations": [
+  {
+   "file_id": "dafi36-3003",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 213878,
+  "input_windows": 3,
+  "model_calls": 5,
+  "strategy": "bounded_map_reduce",
+  "model": "gemma4:26b",
+  "document_title": "Department of the Air Force Military Leave Program Instruction",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "gemma4:26b",
+   "title": {
+    "value": "MILITARY LEAVE PROGRAM",
+    "qualifier": null,
+    "evidence": "MILITARY LEAVE PROGRAM"
+   },
+   "author": {
+    "value": "Department of the Air Force",
+    "qualifier": null,
+    "evidence": "DEPARTMENT OF THE AIR FORCE"
+   },
+   "date": {
+    "value": "26 February 2026",
+    "qualifier": null,
+    "evidence": "26 FEBRUARY 2026"
+   },
+   "descriptive_title": {
+    "value": "Department of the Air Force Military Leave Program Instruction",
+    "qualifier": null,
+    "evidence": null
+   },
+   "agency": {
+    "value": "Department of the Air Force",
+    "qualifier": null,
+    "evidence": "DEPARTMENT OF THE AIR FORCE"
+   },
+   "document_type": {
+    "value": "instruction",
+    "qualifier": null,
+    "evidence": "INSTRUCTION 36-3003"
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

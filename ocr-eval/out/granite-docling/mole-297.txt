@@ -1,0 +1,37 @@
+<loc_33><loc_17><loc_68><loc_30>293
+<loc_121><loc_20><loc_377><loc_31>OF ENGINEERING FORMULA
+<loc_168><loc_41><loc_329><loc_55>Pumping Engines.
+<loc_51><loc_56><loc_468><loc_69>G = Number of gallons to be raised in 2h hours
+
+<loc_68><loc_67><loc_436><loc_80>F = Number of cube feet raised in 24 hours
+<loc_55><loc_79><loc_468><loc_103>k = Heiglt in feet to which the water is to be raisd.
+
+<loc_33><loc_101><loc_342><loc_116>II P = Actual horse-power required
+<loc_51><loc_115><loc_268><loc_129>I1 X h F x 4
+
+<loc_99><loc_127><loc_271><loc_140>4720800 or 762088
+<loc_31><loc_141><loc_468><loc_192>20 per cent. must be added to overcome a friction, &., and 50 or 60 per cent. more is usually allowed for contingencies. making a total of 70 or 80 per cent. additional power
+<loc_33><loc_196><loc_468><loc_210>To find the diameter of a single-acting Puml:
+<loc_51><loc_209><loc_294><loc_223>I = Length of stroke in feet
+
+<loc_49><loc_221><loc_458><loc_236>G = Number of galls. to be delivered per minute
+<loc_50><loc_235><loc_464><loc_250>F = Number of cub. ft. to be delivered per minute
+
+<loc_33><loc_248><loc_342><loc_262>N = Numler of strokes per minute
+<loc_51><loc_260><loc_321><loc_274>D = Diameter of pump in inches
+
+<loc_49><loc_272><loc_214><loc_286>F = 00545 D LN.
+<loc_33><loc_284><loc_192><loc_298>G = 034 IeLN.
+
+<loc_31><loc_301><loc_225><loc_323>D = \sqrt { \frac { } { V } }
+<loc_245><loc_289><loc_468><loc_362>Note-Tlne formula give the not diameter of the pump-plunger; it is usual to increase the area of the plunger 4th, t0 allow for leakage. Ke
+<loc_119><loc_368><loc_380><loc_382>E srt1 N SABENS For Ies.
+<loc_91><loc_383><loc_384><loc_396>D = Diameter of pump in inches
+
+<loc_94><loc_395><loc_361><loc_409>S = stroke of pump in inches
+<loc_92><loc_408><loc_359><loc_421>1.2 x 7854 cubic inches
+<loc_91><loc_420><loc_331><loc_434>D.x X002833 = gallons
+
+<loc_90><loc_433><loc_361><loc_447>D.X00045 = cubie feet
+<loc_92><loc_445><loc_391><loc_459>1.2 x 02833 = lbs. fresh watl
+

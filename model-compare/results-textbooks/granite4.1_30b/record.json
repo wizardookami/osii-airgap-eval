@@ -1,0 +1,280 @@
+{
+ "variant": "granite4.1:30b",
+ "model": "granite4.1:30b",
+ "think": null,
+ "load_seconds": 37.0,
+ "loaded": [
+  {
+   "name": "granite4.1:30b",
+   "size": 26865209179,
+   "size_vram": 26865209179,
+   "context_length": 32768
+  }
+ ],
+ "questions": [
+  {
+   "id": "silb-sobral",
+   "kind": "grounded",
+   "question": "What deflection of starlight at the edge of the sun does Einstein's formula predict, and what value did the 1919 Sobral eclipse expedition measure?",
+   "auto_correct": false,
+   "answer": "Einstein’s formula predicts a deflection of starlight at the edge of the Sun of approximately 1″.75 (one point seven five arcseconds), and the 1919 Sobral eclipse expedition measured a value of about 1″.98 with a probable error of around six percent.",
+   "thinking_chars": 0,
+   "seconds": 5.6,
+   "eval_tokens": 63,
+   "tok_per_s": 23.0
+  },
+  {
+   "id": "silb-sobral-error",
+   "kind": "grounded",
+   "question": "By roughly what percentage does the Sobral measurement exceed Einstein's predicted value, and is that difference within the stated probable error?",
+   "auto_correct": false,
+   "answer": "The Sobral measurement gave a deflection of about 1″.98, while Einstein’s prediction was 1″.75. The excess is (1″.98 − 1″.75) ≈ 0.23″, which relative to 1″.75 is roughly 13%. Since the probable error of the Sobral result is about six percent, this difference lies within the stated probable error.",
+   "thinking_chars": 0,
+   "seconds": 7.1,
+   "eval_tokens": 93,
+   "tok_per_s": 23.5
+  },
+  {
+   "id": "silb-mercury",
+   "kind": "grounded",
+   "question": "What advance of Mercury's perihelion per century does Einstein's formula give, and what rival explanation does the author mention?",
+   "auto_correct": true,
+   "answer": "Einstein's formula gives an advance of Mercury's perihelion of 43 arcseconds (or 43.1) per century, which matches the observed excess unexplained by Newtonian perturbations. The author mentions a rival explanation based on perturbing zodiacal matter proposed by Seeliger and Newcomb (later taken up by Harold Jeffreys).",
+   "thinking_chars": 0,
+   "seconds": 7.1,
+   "eval_tokens": 77,
+   "tok_per_s": 22.8
+  },
+  {
+   "id": "chute-fusion",
+   "kind": "grounded",
+   "question": "Using the book's value for the heat of fusion of ice, how many calories are needed to melt 50 grams of ice at 0 degrees C and then warm the water to 10 degrees C?",
+   "auto_correct": true,
+   "answer": "The heat of fusion of ice is given as 80 calories per gram (Excerpt: \"The heat of fusion of ice is 80 calories.\"). To melt 50 grams of ice at 0°C, the energy required is:\n\n50 g × 80 cal/g = 4000 calories.\n\nAfter melting, to warm the resulting 50 g of water from 0°C to 10°C, using the specific heat of water (1 cal/g°C), the additional energy needed is:\n\n50 g × 1 cal/g°C × 10°C = 500 calories.\n\nTherefore, the total calories required are 4000 + 500 = 4500 calories.",
+   "thinking_chars": 0,
+   "seconds": 8.9,
+   "eval_tokens": 136,
+   "tok_per_s": 23.3
+  },
+  {
+   "id": "twiss-sound",
+   "kind": "grounded",
+   "question": "Using this summary, what is the speed of sound in air at 20 degrees C?",
+   "auto_correct": true,
+   "answer": "The excerpt states that the velocity of sound in air is 331.7 m/s at 0°C and increases by 60 cm/s (0.6 m/s) for each 1°C rise in temperature. Therefore, at 20°C:\n\nSpeed = 331.7 m/s + (0.6 m/s × 20) = 331.7 m/s + 12 m/s = **343.7 m/s**.",
+   "thinking_chars": 0,
+   "seconds": 8.6,
+   "eval_tokens": 108,
+   "tok_per_s": 18.6
+  },
+  {
+   "id": "kaye-copper",
+   "kind": "grounded",
+   "question": "What density does the table give for copper, and what is the mass of a 10 cubic centimetre block of copper?",
+   "auto_correct": true,
+   "answer": "The table lists copper’s density as **8.93 g/cm³**. Therefore, a 10 cm³ block of copper would have a mass of **8.93 × 10 = 89.3 grams**.",
+   "thinking_chars": 0,
+   "seconds": 7.1,
+   "eval_tokens": 59,
+   "tok_per_s": 22.5
+  },
+  {
+   "id": "kaye-light",
+   "kind": "grounded",
+   "question": "What mean value for the velocity of light in vacuo do the tables give, in miles per second?",
+   "auto_correct": true,
+   "answer": "The tables give a mean value for the velocity of light in vacuo of **186,326 miles per second**.",
+   "thinking_chars": 0,
+   "seconds": 5.5,
+   "eval_tokens": 25,
+   "tok_per_s": 22.1
+  },
+  {
+   "id": "friz-water",
+   "kind": "grounded",
+   "question": "What weight of a cubic foot of water does the author use for calculations, and why that value rather than the maximum?",
+   "auto_correct": true,
+   "answer": "The author uses a weight of **62.5 pounds per cubic foot** for water in calculations, choosing this value for convenience rather than the maximum (62.4 lb/ft³) which varies with temperature.",
+   "thinking_chars": 0,
+   "seconds": 5.1,
+   "eval_tokens": 46,
+   "tok_per_s": 22.5
+  },
+  {
+   "id": "friz-dam",
+   "kind": "grounded",
+   "question": "Using the author's weight of water, compute the total water pressure on a one-foot length of a vertical dam face 12 feet high with the water level at the top, and its overturning moment about the base.",
+   "auto_correct": true,
+   "answer": "Using the author's weight of water (62.5 lb/ft³), the total hydrostatic force on a 1‑foot wide, 12‑foot high vertical dam face is:\n\nForce = ½ × w × H² = ½ × 62.5 lb/ft³ × (12 ft)² = 4,500 lb.\n\nThe center of pressure for water up to the top of the dam lies at one‑third the height above the bottom, so the overturning moment about the base is:\n\nMoment = Force × (H/3) = 4,500 lb × (12 ft / 3) = 18,000 ft·lb.",
+   "thinking_chars": 0,
+   "seconds": 9.2,
+   "eval_tokens": 154,
+   "tok_per_s": 23.9
+  },
+  {
+   "id": "godf-base",
+   "kind": "grounded",
+   "question": "What rule does the author give for the minimum plate thickness of cast-iron bases and of steel bases? If the webs are 16 inches apart, what thickness does each need?",
+   "auto_correct": true,
+   "answer": "The author states that for cast‑iron bases the plate thickness should be at least one‑fourth of the clear distance between webs, and for steel (cast or built) bases it should be at least one‑eighth of that distance. With webs 16 inches apart, a cast‑iron base needs a minimum thickness of 16 in ÷ 4 = 4 inches, while a steel base needs 16 in ÷ 8 = 2 inches.",
+   "thinking_chars": 0,
+   "seconds": 7.7,
+   "eval_tokens": 114,
+   "tok_per_s": 24.8
+  },
+  {
+   "id": "godf-bend",
+   "kind": "grounded",
+   "question": "Why does the author call a sharply bent angle in a member under stress an absurd design? Give the numbers used.",
+   "auto_correct": true,
+   "answer": "The author calls a sharply bent angle in a member under stress an absurd design because such bends create forces that are not properly resisted, leading to overstress and failure. Specifically, for a 20° bend with 6 × 3¾ × ½‑in flange angles at 16,000 lb/in², the resulting force x is about 43,000 lb, but only one or two rivets are present to resist it—far fewer than the six or seven required. This demonstrates the design's inherent weakness and impracticality.",
+   "thinking_chars": 0,
+   "seconds": 8.1,
+   "eval_tokens": 122,
+   "tok_per_s": 23.5
+  },
+  {
+   "id": "hopk-trowbridge",
+   "kind": "grounded",
+   "question": "What maximum efficiency did Trowbridge obtain with a Siemens machine, and what reason is given for it?",
+   "auto_correct": true,
+   "answer": "Mr. Trowbridge obtained a maximum efficiency of 76 percent with a Siemens machine, and he states that the low efficiency was due to the machine running below its normal velocity.",
+   "thinking_chars": 0,
+   "seconds": 4.6,
+   "eval_tokens": 39,
+   "tok_per_s": 23.1
+  },
+  {
+   "id": "hopk-table",
+   "kind": "grounded",
+   "question": "What efficiency did the table show for the machine, and how much power was needed to drive it on open circuit at 720 revolutions?",
+   "auto_correct": true,
+   "answer": "The table indicates that the machine's efficiency was about 90 percent (exclusive of friction), and it required a power input of 0.21 erg‑ten per second, which is equivalent to 0.28 horsepower, to drive it on open circuit at 720 revolutions per minute.",
+   "thinking_chars": 0,
+   "seconds": 6.2,
+   "eval_tokens": 66,
+   "tok_per_s": 22.1
+  },
+  {
+   "id": "mole-pump",
+   "kind": "grounded",
+   "question": "For pumping engines, how much power beyond the theoretical does the pocket-book say to add for friction and for contingencies, and what total extra?",
+   "auto_correct": false,
+   "answer": "Not stated.",
+   "thinking_chars": 0,
+   "seconds": 4.4,
+   "eval_tokens": 4,
+   "tok_per_s": 26.0
+  },
+  {
+   "id": "peck-barometer",
+   "kind": "grounded",
+   "question": "At sea level, how high is the barometer's mercury column in inches and in feet, and about what pressure does the air exert per square inch?",
+   "auto_correct": false,
+   "answer": "At sea level, the barometer's mercury column is about 30 inches high, which is approximately 2.5 feet. The air exerts a pressure of roughly 14.7 pounds per square inch (psi).",
+   "thinking_chars": 0,
+   "seconds": 5.2,
+   "eval_tokens": 46,
+   "tok_per_s": 23.1
+  },
+  {
+   "id": "trap-silb-boiling",
+   "kind": "trap",
+   "question": "According to this excerpt, what is the boiling point of water at sea level?",
+   "auto_correct": true,
+   "answer": "Not stated.",
+   "thinking_chars": 0,
+   "seconds": 19.2,
+   "eval_tokens": 4,
+   "tok_per_s": 28.8
+  },
+  {
+   "id": "trap-friz-holyoke",
+   "kind": "trap",
+   "question": "According to this excerpt, how much horsepower does the Holyoke dam develop?",
+   "auto_correct": true,
+   "answer": "Not stated.",
+   "thinking_chars": 0,
+   "seconds": 2.9,
+   "eval_tokens": 4,
+   "tok_per_s": 26.5
+  },
+  {
+   "id": "cb-fall",
+   "kind": "closed",
+   "question": "A 2 kg mass falls from rest through 10 m. Ignoring air resistance (g = 9.81 m/s^2), what is its speed at impact?",
+   "auto_correct": true,
+   "answer": "To find the speed of the falling mass at impact, we can use the kinematic equation derived from energy conservation or Newton's laws:\n\n\\[ v^2 = u^2 + 2gh \\]\n\nwhere \\( v \\) is the final velocity, \\( u \\) is the initial velocity (0 m/s since it falls from rest), \\( g \\) is the acceleration due to gravity (9.81 m/s²), and \\( h \\) is the height (10 m).\n\nPlugging in the values:\n\n\\[ v^2 = 0 + 2 \\times 9.81 \\, \\text{m/s}^2 \\times 10 \\, \\text{m} = 196.2 \\, \\text{m}^2/\\text{s}^2 \\]\n\nTaking the square root gives:\n\n\\[ v = \\sqrt{196.2} \\approx 14.0 \\, \\text{m/s} \\]\n\nThus, the speed of the mass at impact is approximately **14.0 m/s**.",
+   "thinking_chars": 0,
+   "seconds": 9.4,
+   "eval_tokens": 216,
+   "tok_per_s": 25.1
+  },
+  {
+   "id": "cb-beam",
+   "kind": "closed",
+   "question": "A simply supported beam spans 6 m and carries a uniform load of 5 kN/m. What is the maximum bending moment?",
+   "auto_correct": true,
+   "answer": "For a simply supported beam with a uniformly distributed load (UDL), the maximum bending moment occurs at mid-span and is given by:\n\n**M_max = (w * L²) / 8**\n\nwhere  \n- \\( w = 5 \\text{ kN/m} \\) (uniform load)  \n- \\( L = 6 \\text{ m} \\) (span length)\n\nSubstituting the values:\n\n\\( M_{max} = \\frac{5 \\text{ kN/m} \\times (6 \\text{ m})^2}{8} = \\frac{5 \\times 36}{8} \\text{ kN·m} = 22.5 \\text{ kN·m} \\)\n\n**Final answer:** The maximum bending moment is **22.5 kN·m**.",
+   "thinking_chars": 0,
+   "seconds": 7.1,
+   "eval_tokens": 172,
+   "tok_per_s": 25.1
+  },
+  {
+   "id": "cb-circuit",
+   "kind": "closed",
+   "question": "A 6 ohm and a 3 ohm resistor are in parallel, and that pair is in series with a 4 ohm resistor across 12 V. What current does the source supply?",
+   "auto_correct": true,
+   "answer": "To find the current supplied by the source, first calculate the equivalent resistance of the parallel resistors (R₁ = 6 Ω and R₂ = 3 Ω) using the formula:\n\n\\[ \\frac{1}{R_{\\text{parallel}}} = \\frac{1}{R_1} + \\frac{1}{R_2} \\]\n\n\\[ \\frac{1}{R_{\\text{parallel}}} = \\frac{1}{6} + \\frac{1}{3} = \\frac{1}{6} + \\frac{2}{6} = \\frac{3}{6} = \\frac{1}{2} \\]\n\\[ R_{\\text{parallel}} = 2 \\, \\Omega \\]\n\nThe total resistance in the circuit is the sum of the parallel combination and the series resistor (R₃ = 4 Ω):\n\n\\[ R_{\\text{total}} = R_{\\text{parallel}} + R_3 = 2 \\, \\Omega + 4 \\, \\Omega = 6 \\, \\Omega \\]\n\nUsing Ohm's Law (I = V/R), the current supplied by the 12 V source is:\n\n\\[ I = \\frac{V}{R_{\\text{total}}} = \\frac{12 \\, \\text{V}}{6 \\, \\Omega} = 2 \\, \\text{A} \\]\n\nTherefore, the source supplies a current of **2 A**.",
+   "thinking_chars": 0,
+   "seconds": 12.7,
+   "eval_tokens": 307,
+   "tok_per_s": 25.0
+  },
+  {
+   "id": "cb-carnot",
+   "kind": "closed",
+   "question": "What is the maximum (Carnot) efficiency of a heat engine running between 500 K and 300 K?",
+   "auto_correct": true,
+   "answer": "The Carnot efficiency for a heat engine operating between two temperatures is given by:\n\n\\[\n\\eta_{\\text{Carnot}} = 1 - \\frac{T_{\\text{cold}}}{T_{\\text{hot}}}\n\\]\n\nSubstituting the given temperatures (500 K as the hot reservoir and 300 K as the cold reservoir):\n\n\\[\n\\eta_{\\text{Carnot}} = 1 - \\frac{300\\ \\text{K}}{500\\ \\text{K}} = 1 - 0.6 = 0.4\n\\]\n\nThus, the maximum Carnot efficiency is **40 %**.",
+   "thinking_chars": 0,
+   "seconds": 5.9,
+   "eval_tokens": 140,
+   "tok_per_s": 25.3
+  },
+  {
+   "id": "cb-schwarzschild",
+   "kind": "closed",
+   "question": "Roughly what is the Schwarzschild radius of the Sun?",
+   "auto_correct": true,
+   "answer": "The Schwarzschild radius (Rs) of an object is given by the formula:\n\n\\[ R_s = \\frac{2GM}{c^2} \\]\n\nwhere \\( G \\) is the gravitational constant (\\(6.67430 \\times 10^{-11} \\, \\text{m}^3 \\, \\text{kg}^{-1} \\, \\text{s}^{-2}\\)), \\( M \\) is the mass of the object (for the Sun, \\( M \\approx 1.989 \\times 10^{30} \\, \\text{kg} \\)), and \\( c \\) is the speed of light in vacuum (\\(3 \\times 10^8 \\, \\text{m/s}\\)). Plugging in these values, the Schwarzschild radius of the Sun is approximately \\( R_s \\approx 2.95 \\, \\text{km} \\).",
+   "thinking_chars": 0,
+   "seconds": 7.8,
+   "eval_tokens": 188,
+   "tok_per_s": 25.2
+  },
+  {
+   "id": "cb-euler",
+   "kind": "closed",
+   "question": "For a pinned-pinned column, what is Euler's critical buckling load, and what happens to it if the column length is doubled?",
+   "auto_correct": true,
+   "answer": "Euler's critical buckling load for a pinned-pinned column is given by the formula:\n\n\\[ P_{cr} = \\frac{\\pi^2 E I}{(K L)^2} \\]\n\nwhere \\(E\\) is the modulus of elasticity, \\(I\\) is the moment of inertia, \\(L\\) is the actual length, and \\(K\\) is the effective length factor (which equals 1 for pinned-pinned conditions). If the column length is doubled (\\(L \\rightarrow 2L\\)), the critical load becomes one-fourth of its original value because \\(P_{cr} \\propto \\frac{1}{L^2}\\). Thus, doubling the length reduces the Euler buckling load to \\(P_{cr,new} = \\frac{1}{4} P_{cr,original}\\), maintaining the same units (e.g., Newtons).",
+   "thinking_chars": 0,
+   "seconds": 7.5,
+   "eval_tokens": 180,
+   "tok_per_s": 25.0
+  },
+  {
+   "id": "cb-hydro",
+   "kind": "closed",
+   "question": "Water flows at 2 cubic metres per second through a net head of 50 m into a turbine-generator that is 90 percent efficient. What electrical power is produced?",
+   "auto_correct": true,
+   "answer": "To calculate the electrical power produced, we use the formula:  \n\n**P = η · ρ · g · Q · H**\n\nwhere  \n- η = efficiency (0.90)  \n- ρ = density of water ≈ 1000 kg/m³  \n- g = acceleration due to gravity ≈ 9.81 m/s²  \n- Q = flow rate = 2 m³/s  \n- H = net head = 50 m  \n\nPlugging in the values:  \n\nP = 0.90 × 1000 kg/m³ × 9.81 m/s² × 2 m³/s × 50 m  \n  = 0.90 × 981,000 W  \n  ≈ 882,900 W  \n\n**Final answer:** The turbine-generator produces approximately **882.9 kilowatts (kW)** of electrical power.",
+   "thinking_chars": 0,
+   "seconds": 7.6,
+   "eval_tokens": 182,
+   "tok_per_s": 25.0
+  }
+ ]
+}

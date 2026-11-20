@@ -1,0 +1,66 @@
+20
+DENSITIES
+
+# DENSITIES OF THE ELEMENTS
+
+Average densities of liquid and solid elements in grams per c.c. at ordinary temperatures unless otherwise stated. For gaseous densities see p. 26. The density of a specimen may depend considerably on its state and previous treatment, e.g. the density of a cast metal is increased by drawing, rolling, or hammering. See Koppel in L.B.M.
+
+| Element. | Density. | Element. | Density. | Element. | Density. |
+| --- | --- | --- | --- | --- | --- |
+| Aluminium .. | 2'65 | Indium .. | 7'12 | Samarium | 7'8 |
+| Antimony .. | 6'62 | Iodine .. | 4'95 | Scandium | (?) |
+| Argon (liq.) .. | 1'4/-185° | Iridium .. | 22'41 | Selenium, amorph. | 4'8 |
+| Arsenic .. | 5'73 | Iron (pure) .. | 7'86 | " crystal. | 4'5 |
+| Barium .. | 3'75 | Krypton (liq.) .. | 2'16 | " liq. | 4'27 |
+| Beryllium .. | 1'93 | Lanthanum .. | 6'12 | Silicon | c. 2'3 |
+| Bismuth .. | 9'80 | Lead .. | 11'37 | Silver | 10'5 |
+| Boron .. | 2'5 (?) | Lithium .. | '534 | Sodium | '971 |
+| Bromine .. | 3'102/25° | Magnesium .. | 1'74 | Strontium | 2'54 |
+| Cadmium .. | 8'64 | Manganese .. | 7'39 | Sulphur, rhombic | 2'07 |
+| Caesium .. | 1'87 | Mercury (see p. 22) | 13'56/15° | " monoclinic | 1'96 |
+| Calcium .. | 1'55/29° | Molybdenum .. | 8'6 | " amorphous | 1'92 |
+| Carbon- |  | Neodymium | 6'96 | " liquid 113° | 1'81 |
+| Diamond .. | 3'52 | Neon (liq.) .. | (?) | Tantalum | 16'6 |
+| Graphite .. | 2'3 | Nickel | 8'9 | Tellurium | 6'25 |
+| Cerium .. | 6'68 | Niobium .. | 12'75 | Terbium | (?) |
+| Chlorine (liq.) .. | 2'49/0° | Nitrogen (liq.) | '79/-196° | Thallium | 11'9 |
+| Chromium .. | 6'50 | Osmium .. | 22'5 | Thorium | 11'3 |
+| Cobalt .. | 8'6 | Oxygen (liq.) | 1'27/-235° | Tin | 7'29 |
+| Copper .. | 8'93 | Palladium .. | 11'4 | Titanium | 3'54 |
+| Erbium .. | 4'77 (?) | Phosphorus, red | 2'20 | Tungsten | 17-18'8 |
+| Fluorine (liq.) .. | 1'11/-187° | yellow | 1'83 | Uranium | 18'7 |
+| Gadolinium .. | (?) | Platinum .. | 21'50 | Vanadium | 5'5 |
+| Gallium .. | 5'95 | Potassium .. | '862 | Xenon (liq.) | 3'5 |
+| Germanium .. | 5'47 | Praseodymium | 6'48 | Ytterbium | (?) |
+| Gold .. | 19'32 | Radium .. | (?) | Yttrium | 3'8 (?) |
+| Helium (liq.) | '15/B.P. | Rhodium .. | 12'44 | Zinc | 7'1 |
+| Hydrogen (liq.) | '07/B.P. | Rubidium .. | 1'532 | Zirconium | 4'15 |
+| " | '086/M.P. | Ruthenium .. | 12'3 |  |  |
+
+The densities of the alkali metals Li, Na, K, Rb, Cs are due to Richards and Brink, 1907; of He at -268^o·6, Onnes, 1908; of W, Gin, 1908; of Ta, Nb, and Th, von Bolton, 1905, 1907, 1908; of Ca, Goodwin, 1904; of Rh and Ir, Holborn, Henning, and Austin, 1904; of Br, Andrews and Carlton, 1907.
+
+# DENSITIES OF COMMON SUBSTANCES
+
+Average densities in grams per c.c. at ordinary temperatures. For densities of acids,
+alkalies, and other solutions, see pp. 23 et seq.; of “chemical compounds,” p. 109; of gases,
+p. 26; of other minerals, p. 126.
+
+| Substance. | Density. | Substance. | Density. | Substance. | Density. |
+| --- | --- | --- | --- | --- | --- |
+| Metals &amp; Alloys. |  | Coins (English) |  | Woods (seasoned). |  |
+| Iron, cast ... | 7'1-7'7 | silver§ | 10'31 | Ash ; mahogany | '6-'8 |
+| „ wrought ... | 7'8-7'9 | Constantan (Eu- reka) | 8'88 | Bamboo | c. '4 |
+| „ wire ... | 7'7 | German silver ¶ | 8'9 | Beach ; oak ; teak | '7-'9 |
+| Steel ... | 7'7-7'9 | Gunmetal | 8'0-8'4 | Box | '9-1'1 |
+| Brass (ordy.)* | 8'4-8'7 | Magnalium ** | c. 2 | Cedar | '5-'6 |
+| Brass weights | c. 8'4 | Manganin †† | 8'5 | Ebony | 1'1-1'3 |
+| Bronze (Cu, Sn) | 8'7-8'9 | Phosphor bronze ‡‡ | 8'7-8'9 | Lignum vitæ | 1'2-1'3 |
+| Coins (English) |  | Platinoid §§ | c. 9 | Pitchpine ; walnut | '6-'7 |
+| „ bronze † | 8'96 | Pt (90), Ir (10). | 21'62 | Red pine (deal) | '5-'7 |
+| „ gold ‡ | 17'72 |  |  | White pine | '4-'5 |
+
+* c. 66 Cu, 34 Zn. † 95 Cu, 4 Sn, 1 Zn. † 91| Au, 8| Cu. § 92| Ag, 7| Cu. | 60 Cu, 40 Ni.
+¶ 60 Cu, 15 Ni, 25 Zn. ** c. 70 Al, 30 Mg. †† 84 Cu, 12 Mn, 4 Ni. †‡ 92| Cu, 7 Sn, | P.
+§§ Described as German silver with a little tungsten.
+
+Digitized by Google

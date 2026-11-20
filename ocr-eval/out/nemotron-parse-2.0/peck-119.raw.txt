@@ -1,0 +1,17 @@
+<x_0.2031><y_0.0688>112.<x_0.2451><y_0.0859><class_Page-header>
+
+<x_0.4111><y_0.0719>POPULAR PHYSICS.<x_0.5879><y_0.0867><class_Title>
+
+<x_0.1982><y_0.1039>In order to repeat Torricelli’s experiment, take a glass tube about three feet in length, closed at one end and open at the other. Turning the closed end downwards, let it be filled with mercury. Then holding the finger over the open end, let it be inverted in a vessel of mercury, as shown in Fig. 75. On removing the finger, the mercury sinks in the tube until the column, AB, is about 30 inches high, when it comes to a state of equilibrium.<x_0.792><y_0.3523><class_Text>
+
+<x_0.1963><y_0.3563>In this condition, the mercury is sustained by the pressure of the air upon the surface of the free mercury in the vessel, transmitted according to the law explained in Article 70. At the level of the sea, the height of the column AB, is on an average not far from 30 inches, or 2+ feet.<x_0.5><y_0.5383><class_Text>
+
+<x_0.1924><y_0.5422>If we suppose the cross-section of the tube to be one square inch, the atmospheric pressure upon that surface must be sufficient to balance the weight of 30 cubic inches of mercury. Now the weight of 30 cubic inches of mercury is a little less than 15 lbs.; hence, we say the measure of the atmospheric pressure is 15 lbs. on each square inch.<x_0.4971><y_0.7617><class_Text>
+
+<x_0.1914><y_0.7781>A pressure of 15 lbs. on each square inch, is often called an atmosphere, and this becomes a unit for expressing the pressures of gases and vapors. Thus, when we say, in any given case, that the pressure of steam in a boiler is four<x_0.7852><y_0.8672><class_Text>
+
+<x_0.1904><y_0.8844>_Describe Torricelli’s experiment. How shown that the pressure is 15 lbs. on an inch?_ What unit of pressure is adopted for all gases and vapors? Example.<x_0.7842><y_0.9148><class_Footnote>
+
+<x_0.5215><y_0.1719><x_0.7812><y_0.7375><class_Picture>
+
+<x_0.626><y_0.743>Fig. 75.<x_0.6777><y_0.757><class_Caption>

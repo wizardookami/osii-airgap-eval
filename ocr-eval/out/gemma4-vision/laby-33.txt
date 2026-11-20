@@ -1,0 +1,58 @@
+20
+
+DENSITIES
+
+DENSITIES OF THE ELEMENTS
+
+Average densities of liquid and solid elements in grams per c.c. at ordinary temperatures
+unless otherwise stated. For gaseous densities see p. 26. The density of a specimen may
+depend considerably on its state and previous treatment, $\xi$ the density of a cast metal is
+increased by drawing, rolling, or hammering. See Koppel in L.B.M.
+
+| Element. | Density. | Element. | Density. | Element. | Density. | Element. | Density. |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Aluminium | $2^{55}$ | Indium | $7\text{.}12$ | Samarium | $7\text{.}8$ | Scandium | $4\text{.}5$ |
+| Antimony | $6\text{.}02$ | Iodine | $4\text{.}95$ | Scandium ($\xi$) | | | |
+| Argon (liq.) | $1^{4}_{4}$—$1^{8}_{5}$ | Iridium | $22\text{.}41$ | Selenium, amph. | $4\text{.}8$ | | |
+| Arsenic | $5\text{.}73$ | Iron (pure) | $7\text{.}86$ | Selenium, cryst. | $4\text{.}5$ | | |
+| Barium | $3\text{.}75$ | Krypton (liq.) | $2\text{.}16$ | Silicon | $3\text{.}23$ | | |
+| Beryllium | $2\text{.}85$ | Lithium | $0\text{.}51$ | Silver | $10\text{.}5$ | | |
+| Bismuth | $9\text{.}60$ | Lanthanum | $6\text{.}17$ | Sodium | $9\text{.}71$ | | |
+| Boron | $2\text{.}37$ | Lead | $11\text{.}37$ | Strontium | $2\text{.}54$ | | |
+| Bromine | $3\text{.}102^{5}$ | Magnesium | $1\text{.}74$ | Sulphur, rhombic | $2\text{.}07$ | | |
+| Cadmium | $5\text{.}64$ | Manganese | $7\text{.}20$ | | | | |
+| Calcium | $1\text{.}87$ | Mercury (see p. 22) | $13\text{.}56^{15}$ | | | | |
+| Carbon | $1\text{.}85^{20}$ | Molybdenum | $1\text{.}66$ | | | | |
+| Cerium | $6\text{.}79$ | Neodymium | $7\text{.}96$ | | | | |
+| Chromium | $7\text{.}19$ | Neon (liq.) | $1\text{.}15$ | | | | |
+| Cobalt | $8\text{.}6$ | Nickel | $8\text{.}9$ | | | | |
+| Copper | $8\text{.}93$ | Niobium | $7\text{.}275$ | | | | |
+| Fluorine (liq.) | $1\text{.}11^{17}$—$1\text{.}18^{17}$ | Oxygen (liq.) | $1\text{.}427^{18}$ | | | | |
+| Fluorine (gas) | | Palladium | $12\text{.}00$ | | | | |
+| Gallium | $5\text{.}95$ | Platinum | $21\text{.}55$ | | | | |
+| Germanium | $5\text{.}47$ | Plutonium, red | $1^{8}_{9}$ | | | | |
+| Gold | $19\text{.}33$ | | | | | | |
+| Helium (liq.) | $0\text{.}12^{19}$ | | | | | | |
+| Hydrogen (liq.) | $0\text{.}085/\text{M.P.}$ | Ruthenium | $12\text{.}3$ | | | | |
+
+$^{14}$ The densities of the alkali metals Li, Na, K, Rb, Cs are due to Richards and Brin, 1907; of He at $-268^{\circ}\text{C}$, Omnes, 1908; of W. Gin, 1908; of Ta, Nb, and Th, von Bolton, 1905; of $^{15}$ Ca, Goodwin, 1904; of Rb and Ir, Holborn, Henning, and Austin, 1904; of Br, Andrews and Carlton, 1907.
+
+DENSITIES OF COMMON SUBSTANCES
+
+| Substance. | Density. | Substance. | Density. | Substance. | Density. |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Metals & Alloys.** | | **Coins (English)** | | **Woods (seasoned).** | |
+| Iron, cast | $7\text{.}1$—$7\text{.}7$ | silver$^{20}$ | $10\text{.}31$ | Ash; mahogany | $6\text{.}8$ |
+| $\quad$ wrought $^{21}$ | $7\text{.}97$ | Constantin (Eureka) $^{22}$ | $8\text{.}8$ | Bamboo | $4\text{.}4$ |
+| Steel $^{23}$ | $7\text{.}77$—$7\text{.}89$ | $^{22}$reka | $7\text{.}9$ | Beech; oak; teak | $6\text{.}8$ |
+| Brass (ord.) $^{24}$ | $8\text{.}5^{25}$ | German silver $^{26}$ | $8\text{.}8$ | Box | $9\text{.}1$ |
+| Brass (heavy) $^{27}$ | $8\text{.}64$ | Gunmetal $^{28}$ | $8\text{.}0$—$8\text{.}4$ | Cedar | $5\text{.}6$ |
+| Bronze, Cu. Sn. | $8\text{.}7$—$8\text{.}9$ | Copper $^{29}$ | $8\text{.}94$ | Ebony | $11\text{.}3$ |
+| Coins (English) | | Manganese $^{30}$ | | Elm | $12\text{.}3$ |
+| $\quad$ bronze $^{31}$ | $8\text{.}96$ | Platinum rose $^{32}$ | $8\text{.}77$ | Pitchpine; walnut | $6\text{.}7$ |
+| $\quad$ gold $^{33}$ | $17\text{.}72$ | Platinum $^{34}$ | $21\text{.}62$ | Red pine (red) $^{35}$ | $5\text{.}7$ |
+| | | Pt (Au), Ir (10) | | White pine | $4\text{.}5$ |
+
+$^{21}$ Cu $66$, Ca $34$, Zn $^{22}$ Cu $95$, Ca $4$, Sn $^{23}$ Au $76$, Ca $32$, Ni $^{24}$ Au $74$, Ag $^{25}$ Au $71$. $^{26}$ Cu $60$, Ca $40$, Ni $^{27}$ Cu $15$, Ni $25$, Zn. $^{28}$ $\xi$ Ca, Al $30$, Mg. $^{29}$ $\xi$ Cu $12$, Mn $4$, Ni. $^{30}$ $\xi$ Described as German silver with a tinsel coating.
+
+Digitized by Google

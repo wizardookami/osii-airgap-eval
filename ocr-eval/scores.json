@@ -1,0 +1,332 @@
+{
+ "preocr-native": {
+  "chute-298": {
+   "cer": 0.00784313725490196,
+   "wer": 0.006153846153846154,
+   "wrec": 0.9938461538461538,
+   "facts": 6,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": false
+  },
+  "friz-32": {
+   "cer": 0.013157894736842105,
+   "wer": 0.019933554817275746,
+   "wrec": 0.9933554817275747,
+   "facts": 5,
+   "facts_n": 5,
+   "seconds": null,
+   "empty": false
+  },
+  "godf-63": {
+   "cer": 0.0006101281269066504,
+   "wer": 0.00315955766192733,
+   "wrec": 0.9968404423380727,
+   "facts": 7,
+   "facts_n": 7,
+   "seconds": null,
+   "empty": false
+  },
+  "godf-75": {
+   "cer": 0.002962962962962963,
+   "wer": 0.022257551669316374,
+   "wrec": 0.9841017488076311,
+   "facts": 6,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": false
+  },
+  "hopk-28": {
+   "cer": 0.12294372294372294,
+   "wer": 0.12690355329949238,
+   "wrec": 0.8781725888324873,
+   "facts": 6,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": false
+  },
+  "laby-33": {
+   "cer": 0.06465787821720025,
+   "wer": 0.022900763358778626,
+   "wrec": 0.9809160305343512,
+   "facts": 14,
+   "facts_n": 14,
+   "seconds": null,
+   "empty": false
+  },
+  "laby-82": {
+   "cer": 0.17768147345612134,
+   "wer": 0.21241830065359477,
+   "wrec": 0.9215686274509803,
+   "facts": 8,
+   "facts_n": 8,
+   "seconds": null,
+   "empty": false
+  },
+  "mole-297": {
+   "cer": 0.3222918531781558,
+   "wer": 0.3835616438356164,
+   "wrec": 0.8721461187214612,
+   "facts": 7,
+   "facts_n": 7,
+   "seconds": null,
+   "empty": false
+  },
+  "peck-119": {
+   "cer": 0.014705882352941176,
+   "wer": 0.017793594306049824,
+   "wrec": 0.99644128113879,
+   "facts": 5,
+   "facts_n": 5,
+   "seconds": null,
+   "empty": false
+  },
+  "silb-112": {
+   "cer": 0.0335167583791896,
+   "wer": 0.07051282051282051,
+   "wrec": 0.9839743589743589,
+   "facts": 5,
+   "facts_n": 5,
+   "seconds": null,
+   "empty": false
+  },
+  "silb-115": {
+   "cer": 0.022644927536231884,
+   "wer": 0.04871794871794872,
+   "wrec": 0.982051282051282,
+   "facts": 4,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": false
+  },
+  "twiss-362": {
+   "cer": 0.0004923682914820286,
+   "wer": 0.005333333333333333,
+   "wrec": 0.9973333333333333,
+   "facts": 4,
+   "facts_n": 4,
+   "seconds": null,
+   "empty": false
+  }
+ },
+ "preocr-direct": {
+  "chute-298": {
+   "cer": 0.00784313725490196,
+   "wer": 0.006153846153846154,
+   "wrec": 0.9938461538461538,
+   "facts": 6,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": false
+  },
+  "friz-32": {
+   "cer": 0.013157894736842105,
+   "wer": 0.019933554817275746,
+   "wrec": 0.9933554817275747,
+   "facts": 5,
+   "facts_n": 5,
+   "seconds": null,
+   "empty": false
+  },
+  "godf-63": {
+   "cer": 0.0006101281269066504,
+   "wer": 0.00315955766192733,
+   "wrec": 0.9968404423380727,
+   "facts": 7,
+   "facts_n": 7,
+   "seconds": null,
+   "empty": false
+  },
+  "godf-75": {
+   "cer": 0.002962962962962963,
+   "wer": 0.022257551669316374,
+   "wrec": 0.9841017488076311,
+   "facts": 6,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": false
+  },
+  "hopk-28": {
+   "cer": 0.12294372294372294,
+   "wer": 0.12690355329949238,
+   "wrec": 0.8781725888324873,
+   "facts": 6,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": false
+  },
+  "laby-33": {
+   "cer": 0.06465787821720025,
+   "wer": 0.022900763358778626,
+   "wrec": 0.9809160305343512,
+   "facts": 14,
+   "facts_n": 14,
+   "seconds": null,
+   "empty": false
+  },
+  "laby-82": {
+   "cer": 0.17768147345612134,
+   "wer": 0.21241830065359477,
+   "wrec": 0.9215686274509803,
+   "facts": 8,
+   "facts_n": 8,
+   "seconds": null,
+   "empty": false
+  },
+  "mole-297": {
+   "cer": 0.3222918531781558,
+   "wer": 0.3835616438356164,
+   "wrec": 0.8721461187214612,
+   "facts": 7,
+   "facts_n": 7,
+   "seconds": null,
+   "empty": false
+  },
+  "peck-119": {
+   "cer": 0.014705882352941176,
+   "wer": 0.017793594306049824,
+   "wrec": 0.99644128113879,
+   "facts": 5,
+   "facts_n": 5,
+   "seconds": null,
+   "empty": false
+  },
+  "silb-112": {
+   "cer": 0.0335167583791896,
+   "wer": 0.07051282051282051,
+   "wrec": 0.9839743589743589,
+   "facts": 5,
+   "facts_n": 5,
+   "seconds": null,
+   "empty": false
+  },
+  "silb-115": {
+   "cer": 0.020380434782608696,
+   "wer": 0.04358974358974359,
+   "wrec": 0.982051282051282,
+   "facts": 4,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": false
+  },
+  "twiss-362": {
+   "cer": 0.0004923682914820286,
+   "wer": 0.005333333333333333,
+   "wrec": 0.9973333333333333,
+   "facts": 4,
+   "facts_n": 4,
+   "seconds": null,
+   "empty": false
+  }
+ },
+ "osii-banyan-nemotron": {
+  "chute-298": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": true
+  },
+  "friz-32": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 5,
+   "seconds": null,
+   "empty": true
+  },
+  "godf-63": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 7,
+   "seconds": null,
+   "empty": true
+  },
+  "godf-75": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": true
+  },
+  "hopk-28": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": true
+  },
+  "laby-33": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 14,
+   "seconds": null,
+   "empty": true
+  },
+  "laby-82": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 8,
+   "seconds": null,
+   "empty": true
+  },
+  "mole-297": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 7,
+   "seconds": null,
+   "empty": true
+  },
+  "peck-119": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 5,
+   "seconds": null,
+   "empty": true
+  },
+  "silb-112": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 5,
+   "seconds": null,
+   "empty": true
+  },
+  "silb-115": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 6,
+   "seconds": null,
+   "empty": true
+  },
+  "twiss-362": {
+   "cer": 1.0,
+   "wer": 1.0,
+   "wrec": 0.0,
+   "facts": 0,
+   "facts_n": 4,
+   "seconds": null,
+   "empty": true
+  }
+ }
+}

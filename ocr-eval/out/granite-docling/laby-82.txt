@@ -1,0 +1,10 @@
+<loc_227><loc_30><loc_243><loc_40>69
+<loc_279><loc_41><loc_414><loc_50>VELOCITY OF LIGHT
+<loc_149><loc_64><loc_312><loc_72>VELOCITY OF LIGHT IN VACUO
+<loc_68><loc_76><loc_393><loc_90>Mean value in vacuum = 2·9986 x 10" cm./sec. = 186,326 miles/sec. For values of r , the ratio between the E.M. and E.S. units, see below.
+<loc_47><loc_100><loc_443><loc_392>
+<loc_114><loc_402><loc_149><loc_409>Observer.
+<loc_234><loc_401><loc_268><loc_408>Observer.
+<loc_355><loc_401><loc_387><loc_407>Observer.
+<loc_47><loc_406><loc_413><loc_458>
+<loc_344><loc_478><loc_446><loc_494><logo>

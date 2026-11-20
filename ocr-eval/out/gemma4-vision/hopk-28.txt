@@ -1,0 +1,13 @@
+22 DYNAMO MACHINERY AND ALLIED SUBJECTS.
+
+A power of 0.21 erg-ten, or 0.28 horse power, was required to drive the machine at 720 revolutions on open circuit. An examination of the table shows that the efficiency of the machine is about 90 per cent., exclusive of friction. Comparing experiments 11 and 13, and also the last four experiments, it is seen that the electromotive force is proportional to the speed of rotation within the errors of observation. Experiments 14, 15, and 16 were intended to ascertain the effect of displacing the commutator brushes.
+
+The principal object of the experiments was to ascertain how the electromotive force depended on the current. This relation is represented by the curve shown in Fig. 4,
+
+[Graph showing a curve labeled "Electromotive Force" vs "Current". The y-axis is "Volts" from 0 to 100. The x-axis is "Current" from 0 to 70 Wetars. Points on the curve are numbered: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18.]
+Curves of Force and Current
+Speed 720 revolutions per minute
+
+FIG. 4.—CURVE OF FORCE AND CURRENT.
+
+in which the abscissæ represent the currents flowing, or the values of Q in the table, and the ordinates the electromotive forces, or the values of E reduced to a speed of 720 revolutions per minute. The curve may also be taken to represent the intensity of the magnetic field. It will be

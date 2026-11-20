@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "73299487722b4af098ca8ea8bf25002a",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "# DAFI 36-3003: Military Leave, Absence, and Special Duty Program Synthesis\n\nThis document synthesizes regulations regarding leave authority, accrual, various absence types, and special duty provisions for members of the Regular Air Force (RegAF), United States Space Force (USSF), Air Force Reserve (AFR), and Air National Guard (ANG) [dafi36-3003].\n\n## Roles and Responsibilities\n* **Policy & Implementation:** AF/A1PA and SF/S1PA develop personnel guidance, which is implemented by the Air Force Personnel Center Commander (AFPC/CC) [dafi36-3003]. \n* **Dissemination & Accounting:** MAJCOM/A1, AFRC/A1K, and NGB/A1 ensure guidance reaches subordinate units. Installation Finance (CPTS) manages base-level leave accounting and monitors LeaveWeb [dafi36-3003].\n* **Unit Commanders:** Responsible for establishing annual leave programs, enforcing guidelines, managing local schedules, and approving/denying emergency leave [dafi36-3003].\n\n## Leave Accrual, Accumulation, and Payment\nMembers accrue leave at a rate of 2.5 days per month of active duty (or 0.5 days for every 6 days of active duty) [dafi36-3003].\n\n* **Accumulation Limits:** Members may not carry more than 60 days of leave into the next fiscal year (FY) unless eligible for Special Leave Accrual (SLA). \"Use or Lose\" leave refers to any balance exceeding 60 days that is not used before 1 October [dafi36-3003].\n* **Special Leave Accrual (SLA):** Allows members in hostile fire/imminent danger pay areas or qualifying operational missions to accumulate leave beyond 60 days. Such leave may be retained up to 90 days until the end of the second FY following the year it was lost [dafi36-3003].\n* **Career Payment Cap:** Payment for accrued leave upon reenlistment, retirement, or separation is limited to 60 days in a military career [dafi36-3003]. Enlisted members may exercise a one-time option to sell up to 30 days of SLA when they would otherwise lose more than 90 accumulated days; this counts toward the 60-day career cap [dafi36-3003].\n* **Excess Leave:** A no-pay status for emergencies or relocation. Voluntary requests for emergency situations are limited to $\\le$ 60 cumulative days of ordinary, advance, and excess leave [dafi36-3003].\n\n## Leave Types and Absences\n\n### Chargeable Leave\nDeducted from the member's annual leave balance [dafi36-3003]:\n* **Annual (Ordinary):** For vacation, family needs, PCS, or post-deployment [dafi36-3003].\n* **Advance:** Based on expected future accrual; commanders may approve up to 30 days of negative balance [dafi36-3003].\n* **Emergency Leave:** For personal/family emergencies involving immediate family; includes initial periods and extensions up to 30 days each [dafi36-3003].\n* **En Route:** Authorized for PCS (at least 30 days if no excess leave is involved) [dafi36-3003].\n* **Terminal:** Taken during retirement or separation [dafi36-3003].\n* **Environmental and Morale (EML):** For overseas installations with adverse conditions [dafi36-3003].\n* **Appellate Leave:** Pending court-martial review [dafi36-3003].\n\n### Non-Chargeable Leave and Parental Support\nDoes not affect the annual leave balance [dafi36-3003]:\n* **Military Parental Leave Program (MPLP):** \n    * **Active Duty Parental Leave (ADPL):** 12 weeks for covered members [dafi36-3003].\n    * **Inactive Duty Parental Leave (IDPL):** 12 periods (4-hour increments) for RC or SFAS-NSD members. Extensions may be granted day-for-day (up to 2 years from the qualifying event) if unused IDPL would otherwise be lost due to active duty, in-residence training, or $\\ge$ 90 days of hospitalization [dafi36-3003].\n    * **Reserve Component Maternity Leave (RCML):** Up to six 4-hour increments within the first 8 weeks following a qualifying birth event (max two per day) [dafi36-3003]. In cases of stillbirth or miscarriage, the birth parent may receive up to six RCML periods, but neither the member nor spouse is eligible for IDPL [dafi36-3003].\n* **Bereavement Leave:** Up to 14 consecutive days for the death of a spouse or child. If a member has $\\ge$ 30 days of ordinary leave, they must use it until the balance is $< 30$ days before bereavement leave applies [dafi36-3003].\n* **Convalescent Leave:** For medical recuperation; typically limited to 30 days unless related to pregnancy/childbirth [dafi36-3003].\n* **Emergency Leave of Absence (ELA):** Up to 14 consecutive days for qualifying emergencies; limited to once per career [dafi36-3003].\n\n### Permissive Temporary Duty (PTDY) and Special Passes\nNon-chargeable absences authorized for specific reasons [dafi36-3003]:\n* **House Hunting:** Up to 10 total days for relocation [dafi36-3003].\n* **Pre-separation Relocation:** Up to 20 days (CONUS) or 30 days (OCONUS) [dafi36-3003].\n* **SkillBridge:** Up to 180 days for civilian training during the last 180 days of service [dafi36-3003].\n* **Medical/Other:** Organ/bone marrow donor travel and Laser Eye Surgery (including convalescence) [dafi36-3003].\n* **Passes:** Regular passes (non-duty days like weekends) and Special passes (3 or 4 days for occasions like reenlistment) [dafi36-3003].\n\n## Unique Provisions and Duty Status\n* **Special Programs:** Consecutive Overseas Tour (COT/IPCOT) provides travel allowances for transitions between overseas assignments. The Overseas Tour Extension Incentive Program (OTEIP) allows enlisted members to choose between 30 days of non-chargeable leave or a 15-day option with government transportation [dafi36-3003]. RC members may carry earned leave to future active duty long tours ($\\ge$ 30 days) via DAF Form 1089A [dafi36-3003].\n* **Duty Statuses:** Includes Active Duty, Active Guard Reserve (AGR) Duty (180+ consecutive days), Title 10, Title 32, Space Force Active Status (part-time/similar to Selected Reserve), and Air Reserve Component (ARC: AFR and ANG) [dafi36-3003].\n* **Absence Classifications:** Absent Over Leave (beyond authorized period), Absent With Leave (authorized absence), and Absent Without Leave (AWOL; unauthorized) [dafi36-3003].\n* **Family Definitions:** \n    * **Family Member:** Includes spouse, minor children from present marriage, children from former marriages with support obligations, and those with legal financial obligations [dafi36-3003].\n    * **Immediate Family (for Emergency Leave):** Parents (including stepparents), children (including step/illegitimate), siblings, sole surviving blood relatives, and *in loco parentis* persons [dafi36-3003]. \n    * ***In loco parentis***: A person providing home, necessities, and moral guidance for $\\ge$ 5 years before the member turned 21 or entered service [dafi36-3003].",
+ "citations": [
+  {
+   "file_id": "dafi36-3003",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 213878,
+  "input_windows": 3,
+  "model_calls": 5,
+  "strategy": "bounded_map_reduce",
+  "model": "gemma4:26b",
+  "document_title": "Department of the Air Force Instruction on Military Leave Program",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "gemma4:26b",
+   "title": {
+    "value": "INSTRUCTION 36-3003 MILITARY LEAVE PROGRAM",
+    "qualifier": null,
+    "evidence": "INSTRUCTION 36-3003\n26 FEBRUARY 2026\nPersonnel\nMILITARY LEAVE PROGRAM"
+   },
+   "author": {
+    "value": "Department of the Air Force",
+    "qualifier": null,
+    "evidence": "DEPARTMENT OF THE AIR FORCE"
+   },
+   "date": {
+    "value": "26 FEBRUARY 2026",
+    "qualifier": null,
+    "evidence": "26 FEBRUARY 2026"
+   },
+   "descriptive_title": {
+    "value": "Department of the Air Force Instruction on Military Leave Program",
+    "qualifier": null,
+    "evidence": null
+   },
+   "agency": {
+    "value": "Department of the Air Force",
+    "qualifier": null,
+    "evidence": "DEPARTMENT OF THE AIR FORCE"
+   },
+   "document_type": {
+    "value": "instruction",
+    "qualifier": null,
+    "evidence": "INSTRUCTION 36-3003"
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

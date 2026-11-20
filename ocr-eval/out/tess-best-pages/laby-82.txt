@@ -1,0 +1,56 @@
+69
+VELOCITY OF LIGHT
+
+VELOCITY OF LIGHT IN VACUO
+
+Mean value in vacuo = 2°9986 x 10" cm./gec. = 186,326 miles/sec. For
+values of 7, the ratio between the E.M. and E.S. units, see below.
+
+fom /soc] Method. Observer. fom /sec. Method. Observer.
+
+x 101° x 101°
+3°07 | Eclipse of one of | Romer, 1676 [2'999 | Rotating mirror Michelson, 1879
+Jupiter's moons | ,, corrected] 3-014 |Toothed wheel |Young&Forbes,'§1
+3'153 | Toothed wheel | Fizeau, 1849 [|2'9985 | Rotating mirror Michelson, 1882
+2986 | Rotating mirror | Foucault, 1862 { 2:9986 ” » |Newcomb, 1882
+3'004 | Toothed wheel | Cornu, 1878 |2:9986 | Toothed wheel |Perrotin, 1900
+
+VELOCITY OF LIGHT IN LIQUIDS
+
+. Vel. in vacuo Refractive index ‘
+
+Liquid. Vol. in liquid’ for Na D line. Method. Observer.
+Water . . 1'330 1°333/20° Rotating mirror | Michelson, 1883
+CS, . . . 1'758 1'627/20° » » » »
+
+VELOCITY OF HERTZIAN WAVES
+(See Blondlot and Gutton, Rep. Cong. Phys., Paris, 1900.)
+om. /sec, Observer. om. /see. Observer. | em. /sec. | Observer.
+
+x 1010 x 1010 x 10%
+
+2'989 Blondlot 3'003 Trowbridge 2'989 Saunders
+
+2°991 McClean and Duane 2-991 Mean
+
+|
+
+RATIO OF ELECTROMAGNETIC TO ELECTROSTATIC UNIT OF CHARGE
+
+This ratio “7” is a pure number, and is numerically equal to ,/u%, fe. on
+Maxwell's theory, to the velocity of electric disturbances, such as light and Hertzian
+waves, through a medium whose magnetic permeability is # and specific inductive
+capacity £ (See pp. 7 and 84.) For the velocity of light, see above.
+
+Most observers have used a ‘‘ capacity method ” of determining v. (See Gray,
+‘‘ Absolute Measurements ; and Rosa, Bull. Bureau of Standards, 1907.)
+
+v Observer. v Observer. v Observer.
+
+x 10° X 1010 x 101°
+2°963 J. ]. Thomson, 2997 | Thomson and} 3oor | Hurmuzescu, ’96
+
+1883 Searle, 1890 2'997 | Perot and Fabry
+2°982 Rowland, 1889 3'009 | Pellat, 1891 2'997 | Rosa & Dorsey,
+37000 Rosa, 1889 2'993 | Abraham, 1892 1907
+

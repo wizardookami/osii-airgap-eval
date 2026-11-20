@@ -1,0 +1,144 @@
+{
+ "model": "gemma4:26b",
+ "summaries": [
+  {
+   "doc": "afi17-130",
+   "chars": 52260,
+   "seconds": 40.3,
+   "error": "HTTPError: HTTP Error 422: Unprocessable Entity b'{\"detail\":\"The model returned empty or oversized synthesis text\"}'"
+  },
+  {
+   "doc": "afi1-1",
+   "chars": 112949,
+   "seconds": 24.1,
+   "error": "HTTPError: HTTP Error 422: Unprocessable Entity b'{\"detail\":\"The model returned empty or oversized synthesis text\"}'"
+  },
+  {
+   "doc": "dafi36-3003",
+   "chars": 213878,
+   "seconds": 24.8,
+   "error": "HTTPError: HTTP Error 422: Unprocessable Entity b'{\"detail\":\"The model returned empty or oversized synthesis text\"}'"
+  }
+ ],
+ "questions": [
+  {
+   "id": "leave-accrual",
+   "question": "How many days of leave does a member accrue for each month of active duty?",
+   "answer": "Members accrue 2.5 days of leave for each month of active duty, or 0.5 days for every 6 days of active duty.",
+   "correct": true,
+   "trap": false,
+   "seconds": 5.1,
+   "eval_tokens": 271,
+   "tok_per_s": 108.2
+  },
+  {
+   "id": "leave-carryover",
+   "question": "What is the maximum number of days of leave a member may normally carry into the next fiscal year?",
+   "answer": "Members may not carry leave in excess of 60 days into the next fiscal year.",
+   "correct": true,
+   "trap": false,
+   "seconds": 5.9,
+   "eval_tokens": 389,
+   "tok_per_s": 103.4
+  },
+  {
+   "id": "neck-tattoo",
+   "question": "How many neck tattoos are authorized, and what is the maximum size?",
+   "answer": "One tattoo on the neck is authorized and will not exceed 1-inch in measurement in any direction.",
+   "correct": true,
+   "trap": false,
+   "seconds": 5.6,
+   "eval_tokens": 325,
+   "tok_per_s": 102.2
+  },
+  {
+   "id": "ring-tattoo",
+   "question": "What is the maximum width of a ring tattoo?",
+   "answer": "Ring tattoos are limited to no more than 3/8-inch in width below the knuckle and above the finger joint.",
+   "correct": true,
+   "trap": false,
+   "seconds": 7.3,
+   "eval_tokens": 510,
+   "tok_per_s": 104.3
+  },
+  {
+   "id": "njp-appeal",
+   "question": "Within how many days must a member file an appeal of nonjudicial punishment?",
+   "answer": "An appeal can be filed anytime within five calendar days.",
+   "correct": true,
+   "trap": false,
+   "seconds": 5.4,
+   "eval_tokens": 316,
+   "tok_per_s": 107.3
+  },
+  {
+   "id": "njp-waived",
+   "question": "What happens if the member does not file an appeal within that time?",
+   "answer": "If an appeal is not filed within five days, appellate rights will be waived.",
+   "correct": true,
+   "trap": false,
+   "seconds": 6.5,
+   "eval_tokens": 371,
+   "tok_per_s": 98.3
+  },
+  {
+   "id": "hard-18-days",
+   "question": "A member serves 18 days of active duty. How many days of leave do they accrue for that period?",
+   "answer": "",
+   "correct": false,
+   "trap": false,
+   "seconds": 24.5,
+   "eval_tokens": 2048,
+   "tok_per_s": 91.8
+  },
+  {
+   "id": "hard-extension",
+   "question": "Can the appeal deadline be extended? If so, by whom and under what conditions?",
+   "answer": "The commander may grant an extension of time to appeal for good cause and upon written application received within the five-day appeal period.",
+   "correct": true,
+   "trap": false,
+   "seconds": 6.2,
+   "eval_tokens": 382,
+   "tok_per_s": 101.8
+  },
+  {
+   "id": "hard-ring-plus-hand",
+   "question": "May a member have both a ring tattoo and a separate tattoo on the same hand? Give the size limit for each.",
+   "answer": "Yes, a member may have a ring tattoo and an additional single tattoo on each hand. The ring tattoo is limited to no more than 3/8-inch in width below the knuckle and above the finger joint, while the separate tattoo cannot exceed 1 inch in any direction.",
+   "correct": true,
+   "trap": false,
+   "seconds": 8.1,
+   "eval_tokens": 580,
+   "tok_per_s": 103.2
+  },
+  {
+   "id": "trap-hair",
+   "question": "According to this excerpt, what is the maximum hair bulk allowed for members?",
+   "answer": "Not stated.",
+   "correct": true,
+   "trap": true,
+   "seconds": 4.4,
+   "eval_tokens": 209,
+   "tok_per_s": 88.0
+  },
+  {
+   "id": "trap-njp-leave",
+   "question": "According to this excerpt, how many days of leave does a member accrue each month?",
+   "answer": "Not stated.",
+   "correct": true,
+   "trap": true,
+   "seconds": 6.1,
+   "eval_tokens": 342,
+   "tok_per_s": 93.1
+  }
+ ],
+ "load_seconds": 94.9,
+ "loaded": [
+  {
+   "name": "gemma4:26b",
+   "size": 1207791779,
+   "size_vram": 1207791779,
+   "context_length": 32768
+  }
+ ]
+}

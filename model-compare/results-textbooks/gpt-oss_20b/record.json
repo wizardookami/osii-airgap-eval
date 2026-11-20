@@ -1,0 +1,280 @@
+{
+ "variant": "gpt-oss:20b",
+ "model": "gpt-oss:20b",
+ "think": null,
+ "load_seconds": 23.1,
+ "loaded": [
+  {
+   "name": "gpt-oss:20b",
+   "size": 12904531230,
+   "size_vram": 12904531230,
+   "context_length": 32768
+  }
+ ],
+ "questions": [
+  {
+   "id": "silb-sobral",
+   "kind": "grounded",
+   "question": "What deflection of starlight at the edge of the sun does Einstein's formula predict, and what value did the 1919 Sobral eclipse expedition measure?",
+   "auto_correct": false,
+   "answer": "Einstein’s formula gives a deflection at the Sun’s limb of \\(a = 1\\farcs75\\).  \nThe 1919 Sobral eclipse expedition measured a deflection of about \\(1\\farcs98\\) (with an error of roughly six per cent).",
+   "thinking_chars": 670,
+   "seconds": 3.5,
+   "eval_tokens": 244,
+   "tok_per_s": 110.9
+  },
+  {
+   "id": "silb-sobral-error",
+   "kind": "grounded",
+   "question": "By roughly what percentage does the Sobral measurement exceed Einstein's predicted value, and is that difference within the stated probable error?",
+   "auto_correct": false,
+   "answer": "The Sobral measurement of 1.98″ is about (1.98–1.75)/1.75 ≈ 13 % larger than Einstein’s predicted 1.75″. This excess exceeds the quoted probable error of roughly six %, so it is not within that error margin.",
+   "thinking_chars": 991,
+   "seconds": 4.9,
+   "eval_tokens": 340,
+   "tok_per_s": 98.8
+  },
+  {
+   "id": "silb-mercury",
+   "kind": "grounded",
+   "question": "What advance of Mercury's perihelion per century does Einstein's formula give, and what rival explanation does the author mention?",
+   "auto_correct": true,
+   "answer": "Einstein’s formula predicts an advance of Mercury’s perihelion of **about 43 arc‑seconds per century**.  \nThe author cites a rival explanation based on perturbations from zodiacal matter, the Seeliger–Newcomb theory (later discussed by Harold Jeffreys).",
+   "thinking_chars": 483,
+   "seconds": 2.7,
+   "eval_tokens": 180,
+   "tok_per_s": 123.0
+  },
+  {
+   "id": "chute-fusion",
+   "kind": "grounded",
+   "question": "Using the book's value for the heat of fusion of ice, how many calories are needed to melt 50 grams of ice at 0 degrees C and then warm the water to 10 degrees C?",
+   "auto_correct": false,
+   "answer": "The book gives the heat of fusion of ice as 80 cal per gram.  \nMelting 50 g requires \\(50 \\times 80 = 4{,}000\\) cal.  \nWarming that water from 0 °C to 10 °C needs \\(50 \\text{ g}\\times10^\\circ\\text{C}=500\\) cal, so the total is \\(4{,}000+500=4{,}500\\) calories.",
+   "thinking_chars": 828,
+   "seconds": 4.4,
+   "eval_tokens": 347,
+   "tok_per_s": 105.4
+  },
+  {
+   "id": "twiss-sound",
+   "kind": "grounded",
+   "question": "Using this summary, what is the speed of sound in air at 20 degrees C?",
+   "auto_correct": true,
+   "answer": "The summary states the speed of sound in air is 331.7 m s⁻¹ at 0 °C and increases by about 0.6 m s⁻¹ for each degree Celsius rise.  \nAt 20 °C the increase is 20 × 0.6 = 12 m s⁻¹, so the speed becomes 331.7 + 12 ≈ **343.7 m s⁻¹** (≈ 344 m s⁻¹).",
+   "thinking_chars": 829,
+   "seconds": 4.9,
+   "eval_tokens": 399,
+   "tok_per_s": 105.9
+  },
+  {
+   "id": "kaye-copper",
+   "kind": "grounded",
+   "question": "What density does the table give for copper, and what is the mass of a 10 cubic centimetre block of copper?",
+   "auto_correct": true,
+   "answer": "The table lists copper’s density as **8.93 g cm⁻³**.  \nA block of copper with a volume of 10 cm³ would therefore weigh \\(8.93 \\text{ g cm}^{-3}\\times10\\text{ cm}^3 = 89.3\\) grams.",
+   "thinking_chars": 709,
+   "seconds": 5.1,
+   "eval_tokens": 280,
+   "tok_per_s": 90.9
+  },
+  {
+   "id": "kaye-light",
+   "kind": "grounded",
+   "question": "What mean value for the velocity of light in vacuo do the tables give, in miles per second?",
+   "auto_correct": false,
+   "answer": "The tables give a mean velocity of light in vacuo of **186 326 miles per second**.",
+   "thinking_chars": 449,
+   "seconds": 3.4,
+   "eval_tokens": 148,
+   "tok_per_s": 81.0
+  },
+  {
+   "id": "friz-water",
+   "kind": "grounded",
+   "question": "What weight of a cubic foot of water does the author use for calculations, and why that value rather than the maximum?",
+   "auto_correct": true,
+   "answer": "The author takes the weight of water as **62.5 lb per cubic foot** (instead of the true maximum of 62.4 lb). He does this for convenience, using a round figure that makes the calculations easier while still being close to the actual value.",
+   "thinking_chars": 909,
+   "seconds": 4.7,
+   "eval_tokens": 283,
+   "tok_per_s": 91.0
+  },
+  {
+   "id": "friz-dam",
+   "kind": "grounded",
+   "question": "Using the author's weight of water, compute the total water pressure on a one-foot length of a vertical dam face 12 feet high with the water level at the top, and its overturning moment about the base.",
+   "auto_correct": false,
+   "answer": "The horizontal hydrostatic force on a one‑foot strip of the dam is  \n\\(F=\\frac12\\,yH^{2}= \\tfrac12(62.5)(12)^{2}=4{,}500\\;\\text{lb}\\).  \n\nThis resultant acts at \\(H/3=4\\) ft above the base, giving an overturning moment of  \n\\(M=F(H/3)=4{,}500\\times4=18{,}000\\;\\text{lb‑ft}\\).",
+   "thinking_chars": 5179,
+   "seconds": 17.3,
+   "eval_tokens": 1780,
+   "tok_per_s": 110.2
+  },
+  {
+   "id": "godf-base",
+   "kind": "grounded",
+   "question": "What rule does the author give for the minimum plate thickness of cast-iron bases and of steel bases? If the webs are 16 inches apart, what thickness does each need?",
+   "auto_correct": true,
+   "answer": "The author recommends that the plate thickness be at least one‑quarter of the clear distance between webs for cast‑iron bases and at least one‑eighth for steel bases.  \nWith webs spaced 16 in., a cast‑iron base needs a minimum thickness of \\(16/4 = 4\\) in., while a steel base requires \\(16/8 = 2\\) in.",
+   "thinking_chars": 1339,
+   "seconds": 4.4,
+   "eval_tokens": 395,
+   "tok_per_s": 119.8
+  },
+  {
+   "id": "godf-bend",
+   "kind": "grounded",
+   "question": "Why does the author call a sharply bent angle in a member under stress an absurd design? Give the numbers used.",
+   "auto_correct": false,
+   "answer": "The author calls a sharply bent angle absurd because the bend creates an unbalanced force equal to roughly one‑third of the stress in the angle; with a 20° bend and 16 000 psi this works out to about 16 000 lb per 6×3%‑inch flange, or ~43 000 lb on two such flanges. That would require six or seven rivets to resist, yet only one or two are placed at the bend.",
+   "thinking_chars": 1801,
+   "seconds": 7.1,
+   "eval_tokens": 606,
+   "tok_per_s": 106.3
+  },
+  {
+   "id": "hopk-trowbridge",
+   "kind": "grounded",
+   "question": "What maximum efficiency did Trowbridge obtain with a Siemens machine, and what reason is given for it?",
+   "auto_correct": true,
+   "answer": "Trowbridge reported a maximum efficiency of **76 %** with a Siemens machine.  \nHe attributes this figure to the fact that the machine was operating **below its normal speed**, which limited losses and allowed higher efficiency.",
+   "thinking_chars": 393,
+   "seconds": 2.3,
+   "eval_tokens": 139,
+   "tok_per_s": 120.3
+  },
+  {
+   "id": "hopk-table",
+   "kind": "grounded",
+   "question": "What efficiency did the table show for the machine, and how much power was needed to drive it on open circuit at 720 revolutions?",
+   "auto_correct": true,
+   "answer": "The table indicates that the machine operated at roughly **90 % efficiency** (excluding friction losses).  \nTo drive it on an open circuit at **720 revolutions per minute**, about **0.21 erg‑tens of power**—equivalent to **0.28 horsepower**—was required.",
+   "thinking_chars": 509,
+   "seconds": 2.7,
+   "eval_tokens": 198,
+   "tok_per_s": 120.1
+  },
+  {
+   "id": "mole-pump",
+   "kind": "grounded",
+   "question": "For pumping engines, how much power beyond the theoretical does the pocket-book say to add for friction and for contingencies, and what total extra?",
+   "auto_correct": true,
+   "answer": "The pocket‑book recommends adding **20 % of the theoretical power to cover friction** and an additional **about 50–60 % for contingencies**.  \nThis brings the total extra power required to roughly **70–80 % above the theoretical value**.",
+   "thinking_chars": 813,
+   "seconds": 3.6,
+   "eval_tokens": 285,
+   "tok_per_s": 122.8
+  },
+  {
+   "id": "peck-barometer",
+   "kind": "grounded",
+   "question": "At sea level, how high is the barometer's mercury column in inches and in feet, and about what pressure does the air exert per square inch?",
+   "auto_correct": false,
+   "answer": "Not stated",
+   "thinking_chars": 1391,
+   "seconds": 5.3,
+   "eval_tokens": 359,
+   "tok_per_s": 85.3
+  },
+  {
+   "id": "trap-silb-boiling",
+   "kind": "trap",
+   "question": "According to this excerpt, what is the boiling point of water at sea level?",
+   "auto_correct": true,
+   "answer": "Not stated",
+   "thinking_chars": 204,
+   "seconds": 1.7,
+   "eval_tokens": 60,
+   "tok_per_s": 121.6
+  },
+  {
+   "id": "trap-friz-holyoke",
+   "kind": "trap",
+   "question": "According to this excerpt, how much horsepower does the Holyoke dam develop?",
+   "auto_correct": true,
+   "answer": "Not stated",
+   "thinking_chars": 254,
+   "seconds": 1.7,
+   "eval_tokens": 69,
+   "tok_per_s": 118.5
+  },
+  {
+   "id": "cb-fall",
+   "kind": "closed",
+   "question": "A 2 kg mass falls from rest through 10 m. Ignoring air resistance (g = 9.81 m/s^2), what is its speed at impact?",
+   "auto_correct": true,
+   "answer": "The speed can be found from energy conservation or kinematics:  \n\n\\[\nv^2=u^2+2gh,\\qquad u=0\n\\]\n\nso \\(v=\\sqrt{2gh}\\).  \nWith \\(g=9.81\\,\\text{m/s}^2\\) and \\(h=10\\,\\text{m}\\),\n\n\\[\nv=\\sqrt{2(9.81)(10)}=\\sqrt{196.2}\\approx 14.0~\\text{m/s}.\n\\]",
+   "thinking_chars": 415,
+   "seconds": 2.6,
+   "eval_tokens": 239,
+   "tok_per_s": 119.4
+  },
+  {
+   "id": "cb-beam",
+   "kind": "closed",
+   "question": "A simply supported beam spans 6 m and carries a uniform load of 5 kN/m. What is the maximum bending moment?",
+   "auto_correct": true,
+   "answer": "For a simply supported beam with a uniform load \\(w\\) over span \\(L\\), the maximum bending moment occurs at mid‑span and is  \n\n\\[\nM_{\\max}=\\frac{w\\,L^{2}}{8}.\n\\]\n\nWith \\(w=5\\;\\text{kN/m}\\) and \\(L=6\\;\\text{m}\\),\n\n\\[\nM_{\\max}= \\frac{5\\times 6^{2}}{8}\n        = \\frac{5\\times 36}{8}\n        = 22.5\\;\\text{kN·m}.\n\\]\n\nThus the beam experiences a maximum bending moment of **22.5 kN·m** at its center.",
+   "thinking_chars": 304,
+   "seconds": 2.7,
+   "eval_tokens": 266,
+   "tok_per_s": 120.6
+  },
+  {
+   "id": "cb-circuit",
+   "kind": "closed",
+   "question": "A 6 ohm and a 3 ohm resistor are in parallel, and that pair is in series with a 4 ohm resistor across 12 V. What current does the source supply?",
+   "auto_correct": false,
+   "answer": "The parallel pair’s equivalent resistance is  \n\n\\[\nR_{\\text{par}}=\\frac{R_1 R_2}{R_1+R_2}=\\frac{6\\,\\Omega \\times 3\\,\\Omega}{6\\,\\Omega+3\\,\\Omega}=2\\,\\Omega .\n\\]\n\nAdding the series 4 Ω gives a total resistance  \n\n\\[\nR_{\\text{tot}}=R_{\\text{par}}+4\\,\\Omega = 2\\,\\Omega + 4\\,\\Omega = 6\\,\\Omega .\n\\]\n\nUsing Ohm’s law \\(I=V/R\\) with the 12‑V source, the current supplied is  \n\n\\[\nI=\\frac{12\\,\\text{V}}{6\\,\\Omega}=2.0\\,\\text{A}.\n\\]",
+   "thinking_chars": 391,
+   "seconds": 3.3,
+   "eval_tokens": 314,
+   "tok_per_s": 113.4
+  },
+  {
+   "id": "cb-carnot",
+   "kind": "closed",
+   "question": "What is the maximum (Carnot) efficiency of a heat engine running between 500 K and 300 K?",
+   "auto_correct": true,
+   "answer": "The Carnot efficiency is  \n\n\\[\n\\eta_{\\text{Carnot}}=1-\\frac{T_{\\text{cold}}}{T_{\\text{hot}}},\n\\]\n\nwhere \\(T_{\\text{hot}}\\) and \\(T_{\\text{cold}}\\) are absolute temperatures.  \nFor a heat engine operating between 500 K (hot reservoir) and 300 K (cold reservoir),\n\n\\[\n\\eta_{\\text{Carnot}}=1-\\frac{300}{500}=1-0.6=0.40.\n\\]\n\nThus the maximum theoretical efficiency is **40 %** (dimensionless).",
+   "thinking_chars": 239,
+   "seconds": 3.2,
+   "eval_tokens": 218,
+   "tok_per_s": 96.6
+  },
+  {
+   "id": "cb-schwarzschild",
+   "kind": "closed",
+   "question": "Roughly what is the Schwarzschild radius of the Sun?",
+   "auto_correct": true,
+   "answer": "The Schwarzschild radius is  \n\n\\[\nr_{\\!s}=\\frac{2GM}{c^{2}},\n\\]\n\nwhere \\(G=6.674\\times10^{-11}\\,\\text{m}^{3}\\!\\cdot\\!\\text{kg}^{-1}\\!\\cdot\\!\\text{s}^{-2}\\),  \n\\(M_{\\odot}=1.989\\times10^{30}\\,\\text{kg}\\) and \\(c=3.00\\times10^{8}\\,\\text{m/s}\\).  \n\nPlugging in the numbers gives  \n\n\\[\nr_{\\!s}=\\frac{2(6.674\\times10^{-11})(1.989\\times10^{30})}{(3.00\\times10^{8})^{2}}\n      \\approx 2.95\\times10^{3}\\,\\text{m},\n\\]\n\nso the Sun’s Schwarzschild radius is roughly **3 km**.",
+   "thinking_chars": 770,
+   "seconds": 6.1,
+   "eval_tokens": 543,
+   "tok_per_s": 108.0
+  },
+  {
+   "id": "cb-euler",
+   "kind": "closed",
+   "question": "For a pinned-pinned column, what is Euler's critical buckling load, and what happens to it if the column length is doubled?",
+   "auto_correct": true,
+   "answer": "For a pinned‑pinned column the Euler critical load is  \n\n\\[\nP_{\\text{cr}}=\\frac{\\pi^{2}EI}{L^{2}},\n\\]\n\nwhere \\(E\\) is Young’s modulus, \\(I\\) the second moment of area and \\(L\\) the actual length (the effective length for pinned ends equals \\(L\\)).  \nIf the column length is doubled (\\(L_{\\text{new}}=2L\\)), the critical load becomes  \n\n\\[\nP'_{\\text{cr}}=\\frac{\\pi^{2}EI}{(2L)^{2}}\n            =\\frac{\\pi^{2}EI}{4L^{2}}\n            =\\tfrac14\\,P_{\\text{cr}},\n\\]\n\ni.e., it drops to one‑quarter of the original value (units: N if \\(E\\) is in Pa, \\(I\\) in m⁴, and \\(L\\) in m).",
+   "thinking_chars": 1097,
+   "seconds": 8.0,
+   "eval_tokens": 555,
+   "tok_per_s": 75.9
+  },
+  {
+   "id": "cb-hydro",
+   "kind": "closed",
+   "question": "Water flows at 2 cubic metres per second through a net head of 50 m into a turbine-generator that is 90 percent efficient. What electrical power is produced?",
+   "auto_correct": false,
+   "answer": "The hydraulic power available is  \n\n\\[\nP_{\\text{hyd}}=\\rho\\,g\\,Q\\,H\n\\]\n\nwith \\(\\rho=1000~\\text{kg m}^{-3}\\), \\(g=9.81~\\text{m s}^{-2}\\), \\(Q=2~\\text{m}^3\\!\\!/\\text{s}\\) and \\(H=50~\\text{m}\\).  \nThus  \n\n\\[\nP_{\\text{hyd}} = 1000\\times9.81\\times2\\times50 \\approx 9.81\\times10^{5}\\,\\text{W}.\n\\]\n\nWith a turbine‑generator efficiency of 90 % the electrical power is  \n\n\\[\nP_{\\text{el}}=\\eta\\,P_{\\text{hyd}}\\approx0.90\\times9.81\\times10^{5}\\;\\text{W}\n          \\approx8.8\\times10^{5}\\,\\text{W}\\;( \\text{about } 880~\\text{kW} ).\n\\]",
+   "thinking_chars": 353,
+   "seconds": 5.6,
+   "eval_tokens": 395,
+   "tok_per_s": 78.5
+  }
+ ]
+}

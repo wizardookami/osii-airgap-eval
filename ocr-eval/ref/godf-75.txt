@@ -1,0 +1,74 @@
+of the member. This is exhibited not only in this detail
+but in many others herein shown.
+
+Case 27. This concerns angular bends in members
+under stress, such as flange angles of girders. It is
+illustrated at (a), Fig. 40. Apart from the possible in-
+jury to the metal, due to the forging, there is a force
+x which bisects the angle between the straight parts.
+For the part of the flange angle lying against the web
+this force is at least partially resisted, but for the out-
+standing leg of angle it is not resisted, and as a conse-
+quence the other part of the angle is overstressed.
+
+Assuming a bend of 20° and 6 x 1/2-in. outstanding
+flanges, the force x is about one-third of the stress in
+the angle. At 16,000 lbs. per sq. in. this force x would
+then be about 16,000 lbs. for each 6 x 1/2-in. flange. On
+the two angles, say 6 x 3 1/2 x 1/2-in., at 16,000 lbs. per
+sq. in. net section, the force x is about 43,000 lbs. This
+would require six or seven rivets, and there would be
+only one or two at the bend. The absolute absurdity
+of such a design is thus apparent. Sharp curves in
+members under stress have the same fault in a some-
+what less degree. Anything but long, easy curves should
+not be used, and the curved flange should be thick and
+as narrow as practicable. If bends are necessary they
+should be reinforced by plates against the web.
+
+Case 28. This is shown at (b), Fig. 40. It involves
+a combination of a bent splice plate, which has all of
+the faults of Case 27, with a faced joint of two members
+coming together at an angle. The faced joint is just
+a variation of Case 27, with the added uncertainty of
+a possible bad fit or an open joint. There are no rivets
+at the bend to take the force y.
+
+Case 29. This concerns failure to make truss mem-
+bers intersect at common points or at points of appli-
+cation of the load. One very common example is shown
+at (a). Fig. 41, a sketch of the ends of the chords of a
+roof truss. These often intersect a foot or two outside
+of the support. The result is that the chords are com-
+pelled to take bending moments for which they are not
+designed.
+
+It happens in the case of roof trusses that the cal-
+culated load is seldom realized, but this does not release
+the designer from the responsibility of making a con-
+sistent design. The case shown at (b), Fig. 41, is a truss
+supporting water tanks. Here every pound of the stress
+is there most of the time, and the use of such question-
+able design, with its possible fatal results, is utterly
+inexcusable. Enough imperfections will find their way
+into a structure without introducing gross errors that
+every structural designer should know are such.
+
+Case 30. The example shown in Fig. 42 belongs by
+itself. The designer evidently thought that though his
+chords did not intersect over the support, he had a deep
+girder to take the bending moment. At the inner end
+of this girder the bending moment must be taken by
+the chords acting individually in bending.
+
+Case 31. Sidewalk brackets are a prolific source of
+inconsistencies. Members will be duly proportioned and
+detailed for their stress up to the point of the main
+support, and then the stresses are sometimes lost sight
+of. Fig. 43, at (a), ought not to need any comment,
+but it is a very common style of sidewalk bracket design.
+It is hard to see how the few rivets in the floorbeam,
+which are generally only enough to carry properly the
+
+64
+

@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "1ff3dc88e531413b80a5f231cc92871e",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "# DAFI36-3003: Comprehensive Synthesis of Air Force Leave Policies and Personnel Definitions  \n\n**Document Overview**  \nThis synthesis consolidates the intermediate summaries derived from **DAFI\u202f36\u20113003 (26\u202fFeb\u202f2026)**, preserving original source IDs, uncertainty markers, and critical topics without introducing new factual content. It is organized into two primary sections: (1) a concise policy overview of key leave categories and operational considerations; and (2) an alphabetical glossary of essential terms used throughout the directive.\n\n---\n\n## 1. Policy Synthesis  \n\n### A. Chargeable Leave  \n| Category | Rule & Description |\n|----------|--------------------|\n| **Annual Leave** | Ordinary vacation/PCS/post\u2011deployment rest; must be used as accrued; excess forfeits at FY\u2011end balancing or separation unless SLA applies. |\n| **Advance Leave** | Granted when future accrual can cover the request; max\u202f30\u202fdays (or lesser of 30\u202fdays/remaining accrual). Approval delegated to squadron commanders, first sergeants, etc. |\n| **Emergency Leave** | Up to\u202f30\u202fdays initial; extensions up to\u202f30\u202fdays. Approved by unit commander or PERSCO Team Chief for deployed members. Travel may be funded (space\u2011available) but is chargeable unless government aircraft unavailable. |\n| **En Route Leave** | At least\u202f30\u202fdays authorized with any PCS; can combine accrued, advance, and terminal leave. Approval by losing unit commander; not entered in LeaveWeb but accounted on reassignment. |\n| **Terminal Leave** | Chargeable leave taken at retirement/separation. Unit commander may disapprove for military necessity or if separation must be immediate (e.g., PALACE\u202fCHASE). |\n| **Environmental & Morale Leave (EML)** | Ordinary leave from adverse overseas locations; funded EML provides government\u2011owned transport, unfunded uses space\u2011available. Extensions granted by MAJCOM/A1 equivalents. |\n\n### B. Non\u2011Chargeable Leave  \n| Category | Rule & Description |\n|----------|--------------------|\n| **Convalescent Leave** | Authorized for medical recuperation; \u2264\u202f30\u202fdays unless pregnancy (42\u202fdays) or extended with O\u20115/civilian\u2011equivalent approval. Ends on return to duty or hospitalization. |\n| **Military Parental Leave Program (MPLP)** | *Active Duty Parental Leave* (ADPL): 12\u202fweeks non\u2011chargeable after birth, adoption, or long\u2011term foster placement; may be taken incrementally (\u2265\u202f7\u202fdays per block) and combined with ordinary leave. Unused ADPL forfeits after 1\u202fyr unless extended for deployment/PCS >\u202f90\u202fdays, professional education >\u202f90\u202fdays, hospitalization >\u202f90\u202fdays, or other Secretary\u2011approved extenuating circumstances (max extension to 2\u202fyr).<br>*Inactive Duty Parental Leave* (IDPL): 12 periods of 4\u2011hour IDT leave after same qualifying events; each period counts as inactive\u2011duty training for retirement points and pay. RC/ANGL personnel may defer IDPL during \u2264\u202f12\u2011month active duty orders, with possible extension of the 1\u2011yr eligibility window. |\n| **Reserve Component Maternity Leave (RCML)** | Six 4\u2011hour IDT periods for birth parents; taken after ADPL or independently. Counts toward retirement points and pay. Unused RCML forfeits after 1\u202fyr unless extended under same criteria as ADPL. |\n| **Bereavement Leave** | Up to\u202f14\u202fdays non\u2011chargeable for death of spouse/child; may be combined with ordinary leave. |\n| **PTDY (Table\u202f4.3)** | Authorized for specific purposes (house hunting, relocation assistance, assisted reproductive technology, etc.). Rules include incremental use of house\u2011hunting days, dual\u2011military ART coverage, and new ADPL/IDPL rules (26\u201134). |\n| **Emergency Leave of Absence** | Non\u2011chargeable for serious medical condition of an immediate family member or other commander\u2011determined hardship. Approval authority not further delegated. |\n\n### C. Operational & Administrative Considerations  \n- **Leave Accrual & Balancing**: Members accrue\u202f2.5\u202fdays/month (\u2248\u202f0.5\u202fday per 6\u202fdays). Maximum carry\u2011over into next FY: **60\u202fdays**; excess forfeits unless SLA applies.  \n- **Special Leave Accrual (SLA)**: Enlisted members may earn an additional **30\u202fdays** of leave beyond the 60\u2011day cap, usable once per career and sellable within the overall 60\u2011day lifetime limit. SLA is automatically applied at FY\u2011end for eligible members; otherwise requested via DAF Form\u202f1089A.  \n- **Commander Recall**: Members may be recalled from chargeable leave for military necessity; such recalls are not charged as leave if \u2264\u202f3\u202fdays between departure and receipt of orders, unless travel is excessive.  \n\n---\n\n## 2. Glossary of Key Terms (Alphabetical)  \n\n| Term | Definition |\n|------|------------|\n| **Accrued Leave** | Earned at a rate of \\(2\\frac{1}{2}\\) calendar days per month of active service; balance must be \u2264\u202f60\u202fdays FY\u2011end unless SLA approved. Also called *earned leave*. [85] |\n| **Active Duty Long Tour (ADLT)** | ARC members called to AD for \u2265\u202f30",
+ "citations": [
+  {
+   "file_id": "dafi36-3003",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 213878,
+  "input_windows": 3,
+  "model_calls": 5,
+  "strategy": "bounded_map_reduce",
+  "model": "granite4.1:30b",
+  "document_title": "Air Force Military Leave Program Instruction",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "granite4.1:30b",
+   "title": {
+    "value": "Department of the Air Force Instruction 36-3003",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "author": {
+    "value": "Department of the Air Force",
+    "qualifier": null,
+    "evidence": "DEPARTMENT OF THE AIR FORCE"
+   },
+   "date": {
+    "value": "26 February 2026",
+    "qualifier": null,
+    "evidence": "26 FEBRUARY 2026"
+   },
+   "descriptive_title": {
+    "value": "Air Force Military Leave Program Instruction",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "agency": {
+    "value": "Department of the Air Force",
+    "qualifier": null,
+    "evidence": "DEPARTMENT OF THE AIR FORCE"
+   },
+   "document_type": {
+    "value": "instruction",
+    "qualifier": null,
+    "evidence": "INSTRUCTION"
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "ce892e467f9243f69802db1184d1fe06",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "# Air Force Culture, Standards, and Specialized Support Functions\n\nAir Force Instruction (AFI) 1-1 implements Air Force Policy Directive (AFPD) 1 to establish standards of conduct, performance, and discipline for uniformed members of the Regular Air Force, Air Force Reserve, and Air National Guard [afi1-1]. This instruction does not apply to civilian employees (governed by AFI 36-703) or the United States Space Force [afi1-1].\n\n## Mission, Vision, and Core Values\nThe Air Force mission is to \"Fly, Fight, and Win... Airpower anytime, anywhere,\" with a vision to be a trusted joint partner providing reliable Global Vigilance, Reach, and Power through core functions including Air Superiority, Global Strike, Rapid Global Mobility, Intelligence, Surveillance, and Reconnaissance, and Command and Control [afi1-1].\n\nAll Airmen are bonded by three Core Values:\n* **Integrity First:** Honesty, courage, accountability, and humility [afi1-1].\n* **Service Before Self:** Duty, loyalty, and respect [afi1-1].\n* **Excellence In All We Do:** Mission focus, discipline, and teamwork [afi1-1].\n\n## Performance and Leadership Frameworks\nThe Air Force assesses competency through Major Performance Areas (MPAs) and Airmen Leadership Qualities (ALQs) [afi1-1]:\n\n| Major Performance Area (MPA) | Airmen Leadership Qualities (ALQs) |\n| :--- | :--- |\n| Executing the Mission | Job Proficiency, Initiative, Adaptability |\n| Leading People | Teamwork, Emotional Intelligence, Communication |\n| Managing Resources | Stewardship, Accountability |\n| Improving the Unit | Decision Making, Innovation |\n\nLeadership is guided by **Mission Command**, a philosophy of decentralized execution based on trust and commander's intent, and a **Wingmen** culture where Airmen safeguard one another [afi1-1].\n\n## Standards of Conduct, Appearance, and Fitness\n### Professionalism and Ethics\nAirmen must adhere to the principles of public service and the Joint Ethics Regulation (JER) [afi1-1]. Professional relationships must not erode good order or discipline; specifically, fraternization between officers and enlisted members is prohibited if it prejudices discipline [afi1-1]. The Department of the Air Force (DAF) prohibits unlawful discrimination and harassment, including bullying, hazing, and sexual harassment [afi1-1].\n\n### Appearance and Physical Readiness\nUniformed personnel must follow DAFI 36-2903, emphasizing neatness, cleanliness, safety, uniformity, and military image; the uniform may not be used for partisan politics or private commercial interests [afi1-1]. To ensure mission readiness, Airmen undergo Physical Fitness Assessments (PFA) and Body Composition Assessments (BCA) using the Waist-to-Height Ratio ($\\text{WHtR}$) [afi1-1].\n\n## Organizational Structure and Specialized Support\nThe chain of command extends from the Secretary of the Air Force through all levels [afi1-1]. Key leadership roles include the **Command Chief Master Sergeant** (senior enlisted advisor) and the **First Sergeant** (link between commander and personnel regarding welfare and standards) [afi1-1].\n\nVarious specialized functions provide essential advisory support to commanders and Airmen [afi1-1]:\n* **Spiritual Fitness and Religious Affairs:** Chaplains and Religious Affairs Airmen advise on religion, ethics, and morale [afi1-1].\n* **Legal Services:** Judge advocates provide advice on military justice (UCMJ), contract law, and operations, while offering personal legal assistance [afi1-1]. Specialized components include the **Area Defense Counsel (ADC)** for accused personnel, **Victims\u2019 Counsel** for independent advocacy in sex-related or domestic violence cases, and the **Office of Special Trial Counsel (OSTC)** for specialized litigation [afi1-1].\n* **Public Affairs:** Serves as the commander's spokesperson to facilitate informed perceptions and exercise global influence [afi1-1].\n* **Equal Opportunity (EO) and SAPR:** EO manages training and complaints regarding unlawful discrimination; Sexual Assault Prevention and Response (SAPR) provides prevention and reporting options (restricted and unrestricted) [afi1-1].\n* **Inspector General (IG):** Operates the Air and Space Force Inspection System for unit readiness and the DAF Complaints Resolution Program for reporting misconduct or fraud without fear of reprisal [afi1-1].\n* **Safety Office:** Manages mishap prevention in flight, weapons, and occupational safety [afi1-1].",
+ "citations": [
+  {
+   "file_id": "afi1-1",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 112949,
+  "input_windows": 2,
+  "model_calls": 4,
+  "strategy": "bounded_map_reduce",
+  "model": "gemma4:26b",
+  "document_title": "Air Force Culture and Standards Instruction",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "gemma4:26b",
+   "title": {
+    "value": "AIR FORCE INSTRUCTION 1-1 Air Force Culture AIR FORCE STANDARDS",
+    "qualifier": null,
+    "evidence": "AIR FORCE INSTRUCTION 1-1\n18 AUGUST 2023\nIncorporating Change 1, 24 August 2025\nAir Force Culture\nAIR FORCE STANDARDS"
+   },
+   "author": {
+    "value": "AF/DS",
+    "qualifier": null,
+    "evidence": "OPR: AF/DS"
+   },
+   "date": {
+    "value": "2023-08-18",
+    "qualifier": "original publication date; Change 1 added 2025-08-24",
+    "evidence": "18 AUGUST 2023\nIncorporating Change 1, 24 August 2025"
+   },
+   "descriptive_title": {
+    "value": "Air Force Culture and Standards Instruction",
+    "qualifier": null,
+    "evidence": null
+   },
+   "agency": {
+    "value": "Department of the Air Force",
+    "qualifier": null,
+    "evidence": "Department of the Air Force (DAF)"
+   },
+   "document_type": {
+    "value": "instruction",
+    "qualifier": null,
+    "evidence": "This Air Force Instruction (AFI) implements Air Force Policy Directive (AFPD) 1"
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

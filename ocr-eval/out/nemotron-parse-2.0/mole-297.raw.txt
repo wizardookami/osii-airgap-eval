@@ -1,0 +1,53 @@
+<x_0.3477><y_0.2852>283<x_0.3701><y_0.2953><class_Page-header>
+
+<x_0.4092><y_0.2867>OF ENGINEERING FORMULE.<x_0.5869><y_0.2961><class_Title>
+
+<x_0.4424><y_0.3063>PUMPING ENGINES,<x_0.5537><y_0.3172><class_Section-header>
+
+<x_0.3604><y_0.318>**G = Number of gallons to be raised in 24 hours.**<x_0.6494><y_0.3305><class_List-item>
+
+<x_0.3613><y_0.3297>**F = Number of cube feet raised in 24 hours.**<x_0.6289><y_0.3406><class_List-item>
+
+<x_0.3633><y_0.3414>**h = Height in feet to which the water is to be raised.**<x_0.6504><y_0.3625><class_List-item>
+
+<x_0.3477><y_0.3633>\(IIP=\text{Actual horse-power required}\)<x_0.5635><y_0.375><class_Formula>
+
+<x_0.3477><y_0.3742>\(IIP=\frac{GXh}{4752000}\mathrm{or}\frac{FXh}{762088}.\)<x_0.5107><y_0.3992><class_Formula>
+
+<x_0.3457><y_0.4>20 per cent, must be added to overcome a friction, &c., and 50 or 60 per cent, more is usually allowed for contingencies, making a total of 70 or 80 per cent, additional power.<x_0.6514><y_0.4461><class_Text>
+
+<x_0.3467><y_0.4508>To find the Diameter of a Single-acting Pump,<x_0.6484><y_0.4617><class_Text>
+
+<x_0.3486><y_0.4641>**L = Length of stroke in feet.**<x_0.5293><y_0.475><class_List-item>
+
+<x_0.3467><y_0.4758>**G = Number of galls, to be delivered per minute.**<x_0.6445><y_0.4867><class_List-item>
+
+<x_0.3467><y_0.4875>**F = Number of cub, ft. to be delivered per minute.**<x_0.6484><y_0.4977><class_List-item>
+
+<x_0.3467><y_0.4984>**N = Number of strokes per minute.**<x_0.5625><y_0.5086><class_List-item>
+
+<x_0.3467><y_0.5094>**D = Diameter of pump in inches**<x_0.5479><y_0.5195><class_List-item>
+
+<x_0.3496><y_0.5203>**F = '00545 D<sup>2</sup> LN.**<x_0.4727><y_0.5289><class_List-item>
+
+<x_0.3467><y_0.5312>**G = '034 D<sup>2</sup> LN.**<x_0.458><y_0.5406><class_List-item>
+
+<x_0.4961><y_0.5359>_Note.--_These formulae give the net diameter of the pump-plunger; it is usual to increase the area of the plunger 3th, te allow for leakage, &c.<x_0.6514><y_0.6031><class_Text>
+
+<x_0.3447><y_0.5437>\(D=\sqrt{G}\)<x_0.4697><y_0.5719><class_Formula>
+
+<x_0.3447><y_0.5773>\(D=\sqrt{F}\)<x_0.4824><y_0.6055><class_Formula>
+
+<x_0.4072><y_0.6102>Useful Numbers for Pumps,<x_0.5889><y_0.6195><class_Section-header>
+
+<x_0.3877><y_0.6227>**D = Diameter of pump in inches.**<x_0.5918><y_0.6328><class_List-item>
+
+<x_0.3887><y_0.6336>**S = Stroke of pump in inches.**<x_0.5752><y_0.6445><class_List-item>
+
+<x_0.3887><y_0.6453>**D,2 S × '7854 = cubic inches.**<x_0.5742><y_0.6555><class_List-item>
+
+<x_0.3887><y_0.6562>**D,2 S × '002833 =gallons.**<x_0.5547><y_0.6664><class_List-item>
+
+<x_0.3887><y_0.6672>**D,2 S × '0004545 = cubic feet.**<x_0.5762><y_0.6773><class_List-item>
+
+<x_0.3887><y_0.6781>**D,2 S × '02833 = lbs. fresh water.**<x_0.5977><y_0.6891><class_List-item>

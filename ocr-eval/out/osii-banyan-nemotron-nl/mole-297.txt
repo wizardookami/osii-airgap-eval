@@ -1,0 +1,34 @@
+283 OF ENGINEERING FORMULE.
+PUPING ENGINES,
+G = Number of gallons to be raised in 24 hours.
+F = Number of cube feet raised in 24 hours.
+h = Height in feet to which the water is to be
+raised.
+HIP = Actual horse-power required
+\(\mathrm{IIP}=\frac{G\times h}{4752000}\text{or}\frac{F\times h}{762088}'\)
+20 per cent, must be added to overcome a
+friction, etc., and 50 or 60 per cent, more is usually
+allowed for contingencies, making a total of 70 or
+80 per cent, additional power.
+To find the Diameter of a Single-acting Pump,
+L = Length of stroke in feet.
+G = Number of galls, to be delivered per minute.
+F = Number of cub, ft, to be delivered per minute.
+N = Number of strokes per minute.
+D = Diameter of pump in inches
+F = ^·00545 D^2 LN.
+G = ^·034 D^2 LN.
+Note.--These formulae
+give the net diameter of
+the pump-plunger; it is
+usual to increase the area
+of the plunger 3th, t-
+allow for leakage, etc.
+\(\includegraphics{}\text{Figure 1: The}\alpha_s^+\text{dependence of the}\beta_s^-\text{parameter as a function of the number of particles in the system where}\gamma=0.9\text{and}\delta=0.9\text{. The solid line is the fit to Eq. (2), while the dashed line is the fit to Eq. (3).}\alpha_s^+\beta_s^-\gamma=0.9\)
+Useful Numbers for Pumps.
+D = Diameter of pump in inches.
+S = Stroke of pump in inches.
+D,2 S × ^·7854 = cubic inches.
+D,2 S × ^·002833 = gallons.
+D,2 S × ^·0004545 = cubic feet.
+D,2 S × ^·02833 = lbs. fresh water.

@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "53a1b5e7a4d94b23baedfffea0b92d97",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "# **Air Force Cybersecurity Program Management: AFI\u202f17\u2011130 Overview**\n\n**Purpose:**  \nAFI\u202f17\u2011130 (13\u202fFeb\u202f2020) implements Air Force Policy Directive\u202f17\u20111, establishing a comprehensive cybersecurity program for all Air Force information technology (IT). It aligns with AFPD\u202f16\u201114 and DoDI\u202f8500.01, using the NIST Cybersecurity Framework as its foundation.\n\n**Key Elements**\n\n| **Section** | **Content Summary** |\n|-------------|----------------------|\n| **1 \u2013 Overview** | \u2022 Threats/vulnerabilities constantly challenge IT confidentiality, integrity, availability, and non\u2011repudiation.<br>\u2022 The program balances mission capability with risk across the IT lifecycle (requirement \u2192 decommissioning).<br>\u2022 Applies to all Air Force IT that processes or stores unclassified/ classified information. |\n| **2 \u2013 Roles & Responsibilities** | \u2022 **SAF/CN** (Deputy CIO): coordinates cybersecurity policy.<br>\u2022 **SAF/CNZ** (CISO): oversees AF\u2011wide program, aligns with DoD\u202f8500.01.<br>\u2022 **Risk Executive Function**: led by SAF/CNZ; provides enterprise risk management.<br>\u2022 **Authorizing Official (AO)**: accepts IT risk for \u201cmoderate/low\u201d postures; high risks reviewed by Deputy CIO.<br>\u2022 **MAJCOM Cybersecurity Office, 16th\u202fAF, Wing CSO, Communications Squadron Commander, Unit Commander, ISO/Program Manager, ISSM, Authorized User** \u2013 each has defined duties (see AFI for full details). |\n| **3 \u2013 Cybersecurity Framework** (based on NIST SP\u202f800\u201153) | The five core functions are performed continuously: <br>1. **Identify** \u2013 Asset inventory, Functional Mission Analysis, vulnerability management, supply\u2011chain risk, lifecycle planning.<br>2. **Protect** \u2013 Identity & access control, cyber\u2011awareness training, encryption, configuration baseline (STIG/SG), cross\u2011domain solutions, physical protection, secure software development, insider\u2011threat mitigation, PED security, compliance with CCA/FITARA, proper disposal.<br>3. **Detect** \u2013 Continuous monitoring tools, CSSP agreements for AFIN connectivity, network traffic inspection, anomaly reporting to DoD\u202fCyber Crime Center.<br>4. **Respond** \u2013 Incident response procedures (AFI\u202f17\u2011203), immediate containment, post\u2011incident lessons\u2011learned integration, damage assessment for DIB unclassified data loss.<br>5. **Recover** \u2013 Annual tested recovery plan, integration of changes into lifecycle management. |\n| **Attachments** | Glossary of terms and acronyms (e.g., *Air Force information*, *Privileged User*, *Vulnerability*) plus a comprehensive reference list (DoD directives, NIST SPs, AFI series, etc.). |\n\n**Compliance & Implementation**  \n- Mandatory compliance for all civilian employees, uniformed personnel, Guard/Reserve members, and contractors as contractually required.  \n- Tier\u2011based waiver authority (T\u20110 to T\u20113) follows AFI\u202f33\u2011360; changes routed via AF\u202fForm\u202f847 to SAF/CNZ.  \n- Records must be managed per AFMAN\u202f33\u2011363.\n\n**Conclusion**  \nAFI\u202f17\u2011130 provides a structured, risk\u2011based cybersecurity governance model that integrates policy, operational practices, and continuous monitoring to safeguard Air Force IT assets while enabling mission success.",
+ "citations": [
+  {
+   "file_id": "afi17-130",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 52260,
+  "input_windows": 1,
+  "model_calls": 2,
+  "strategy": "single_pass",
+  "model": "granite4.1:30b",
+  "document_title": "Air Force Cybersecurity Program Management",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "granite4.1:30b",
+   "title": {
+    "value": "AIR FORCE INSTRUCTION 17-130",
+    "qualifier": null,
+    "evidence": "AIR FORCE INSTRUCTION 17-130"
+   },
+   "author": {
+    "value": "United States Air Force",
+    "qualifier": null,
+    "evidence": "BY ORDER OF THE SECRETARY\nOF THE AIR FORCE"
+   },
+   "date": {
+    "value": "13 February 2020",
+    "qualifier": null,
+    "evidence": "13 FEBRUARY 2020"
+   },
+   "descriptive_title": {
+    "value": "Air Force Cybersecurity Program Management",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "agency": {
+    "value": "Department of the Air Force",
+    "qualifier": null,
+    "evidence": "BY ORDER OF THE SECRETARY\nOF THE AIR FORCE"
+   },
+   "document_type": {
+    "value": "instruction",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

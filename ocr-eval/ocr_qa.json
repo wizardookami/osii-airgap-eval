@@ -1,0 +1,738 @@
+{
+ "osii-opencv": [
+  {
+   "id": "silb-sobral",
+   "page": "silb-115",
+   "answer": "Einstein's formula predicts a displacement of 1''.75. The 1919 Sobral eclipse expedition results were ultimately estimated to give a value of 1''.98 when reduced to r= R.",
+   "auto_correct": false
+  },
+  {
+   "id": "silb-sobral-date",
+   "page": "silb-115",
+   "answer": "The Sobral eclipse expedition took place on May 29, 1919. The results were estimated to have a probable error of about six per cent.",
+   "auto_correct": true
+  },
+  {
+   "id": "silb-mercury",
+   "page": "silb-112",
+   "answer": "Einstein's formula gives an advance of 43\" or 43.1\" per century for Mercury. The author mentions a rival explanation based on perturbing zodiacal matter, attributed to Seeliger-Newcomb and Harold Jeffreys.",
+   "auto_correct": true
+  },
+  {
+   "id": "chute-fusion",
+   "page": "chute-298",
+   "answer": "The heat of fusion of ice is 80 calories. In the book's example, 200 gm. of clean ice are placed in 500 gm. of water at 60°C.",
+   "auto_correct": true
+  },
+  {
+   "id": "twiss-sound",
+   "page": "twiss-362",
+   "answer": "The velocity of sound in air is 331.7 a at 0° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-copper",
+   "page": "laby-33",
+   "answer": "The table gives the density for copper as 8°93 and for gold as 19°32.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-iron-lead",
+   "page": "laby-33",
+   "answer": "The table gives the density for pure iron (Iron (pure)) as 7°86 and for lead as 11°37.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-light",
+   "page": "laby-82",
+   "answer": "The tables give a mean value for the velocity of light in vacuo of 186,326 miles/sec. Fizeau measured 3°153 km/s using a toothed wheel in 1849.",
+   "auto_correct": false
+  },
+  {
+   "id": "friz-water",
+   "page": "friz-32",
+   "answer": "For convenience of calculation, the author uses 62.5 pounds per cubic foot. The stated maximum weight is 62.4 pounds.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-base",
+   "page": "godf-63",
+   "answer": "A good rule for cast iron bases is to make the thickness of plate not less than one-fourth of the clear distance between webs. For cast or built steel plates, the thickness should be not less than one-eighth of the clear distance between webs.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-unit",
+   "page": "godf-63",
+   "answer": "The author assumes an upward unit pressure of 250 lbs. Using 12000 as units on steel and 8000 as units on cast iron.",
+   "auto_correct": false
+  },
+  {
+   "id": "godf-bend",
+   "page": "godf-75",
+   "answer": "On the two angles, the force x is about 43,000 lbs. This would require six or seven rivets.",
+   "auto_correct": true
+  },
+  {
+   "id": "hopk-table",
+   "page": "hopk-28",
+   "answer": "The efficiency of the machine is about 90 per cents, exclusive of friction. A power of 0.21 erg-ten, or 0.28 horse power, was required to drive the machine at 720 revolutions on open circuit.",
+   "auto_correct": true
+  },
+  {
+   "id": "mole-pump",
+   "page": "mole-297",
+   "answer": "To overcome friction, 20 per cent must be added, and 50 or 60 per cent more is usually allowed for contingencies. This makes a total of 70% to 80% additional power.",
+   "auto_correct": true
+  },
+  {
+   "id": "peck-barometer",
+   "page": "peck-119",
+   "answer": "At sea level, the mercury column is about 30 inches or 24 feet high. The book states the atmospheric pressure is 15 lbs. on each square inch.",
+   "auto_correct": false
+  }
+ ],
+ "osii-pageocr-200dpi": [
+  {
+   "id": "silb-sobral",
+   "page": "silb-115",
+   "answer": "Einstein's formula predicts a displacement of 1''.75 at the sun's edge. The 1919 Sobral eclipse expedition measured a value of 1''.098 when reduced to $r_0=R$.",
+   "auto_correct": false
+  },
+  {
+   "id": "silb-sobral-date",
+   "page": "silb-115",
+   "answer": "The Sobral eclipse expedition took place on May 29, 1919. The results were estimated to have a probable error of about six per cent.",
+   "auto_correct": true
+  },
+  {
+   "id": "silb-mercury",
+   "page": "silb-112",
+   "answer": "Einstein's formula gives an advance of 43\" or 43'-1 per century for Mercury. The author mentions a rival explanation based on perturbing zodiacal matter, attributed to Seeliger–Newcomb.",
+   "auto_correct": true
+  },
+  {
+   "id": "chute-fusion",
+   "page": "chute-298",
+   "answer": "The heat of fusion of ice is 80 calories. In the book's example, 200 gm. of clean ice are placed in 500 gm. of water at 60°C.",
+   "auto_correct": true
+  },
+  {
+   "id": "twiss-sound",
+   "page": "twiss-362",
+   "answer": "The velocity of sound in air is 331.7 m/s at 0° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-copper",
+   "page": "laby-33",
+   "answer": "The table gives the density for copper as 8°93 and for gold as 19°32.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-iron-lead",
+   "page": "laby-33",
+   "answer": "The table gives the density for pure iron (Iron (pure)) as 7°86 and for lead (Lead) as 11°37.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-light",
+   "page": "laby-82",
+   "answer": "The tables give a mean value for the velocity of light in vacuo of 186,326 miles/sec. Fizeau measured 3°153 x 10¹⁰ cm./sec. in 1849 using a toothed wheel.",
+   "auto_correct": false
+  },
+  {
+   "id": "friz-water",
+   "page": "friz-32",
+   "answer": "For convenience of calculation, the author uses 62.5 pounds per cubic foot. The stated maximum weight is 62.4 pounds.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-base",
+   "page": "godf-63",
+   "answer": "A good rule for cast iron bases is to make the thickness of plate not less than one-fourth of the clear distance between webs. For cast or built steel plates, the thickness should be not less than one-eighth of the clear distance between webs.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-unit",
+   "page": "godf-63",
+   "answer": "The author assumes an upward unit pressure of 250 lbs. Using 12000 and 8000 as units on steel and cast iron respectively.",
+   "auto_correct": false
+  },
+  {
+   "id": "godf-bend",
+   "page": "godf-75",
+   "answer": "On the two angles, the force x is about 43,000 lbs. This would require six or seven rivets.",
+   "auto_correct": true
+  },
+  {
+   "id": "hopk-table",
+   "page": "hopk-28",
+   "answer": "Not stated. (no OCR text)",
+   "auto_correct": false
+  },
+  {
+   "id": "mole-pump",
+   "page": "mole-297",
+   "answer": "To overcome friction, 20 per cent must be added, and 50 or 60 per cent more is allowed for contingencies. This makes a total of 70 to 80 per cent additional power.",
+   "auto_correct": true
+  },
+  {
+   "id": "peck-barometer",
+   "page": "peck-119",
+   "answer": "At sea level, the mercury column is about 30 inches or 24 feet high. The book states the atmospheric pressure is 15 lbs. on each square inch.",
+   "auto_correct": false
+  }
+ ],
+ "osii-tika": [
+  {
+   "id": "silb-sobral",
+   "page": "silb-115",
+   "answer": "Einstein's formula predicts a displacement of $1^\\circ.75$ at the sun's edge ($r_0=R$). The 1919 Sobral eclipse expedition measured a value of $1''.98$ when reduced to $r_0=R$.",
+   "auto_correct": false
+  },
+  {
+   "id": "silb-sobral-date",
+   "page": "silb-115",
+   "answer": "The Sobral eclipse expedition took place on May 29, 1919. The result was estimated to have a probable error of about six per cent.",
+   "auto_correct": true
+  },
+  {
+   "id": "silb-mercury",
+   "page": "silb-112",
+   "answer": "Einstein's formula gives an advance of 43\" or 43.1 per century for Mercury. The author mentions a rival explanation based on perturbing zodiacal matter, due to Seeliger—Newcomb.",
+   "auto_correct": true
+  },
+  {
+   "id": "chute-fusion",
+   "page": "chute-298",
+   "answer": "The heat of fusion of ice is 80 calories. In the book's example, 200 gm. of clean ice are placed in 500 gm. of water at 60° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "twiss-sound",
+   "page": "twiss-362",
+   "answer": "The velocity of sound in air is 331.7 at 0° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-copper",
+   "page": "laby-33",
+   "answer": "The table gives the density for copper as 8.93 and for gold as 19.32.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-iron-lead",
+   "page": "laby-33",
+   "answer": "The table gives the density for pure iron (Iron (pure)) as 7.86 grams per c.c. and for lead as 11.37 grams per c.c.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-light",
+   "page": "laby-82",
+   "answer": "The tables give a mean value for the velocity of light in vacuo of 186,326 miles/sec. Fizeau measured 3°153 x 10¹⁰ cm./sec. in 1849 using a toothed wheel method.",
+   "auto_correct": false
+  },
+  {
+   "id": "friz-water",
+   "page": "friz-32",
+   "answer": "For convenience of calculation, the author uses 62.5 pounds per cubic foot. The stated maximum weight is 62.4 pounds.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-base",
+   "page": "godf-63",
+   "answer": "A good rule for cast iron bases is to make the thickness of plate not less than one-fourth of the clear distance between webs. For cast or built steel plates, the thickness should be not less than one-eighth of the clear distance between webs.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-unit",
+   "page": "godf-63",
+   "answer": "The author assumes an upward unit pressure of 250 lbs. Using 12000 as units on steel and 3000 as units on cast iron.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-bend",
+   "page": "godf-75",
+   "answer": "On the two angles, the force x is about 43,000 lbs. This would require six or seven rivets.",
+   "auto_correct": true
+  },
+  {
+   "id": "hopk-table",
+   "page": "hopk-28",
+   "answer": "Not stated. (no OCR text)",
+   "auto_correct": false
+  },
+  {
+   "id": "mole-pump",
+   "page": "mole-297",
+   "answer": "Not stated. (no OCR text)",
+   "auto_correct": false
+  },
+  {
+   "id": "peck-barometer",
+   "page": "peck-119",
+   "answer": "At sea level, the mercury column is about 30 inches or 24 feet high. The book states the atmospheric pressure is 15 lbs. on each square inch.",
+   "auto_correct": false
+  }
+ ],
+ "tess-best-native": [
+  {
+   "id": "silb-sobral",
+   "page": "silb-115",
+   "answer": "Einstein's formula predicts a displacement of 1\".75. The 1919 Sobral eclipse expedition results were ultimately estimated to give a value of 1°.98 when reduced to $\\theta=R$.",
+   "auto_correct": false
+  },
+  {
+   "id": "silb-sobral-date",
+   "page": "silb-115",
+   "answer": "The Sobral eclipse expedition took place on May 29, 1919. The result was estimated to have a probable error of about six per cent.",
+   "auto_correct": true
+  },
+  {
+   "id": "silb-mercury",
+   "page": "silb-112",
+   "answer": "Einstein's formula gives an advance of 43\" or 43.1\" per century for Mercury. The author mentions a rival explanation based on perturbing zodiacal matter, attributed to Seeliger-Newcomb and Harold Jeffreys.",
+   "auto_correct": true
+  },
+  {
+   "id": "chute-fusion",
+   "page": "chute-298",
+   "answer": "The heat of fusion of ice is 80 calories. In the book's example, 200 gm. of clean ice are placed in 500 gm. of water at 60° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "twiss-sound",
+   "page": "twiss-362",
+   "answer": "The velocity of sound in air is 331.7 ™ at 0° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-copper",
+   "page": "laby-33",
+   "answer": "The table gives the density for copper as 8.93 and for gold as 19.32.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-iron-lead",
+   "page": "laby-33",
+   "answer": "The table gives the density for pure iron (Iron (pure)) as 7.86 and for lead as 11.37.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-light",
+   "page": "laby-82",
+   "answer": "The tables give a mean value for the velocity of light in vacuo of 186,326 miles/sec. Fizeau measured 3'153 x 10^10 cm./sec. in 1849 using a toothed wheel method.",
+   "auto_correct": false
+  },
+  {
+   "id": "friz-water",
+   "page": "friz-32",
+   "answer": "For convenience of calculation, the author uses 62.5 pounds per cubic foot. The stated maximum weight is 62.4 pounds.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-base",
+   "page": "godf-63",
+   "answer": "A good rule for cast iron bases is to make the thickness of the plate not less than one-fourth of the clear distance between webs. For cast or built steel plates, the thickness should be not less than one-eighth of the clear distance between webs.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-unit",
+   "page": "godf-63",
+   "answer": "The author assumes an upward unit pressure of 250 lbs. Using 12000 and 3000 as units on steel and cast iron respectively.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-bend",
+   "page": "godf-75",
+   "answer": "On the two angles, the force x is about 43,000 lbs. This would require six or seven rivets.",
+   "auto_correct": true
+  },
+  {
+   "id": "hopk-table",
+   "page": "hopk-28",
+   "answer": "The table shows that the efficiency of the machine is about 90 per cent. A power of 0.21 erg-ten, or 0.28 horse power, was required to drive the machine at 720 revolutions on open circuit.",
+   "auto_correct": true
+  },
+  {
+   "id": "mole-pump",
+   "page": "mole-297",
+   "answer": "To overcome friction, 20 per cent must be added, and 50 or 60 per cent more is usually allowed for contingencies. This makes a total of 70 or 80 per cent additional power.",
+   "auto_correct": true
+  },
+  {
+   "id": "peck-barometer",
+   "page": "peck-119",
+   "answer": "At sea level, the mercury column is about 30 inches or 2½ feet high. The book states the atmospheric pressure is 15 lbs. on each square inch.",
+   "auto_correct": true
+  }
+ ],
+ "nemotron-parse-2.0": [
+  {
+   "id": "silb-sobral",
+   "page": "silb-115",
+   "answer": "Einstein's formula predicts a displacement of $1''.75$ when reduced to $r_0=R$. The 1919 Sobral eclipse expedition estimated a value of $1''.98$ with a probable error of about six per cent.",
+   "auto_correct": false
+  },
+  {
+   "id": "silb-sobral-date",
+   "page": "silb-115",
+   "answer": "The Sobral eclipse expedition took place on May 29, 1919. The result was estimated to have a probable error of about six per cent.",
+   "auto_correct": true
+  },
+  {
+   "id": "silb-mercury",
+   "page": "silb-112",
+   "answer": "Einstein's formula gives an advance of 43\" or 43\"·1 for Mercury per century. The author mentions a rival explanation based on perturbing zodiacal matter due to Seeliger--Newcomb.",
+   "auto_correct": true
+  },
+  {
+   "id": "chute-fusion",
+   "page": "chute-298",
+   "answer": "The heat of fusion of ice is 80 calories. In the book's example, 200 gm. of clean ice are placed in 500 gm. of water at 60° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "twiss-sound",
+   "page": "twiss-362",
+   "answer": "The velocity of sound in air is 331.7 m/sec at 0° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-copper",
+   "page": "laby-33",
+   "answer": "The table gives the density for copper as 8'93 and for gold as 19'32.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-iron-lead",
+   "page": "laby-33",
+   "answer": "The density for pure iron is 7'86 and the density for lead is 11'37.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-light",
+   "page": "laby-82",
+   "answer": "The mean value for the velocity of light in vacuo is 186,326 miles/sec. Fizeau measured 2'998 x 10^10 cm./sec. using a toothed wheel in 1849.",
+   "auto_correct": false
+  },
+  {
+   "id": "friz-water",
+   "page": "friz-32",
+   "answer": "For convenience of calculation, the author takes the weight to be 62.5 pounds per cubic foot. The stated maximum weight is 62.4 pounds.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-base",
+   "page": "godf-63",
+   "answer": "A good rule for cast iron bases is to make the thickness of plate not less than one-fourth of the clear distance between webs. For cast or built steel plates, the thickness should be not less than one-eighth of the clear distance between webs.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-unit",
+   "page": "godf-63",
+   "answer": "The author assumes an upward unit pressure of 250 lbs. The units assumed on steel and cast iron are 12000 and 3000, respectively.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-bend",
+   "page": "godf-75",
+   "answer": "On the two angles, the force x is about 43,000 lbs. This would require six or seven rivets.",
+   "auto_correct": true
+  },
+  {
+   "id": "hopk-table",
+   "page": "hopk-28",
+   "answer": "The efficiency of the machine is about 90 per cent, exclusive of friction. A power of 0.21 erg-ten, or 0.28 horse power, was required to drive the machine at 720 revolutions on open circuit.",
+   "auto_correct": true
+  },
+  {
+   "id": "mole-pump",
+   "page": "mole-297",
+   "answer": "To overcome friction, 20 per cent must be added, and 50 or 60 per cent more is usually allowed for contingencies. This makes a total of 70 or 80 per cent additional power.",
+   "auto_correct": true
+  },
+  {
+   "id": "peck-barometer",
+   "page": "peck-119",
+   "answer": "At sea level, the mercury column is about 30 inches or 2½ feet high. The book states that the atmospheric pressure is 15 lbs. on each square inch.",
+   "auto_correct": true
+  }
+ ],
+ "gemma4-vision": [
+  {
+   "id": "silb-sobral",
+   "page": "silb-115",
+   "answer": "Einstein's formula predicts a deflection of 1''-75 at the edge of the sun ($r_0 = R$). The 1919 Sobral eclipse expedition measured a value estimated to be 1''-98 when reduced to $r_0 = R$.",
+   "auto_correct": false
+  },
+  {
+   "id": "silb-sobral-date",
+   "page": "silb-115",
+   "answer": "The Sobral eclipse expedition took place on May 29, 1919. The results were estimated to give a value of 1''-98 with a probable error of about six per cent.",
+   "auto_correct": true
+  },
+  {
+   "id": "silb-mercury",
+   "page": "silb-112",
+   "answer": "Einstein's formula gives an advance of 43\" per century for Mercury. The author mentions a rival explanation based on perturbing zodiacal matter due to Seeliger-Newcomb.",
+   "auto_correct": true
+  },
+  {
+   "id": "chute-fusion",
+   "page": "chute-298",
+   "answer": "The heat of fusion of ice is 80 calories. In the book's example, 200 gm. of clean ice are placed in 500 gm. of water at 60° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "twiss-sound",
+   "page": "twiss-362",
+   "answer": "The velocity of sound in air is 331.7 m_sen at 0° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-copper",
+   "page": "laby-33",
+   "answer": "The table gives the density for copper as 8.93 and for gold as 19.33.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-iron-lead",
+   "page": "laby-33",
+   "answer": "The density for pure iron is 7.86 and the density for lead is 11.37.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-light",
+   "page": "laby-82",
+   "answer": "The mean value for the velocity of light in vacuo is 186,326 miles/sec. Fizeau measured 3·07 x 10¹⁰ cm./sec. in 1849 using the eclipse of one of Jupiter's moons.",
+   "auto_correct": false
+  },
+  {
+   "id": "friz-water",
+   "page": "friz-32",
+   "answer": "For convenience of calculation, the author uses 62.5 pounds per cubic foot. The stated maximum weight is 62.4 pounds.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-base",
+   "page": "godf-63",
+   "answer": "A good rule is to make the thickness of cast iron bases and steel plates not less than one-fourth of the clear distance between webs.",
+   "auto_correct": false
+  },
+  {
+   "id": "godf-unit",
+   "page": "godf-63",
+   "answer": "The author assumes an upward unit pressure of 20 pounds per square inch. The units on steel and cast iron are 1200 and 3000, respectively.",
+   "auto_correct": false
+  },
+  {
+   "id": "godf-bend",
+   "page": "godf-75",
+   "answer": "For the two angles, the force x is about 43,000 lbs. This would require six or seven rivets.",
+   "auto_correct": true
+  },
+  {
+   "id": "hopk-table",
+   "page": "hopk-28",
+   "answer": "The efficiency of the machine is about 90 per cent., exclusive of friction. A power of 0.21 erg-ten, or 0.28 horse power, was required to drive it at 720 revolutions on open circuit.",
+   "auto_correct": true
+  },
+  {
+   "id": "mole-pump",
+   "page": "mole-297",
+   "answer": "Twenty per cent must be added to overcome friction, and 50 or 60 per cent more is usually allowed for contingencies. This makes a total of 70 or 80 per cent additional power.",
+   "auto_correct": false
+  },
+  {
+   "id": "peck-barometer",
+   "page": "peck-119",
+   "answer": "At sea level, the mercury column is about 30 inches or 2½ feet high. The book states the atmospheric pressure is 15 lbs. on each square inch.",
+   "auto_correct": true
+  }
+ ],
+ "gemma4-vision-strips": [
+  {
+   "id": "silb-sobral",
+   "page": "silb-115",
+   "answer": "Einstein's formula predicts a deflection of 1''.75 at the edge of the sun. The 1919 Sobral eclipse expedition measured a value estimated to be 1''.98 when reduced to $r_0 = R$.",
+   "auto_correct": false
+  },
+  {
+   "id": "silb-sobral-date",
+   "page": "silb-115",
+   "answer": "The Sobral eclipse expedition took place on May 29, 1919. The results were estimated to have a probable error of about six per cent.",
+   "auto_correct": true
+  },
+  {
+   "id": "silb-mercury",
+   "page": "silb-112",
+   "answer": "Einstein's formula gives an advance of 43\" or 43\".1\" per century for Mercury. The author mentions a rival explanation based on perturbing zodiacal matter, attributed to Seeliger—Newcomb and Harold Jeffreys.",
+   "auto_correct": true
+  },
+  {
+   "id": "chute-fusion",
+   "page": "chute-298",
+   "answer": "The heat of fusion of ice is 80 calories. In the book's example, 200 gm. of clean ice are placed in 500 gm. of water at 60° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "twiss-sound",
+   "page": "twiss-362",
+   "answer": "The velocity of sound in air is 331.7 m/sec at 0° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-copper",
+   "page": "laby-33",
+   "answer": "The table gives the density for copper as 8'93 and for gold as 19'32.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-iron-lead",
+   "page": "laby-33",
+   "answer": "The density for pure iron is 7'86 and the density for lead is 11'37.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-light",
+   "page": "laby-82",
+   "answer": "The tables give a mean value in vacuo of 186,326 miles/sec. Fizeau measured 3·153 × 10¹⁰ cm./sec. using a toothed wheel in 1849.",
+   "auto_correct": false
+  },
+  {
+   "id": "friz-water",
+   "page": "friz-32",
+   "answer": "For convenience of calculation, the author uses 62.5 pounds per cubic foot. The stated maximum weight is 62.4 pounds.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-base",
+   "page": "godf-63",
+   "answer": "A good rule for cast iron bases is to make the thickness of plate not less than one-fourth of the clear distance between webs. For cast or built steel plates, the thickness should be not less than one-eighth of the clear distance between webs.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-unit",
+   "page": "godf-63",
+   "answer": "The author assumes an upward unit pressure of 250 lbs. Using 12000 and 3000 as units on steel and cast iron respectively.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-bend",
+   "page": "godf-75",
+   "answer": "On the two angles, the force x is about 43,000 lbs. This would require six or seven rivets.",
+   "auto_correct": true
+  },
+  {
+   "id": "hopk-table",
+   "page": "hopk-28",
+   "answer": "The efficiency of the machine is about 90 per cent., exclusive of friction. A power of 0.21 erg-ten, or 0.28 horse power, was required to drive the machine at 720 revolutions on open circuit.",
+   "auto_correct": true
+  },
+  {
+   "id": "mole-pump",
+   "page": "mole-297",
+   "answer": "Twenty per cent must be added to overcome friction, and 50 or 60 per cent more is usually allowed for contingencies. This makes a total of 70 or 80 per cent additional power.",
+   "auto_correct": false
+  },
+  {
+   "id": "peck-barometer",
+   "page": "peck-119",
+   "answer": "At sea level, the mercury column is about 30 inches or 2 1/2 feet high. The book states the atmospheric pressure is 15 lbs. on each square inch.",
+   "auto_correct": true
+  }
+ ],
+ "osii-banyan-nemotron-nl": [
+  {
+   "id": "silb-sobral",
+   "page": "silb-115",
+   "answer": "Einstein's formula predicts a deflection of $1''.75$ at the edge of the sun ($r_0=R$). The 1919 Sobral eclipse expedition measured a value estimated to be $1''.98$ when reduced to $r_0=R$.",
+   "auto_correct": false
+  },
+  {
+   "id": "silb-sobral-date",
+   "page": "silb-115",
+   "answer": "The Sobral eclipse expedition took place on May 29, 1919. The results were estimated to have a probable error of about six per cent.",
+   "auto_correct": true
+  },
+  {
+   "id": "silb-mercury",
+   "page": "silb-112",
+   "answer": "Einstein's formula gives an advance for Mercury of 43\" or 43\".1 per century. The author mentions a rival explanation based on perturbing zodiacal matter, attributed to Seeliger--Newcomb and Harold Jeffreys.",
+   "auto_correct": true
+  },
+  {
+   "id": "chute-fusion",
+   "page": "chute-298",
+   "answer": "The heat of fusion of ice is 80 calories. In the book's example, 200 gm. of clean ice are placed in 500 gm. of water at 60° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "twiss-sound",
+   "page": "twiss-362",
+   "answer": "The velocity of sound in air is 331.7 m^sec at 0° C.",
+   "auto_correct": true
+  },
+  {
+   "id": "kaye-copper",
+   "page": "laby-33",
+   "answer": "The table gives the density for copper as 8'93 and for gold as 19'32.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-iron-lead",
+   "page": "laby-33",
+   "answer": "The density for pure iron is 7'86 and the density for lead is 11'37.",
+   "auto_correct": false
+  },
+  {
+   "id": "kaye-light",
+   "page": "laby-82",
+   "answer": "The mean value for the velocity of light in vacuo is 186,326 miles/sec. Fizeau measured 2'998 x 10^10 cm./sec. using a toothed wheel in 1849.",
+   "auto_correct": false
+  },
+  {
+   "id": "friz-water",
+   "page": "friz-32",
+   "answer": "For convenience of calculation, the author uses 62.5 pounds per cubic foot. The stated maximum weight is 62.4 pounds.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-base",
+   "page": "godf-63",
+   "answer": "A good rule is to make the thickness of cast iron bases not less than one-fourth of the clear distance between webs. For cast or built steel plates, the thickness should be not less than one-eighth of the clear distance between webs.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-unit",
+   "page": "godf-63",
+   "answer": "The author assumes an upward unit pressure of 250 lbs. Using 12000 and 3000 as units on steel and cast iron respectively.",
+   "auto_correct": true
+  },
+  {
+   "id": "godf-bend",
+   "page": "godf-75",
+   "answer": "On the two angles, the force x is about 43,000 lbs. This would require six or seven rivets.",
+   "auto_correct": true
+  },
+  {
+   "id": "hopk-table",
+   "page": "hopk-28",
+   "answer": "The efficiency of the machine is about 90 per cent, exclusive of friction. A power of 0.21 erg-ten, or 0.28 horse power, was required to drive it at 720 revolutions on open circuit.",
+   "auto_correct": true
+  },
+  {
+   "id": "mole-pump",
+   "page": "mole-297",
+   "answer": "To overcome friction, 20 per cent must be added, and 50 or 60 per cent more is usually allowed for contingencies. This makes a total of 70 or 80 per cent additional power.",
+   "auto_correct": true
+  },
+  {
+   "id": "peck-barometer",
+   "page": "peck-119",
+   "answer": "At sea level, the mercury column is about 30 inches or 2½ feet high. The book states the atmospheric pressure is 15 lbs. on each square inch.",
+   "auto_correct": true
+  }
+ ]
+}

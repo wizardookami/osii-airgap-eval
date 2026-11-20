@@ -1,0 +1,42 @@
+69
+VELOCITY OF LIGHT
+VELOCITY OF LIGHT IN VACUO
+Mean value in vacuo = 2:9986 x 10^10 cm./sec. = 186,326 miles/sec. For values of
+v, the ratio between the E.M. and E.S. units, see below.
+| cm./sec. | Method. | Observer. | cm./sec. | Method. Observer. |
+| --- | --- | --- | --- | --- |
+| X 1010 | Eclipse of one of | Römer, 1676 | X 1010 |  |
+| 3'07 | Jupiter's moons | " corrected | 2'999 | Stratating mirror Michelson, 1879 |
+| 2'998 | Toothed wheel | Fizeau, 1849 | 3'014 | Toothed wheel Young&amp;Forbes,'81 |
+| 3'153 | Rotating mirror | Foucault, 1862 | 2'9985 | Stratating mirror Michelson, 1882
+Newcomb, 1882 |
+| 2'986 | Toothed wheel | Cornu, 1878 | 2'9986 | " " Perrotin, 1900 |
+| 3'004 |  |  |  |  |
+VELOCITY OF LIGHT IN LIQUIDS
+| Liquid. | Vel. in vacuo Vel. in liquid | Refractive index for
+Na D line. | Method. | Observer. |
+| --- | --- | --- | --- | --- |
+| Water CS2 .. | 1'330 1'758 | 1'333/20° 1'627/20° |
+Rotating mirror " " | Michelson, 1883 " " |
+VELOCITY OF HERTZIAN WAVES
+(See Blondlot and Gutton, Rep. Cong. Phys., Paris, 1900.)
+| cm./sec. | Observer. | cm./sec. | Observer. | cm./sec. | Observer. |
+| --- | --- | --- | --- | --- | --- |
+| X 1010 | Blondlot | X 1010 |  | X 1010 |  |
+| 2'989 | McClean | 3'003 | Trowbridge and Duane | 2'989 | Saunders Mean
+|
+RATIO OF ELECTROMAGNETIC TO ELECTROSTATIC UNIT OF CHARGE
+This ratio "v" is a pure number, and is numerically equal to \(\sqrt{k}\), i.e. on Maxwell’s
+theory, to the velocity of electric disturbances, such as light and Hertzian waves, through
+a medium whose magnetic permeability is μ and specific inductive capacity k. (See pp. 7
+and 84.) For the velocity of light, see above.
+Most observers have used a “capacity method” of determining v. (See Gray, “Absolute Measurements; and
+Rosa, Bull. Bureau of Standards, 1907.)
+| v | Observer. | v | Observer. | v | Observer. |
+| --- | --- | --- | --- | --- | --- |
+| X 1010 | J. J. Thomson, | X 1010 | Thomson and | X 1010 |  |
+| 2'963 | 1883 | 2'997 | Searle, 1890 | 3'001 | Hurmuzescu, '96 |
+| 2'982 | Rowland, 1889 | 3'009 | Pellat, 1891 | 2'997 | Perot and Fabry |
+| 3'000 | Rosa, 1889 | 2'993 | Abraham, 1892 | 2'997 | Rosa &amp; Dorsey,
+1907 |
+Digitized by Google

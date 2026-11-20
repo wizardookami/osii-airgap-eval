@@ -1,0 +1,558 @@
+OSII air-gapped install, wheelhouse method: step-by-step test procedure
+=======================================================================
+
+This procedure tests the wheelhouse method from start to finish in two Rocky
+Linux 8.10 containers:
+
+  Part A  Start a connected container (stands in for the RHEL 8 download machine)
+  Part B  Download everything into a bundle folder
+  Part C  Start a container with no network (stands in for the air-gapped system)
+  Part D  Install OSII from the bundle
+  Part E  Check the result, then stop and clean up
+
+There are two choices of air-gapped container:
+  - Rocky Linux 8.10 (osii-rhel8-airgap:test), as in step C2.
+  - Iron Bank UBI 8 minimal (registry1.dso.mil/ironbank/redhat/ubi/ubi8-minimal),
+    as in step C2-IB. It needs the extra RPM download in step A3, and it runs
+    OSII as the non-root UID 1001.
+
+In this method the Python packages are carried as plain .whl files plus pinned
+requirements files, instead of a uv cache. The air-gapped side builds the Python
+environments itself with "uv pip install", so it does not depend on one uv
+version. The rest (Node, npm cache, Tika, Ollama and models) is the same as the
+uv-cache method in EMAIL-download-request.txt, which this file does not change.
+
+WHAT IS DOWNLOADED
+
+ #  Item                                  Version / pin                      Size     License
+ 1  uv (Python package/project manager)   0.13.7                             16 MB    Apache-2.0 / MIT
+ 2  CPython (portable build)              3.12.16, build 20261026            33 MB    PSF
+ 3  Node.js (for the OSII dashboard)      22.23.5 LTS                        30 MB    MIT
+ 4  OSII source code                      commit 3e8054b9f1e3 (2026-11-13)   5 MB     see repo
+ 5  Apache Tika server jar                3.3.3 (version OSII pins)          71 MB    Apache-2.0
+ 6  Ollama (local LLM server)             0.40.16                            1.5 GB   MIT
+ 7  LLM: IBM Granite 4.1 30B (Q4_K_M)     granite4.1:30b                     17 GB    Apache-2.0
+ 8  Embedding model: Nomic Embed v1.5     nomic-embed-text:v1.5              274 MB   Apache-2.0
+ 9  Python packages (wheel files)         from OSII's uv.lock files          461 MB   various OSS
+10  Dashboard npm packages (npm cache)    from OSII's package-lock.json      171 MB   various OSS
+
+Total: about 19 GB. Item 9 is 152 .whl files plus 6 requirements files.
+
+
+==============================================================================
+PART A. START THE CONNECTED CONTAINER (run on the host)
+==============================================================================
+
+A1. Create the bundle folder on the host and start a blank Rocky 8.10 container
+    with that folder mounted. The downloads land on the host, so they survive
+    the container.
+
+mkdir -p $HOME/osii-wheelhouse-test
+docker run -d --name rocky8-wh-dl -v $HOME/osii-wheelhouse-test:/root/osii-wheelhouse-bundle rockylinux/rockylinux:8.10 sleep infinity
+
+A2. Open a shell in it:
+
+docker exec -it rocky8-wh-dl /bin/sh
+
+You are root in the container, so the "sudo" in step B0 is not needed there.
+On a real RHEL 8 machine, run Part B as a normal user and keep "sudo".
+
+A3. Iron Bank only: download the OS packages as RPMs (on the host, before
+    Part B, so the checksum manifest in step B12 covers them).
+
+UBI 8 minimal lacks tar, gzip, xz, zstd, find/xargs and make, and it has no
+network on the air-gapped side, so their RPMs are carried in the bundle and
+built into the image there. Run the downloads from the same Iron Bank image
+and tag the air-gapped side will use. You need to be logged in to
+registry1.dso.mil (docker login registry1.dso.mil) and have pulled the image.
+
+mkdir -p $HOME/osii-wheelhouse-test/ironbank/rpms
+cp $HOME/projects/OSII/uv-airgap/ubi8-minimal/Dockerfile $HOME/osii-wheelhouse-test/ironbank/
+
+The 6 tool RPMs (required):
+
+docker run --rm -v $HOME/osii-wheelhouse-test/ironbank/rpms:/rpms -w /rpms registry1.dso.mil/ironbank/redhat/ubi/ubi8-minimal:8.10 microdnf download --resolve --archlist=x86_64,noarch tar gzip xz zstd findutils make
+
+Optional, for OCR of scanned PDFs: tesseract needs 31 more RPMs. 29 of them
+are in the UBI repos. List them by name, keep --archlist (otherwise 32-bit
+copies are downloaded and the install fails), and do not add --resolve
+(it downloads 112 RPMs instead of 29):
+
+docker run --rm -v $HOME/osii-wheelhouse-test/ironbank/rpms:/rpms -w /rpms registry1.dso.mil/ironbank/redhat/ubi/ubi8-minimal:8.10 microdnf download --archlist=x86_64,noarch cairo fontconfig libgomp libicu pango dejavu-sans-fonts fontpackages-filesystem freetype fribidi harfbuzz libX11 libXext libXft libXrender expat giflib libjpeg-turbo pixman libpng libthai libtiff libwebp libxcb dejavu-fonts-common libX11-common libXau libdatrie graphite2 jbigkit-libs
+
+The other 2, tesseract and leptonica, are only in RHEL 8 AppStream. On a
+subscribed RHEL 8 machine:
+
+cd $HOME/osii-wheelhouse-test/ironbank/rpms && dnf download --archlist=x86_64 tesseract leptonica
+
+or copy tesseract-4.1.1-*.x86_64.rpm and leptonica-1.76.0-*.x86_64.rpm from
+the AppStream/Packages folder of the RHEL 8.10 install media.
+
+Test-only stand-in, if no RHEL subscription or media is at hand: Rocky Linux
+rebuilds the same RPMs. They are signed by Rocky, not Red Hat, so their key is
+copied in too; the Dockerfile imports any RPM-GPG-KEY-* file it finds. Do not
+use these for a real deployment.
+
+docker run --rm -v $HOME/osii-wheelhouse-test/ironbank/rpms:/rpms -w /rpms rockylinux/rockylinux:8.10 sh -c 'dnf -q -y install dnf-plugins-core && dnf -q download --archlist=x86_64 tesseract leptonica && cp /etc/pki/rpm-gpg/RPM-GPG-KEY-rockyofficial .'
+
+ls $HOME/osii-wheelhouse-test/ironbank/rpms | wc -l
+
+Expect 6 files, or 37 with OCR (38 with the Rocky key).
+
+
+==============================================================================
+PART B. DOWNLOAD (inside rocky8-wh-dl, or on the connected RHEL 8 machine)
+==============================================================================
+
+Run the steps in order, in one shell session, because later steps use the
+variables from earlier ones. If your network uses a TLS inspection proxy, also
+export SSL_CERT_FILE (for uv and pip) and NODE_EXTRA_CA_CERTS (for npm), each
+pointing to the corporate CA bundle in PEM format.
+
+--- B0. Prerequisites and bundle folder ---
+
+Check which of the required tools are installed:
+
+rpm -q curl tar xz zstd findutils
+
+Install only the ones reported as "not installed". On the blank Rocky 8.10
+image that is:
+
+sudo dnf install -y xz zstd findutils
+
+export BUNDLE_NAME=osii-wheelhouse-bundle
+export BUNDLE=$HOME/$BUNDLE_NAME
+mkdir -p $BUNDLE/uv $BUNDLE/python $BUNDLE/node $BUNDLE/osii $BUNDLE/tika $BUNDLE/ollama/models $BUNDLE/wheels $BUNDLE/reqs $HOME/osii-work
+
+--- B1. uv 0.13.7 ---
+
+cd $BUNDLE/uv
+curl -fLO https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-unknown-linux-gnu.tar.gz
+curl -fLO https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-unknown-linux-gnu.tar.gz.sha256
+sha256sum -c uv-x86_64-unknown-linux-gnu.tar.gz.sha256
+tar -xzf uv-x86_64-unknown-linux-gnu.tar.gz -C $HOME/osii-work
+mkdir -p $HOME/.local/bin
+install -m 0755 $HOME/osii-work/uv-x86_64-unknown-linux-gnu/uv $HOME/osii-work/uv-x86_64-unknown-linux-gnu/uvx $HOME/.local/bin/
+export PATH=$HOME/.local/bin:$PATH
+uv --version
+
+--- B2. Python 3.12.16 ---
+
+cd $BUNDLE/python
+curl -fL -o 'cpython-3.12.16+20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz' 'https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.12.16%2B20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz'
+curl -fsSL https://github.com/astral-sh/python-build-standalone/releases/download/20261026/SHA256SUMS | grep ' cpython-3.12.16+20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz$' > SHA256SUMS.python
+sha256sum -c SHA256SUMS.python
+
+Unpack it for use during the download. This Python's pip downloads the wheels.
+UV_PYTHON_DOWNLOADS=never makes uv use this Python instead of fetching its own.
+
+tar -xzf cpython-3.12.16+20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz -C $HOME/osii-work
+export PATH=$HOME/osii-work/python/bin:$PATH
+export UV_PYTHON_DOWNLOADS=never UV_CACHE_DIR=$HOME/osii-work/uv-scratch-cache
+python3.12 --version
+
+--- B3. Node.js 22.23.5 ---
+
+cd $BUNDLE/node
+curl -fLO https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz
+curl -fsSL https://nodejs.org/dist/v22.23.5/SHASUMS256.txt | grep ' node-v22.23.5-linux-x64.tar.xz$' > SHASUMS256.node
+sha256sum -c SHASUMS256.node
+
+--- B4. OSII source at the pinned commit ---
+
+cd $BUNDLE/osii
+curl -fL -o OSII-3e8054b9f1e3ebeea9d29e6cc7a5f2205b4b05a5.tar.gz https://github.com/sandialabs/OSII/archive/3e8054b9f1e3ebeea9d29e6cc7a5f2205b4b05a5.tar.gz
+cd $HOME/osii-work
+tar -xzf $BUNDLE/osii/OSII-3e8054b9f1e3ebeea9d29e6cc7a5f2205b4b05a5.tar.gz
+mv OSII-3e8054b9f1e3ebeea9d29e6cc7a5f2205b4b05a5 OSII
+
+--- B5. Apache Tika 3.3.3 ---
+
+cd $BUNDLE/tika
+curl -fLO https://archive.apache.org/dist/tika/3.3.3/tika-server-standard-3.3.3.jar
+curl -fLO https://archive.apache.org/dist/tika/3.3.3/tika-server-standard-3.3.3.jar.sha512
+echo "$(cat tika-server-standard-3.3.3.jar.sha512)  tika-server-standard-3.3.3.jar" | sha512sum -c -
+
+--- B6. Ollama 0.40.16 and the two models ---
+
+cd $BUNDLE/ollama
+curl -fLO https://github.com/ollama/ollama/releases/download/v0.40.16/ollama-linux-amd64.tar.zst
+curl -fsSL https://github.com/ollama/ollama/releases/download/v0.40.16/sha256sum.txt | grep 'ollama-linux-amd64.tar.zst$' > sha256sum.ollama
+sha256sum -c sha256sum.ollama
+mkdir -p $HOME/osii-work/ollama
+tar -I zstd -xf ollama-linux-amd64.tar.zst -C $HOME/osii-work/ollama
+OLLAMA_HOST=127.0.0.1:11439 OLLAMA_MODELS=$BUNDLE/ollama/models $HOME/osii-work/ollama/bin/ollama serve > $HOME/osii-work/ollama-serve.log 2>&1 &
+OLLAMA_HOST=127.0.0.1:11439 $HOME/osii-work/ollama/bin/ollama pull granite4.1:30b
+OLLAMA_HOST=127.0.0.1:11439 $HOME/osii-work/ollama/bin/ollama pull nomic-embed-text:v1.5
+OLLAMA_HOST=127.0.0.1:11439 $HOME/osii-work/ollama/bin/ollama list
+kill %1
+
+(If "kill %1" reports no such job, use: pkill -f 'ollama serve')
+
+Time saver for the container test: if you already downloaded the models with
+the uv-cache method, you can copy that bundle's ollama/models folder into
+$HOME/osii-wheelhouse-test/ollama/models on the host instead of pulling again.
+
+--- B7. Generate lock files for the processor modules ---
+
+The processor modules ship without uv.lock files. "uv lock" creates them, pinned
+to exact versions. Step B11 packs them with the source.
+
+cd $HOME/osii-work/OSII/osii-processor-modules/llm-wiki-enrichers && uv lock --python 3.12
+cd $HOME/osii-work/OSII/osii-processor-modules/osii-tesseract && uv lock --python 3.12
+cd $HOME/osii-work/OSII/osii-processor-modules/tabular-dataset-processors && uv lock --python 3.12
+cd $HOME/osii-work/OSII/osii-processor-modules/tika-adapter && uv lock --python 3.12
+cd $HOME/osii-work/OSII/osii-processor-modules/banyan && uv lock --python 3.12
+
+Each prints "Resolved N packages" (67, 57, 63, 64 and 145 in testing).
+
+--- B8. Export pinned requirements files ---
+
+Each file lists every third-party package at the exact version in the lock
+file, with sha256 hashes. OSII's own packages are left out; they install from
+the source tree.
+
+cd $HOME/osii-work/OSII
+uv export --frozen --no-dev --no-emit-workspace --package osii --extra rag-haystack --package osii-mcp --package osii-local-extractor --package osii-local-tesseract --package osii-local-synthesizer --package osii-local-embedder --package osii-local-enricher --package osii-model-provider-bridge -o $BUNDLE/reqs/core.txt
+cd $HOME/osii-work/OSII/osii-processor-modules/llm-wiki-enrichers && uv export --frozen --no-dev --no-emit-local -o $BUNDLE/reqs/llm-wiki-enrichers.txt
+cd $HOME/osii-work/OSII/osii-processor-modules/osii-tesseract && uv export --frozen --no-dev --no-emit-local -o $BUNDLE/reqs/osii-tesseract.txt
+cd $HOME/osii-work/OSII/osii-processor-modules/tabular-dataset-processors && uv export --frozen --no-dev --no-emit-local -o $BUNDLE/reqs/tabular-dataset-processors.txt
+cd $HOME/osii-work/OSII/osii-processor-modules/tika-adapter && uv export --frozen --no-dev --no-emit-local -o $BUNDLE/reqs/tika-adapter.txt
+cd $HOME/osii-work/OSII/osii-processor-modules/banyan && uv export --frozen --no-dev --no-emit-local --extra osii -o $BUNDLE/reqs/banyan.txt
+
+(For the PostgreSQL storage backend, add --extra postgres to the core.txt
+command. The default sidecar storage does not need it.)
+
+--- B9. Download the wheels with pip ---
+
+pip checks every file against the hashes in the requirements files.
+
+cd $BUNDLE
+python3.12 -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r reqs/core.txt
+python3.12 -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r reqs/llm-wiki-enrichers.txt
+python3.12 -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r reqs/osii-tesseract.txt
+python3.12 -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r reqs/tabular-dataset-processors.txt
+python3.12 -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r reqs/tika-adapter.txt
+python3.12 -m pip download --no-cache-dir --only-binary=:all: --no-deps -d wheels -r reqs/banyan.txt
+
+Add the build tools that OSII's own packages need when they are installed from
+source. Without "editables", the install in step D6 fails.
+
+python3.12 -m pip download --no-cache-dir --only-binary=:all: -d wheels hatchling==1.33.0 setuptools==84.2.1 editables==0.6
+ls wheels | wc -l
+
+Expect 152 files.
+
+--- B10. Dashboard packages: fill an npm cache ---
+
+tar -xJf $BUNDLE/node/node-v22.23.5-linux-x64.tar.xz -C $HOME/osii-work
+export PATH=$HOME/osii-work/node-v22.23.5-linux-x64/bin:$PATH
+cd $HOME/osii-work/OSII/osii-dashboard/dashboard
+npm ci --no-audit --no-fund --cache $BUNDLE/npm-cache
+
+Expect "added 592 packages".
+
+--- B11. Package the OSII source together with the generated lock files ---
+
+cd $HOME/osii-work
+tar --exclude=OSII/osii-dashboard/dashboard/node_modules -czf $BUNDLE/osii/OSII-3e8054b-with-module-locks.tar.gz OSII
+
+--- B12. Write a checksum manifest ---
+
+Make every file readable by any user first. Ollama saves two model metadata
+files readable only by their owner, which would block the checksum check and
+the install when a different user (such as UID 1001 in the Iron Bank image)
+does them.
+
+cd $BUNDLE
+chmod -R a+rX $BUNDLE
+find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+wc -l SHA256SUMS
+
+Leave the container shell (exit), then on the host remove the download
+container. The bundle stays in $HOME/osii-wheelhouse-test.
+
+docker rm -f rocky8-wh-dl
+
+On a real transfer, copy the whole $BUNDLE folder (a single tar is easiest:
+cd $HOME && tar -cf $BUNDLE_NAME.tar $BUNDLE_NAME). $HOME/osii-work is scratch
+space and is not transferred.
+
+
+==============================================================================
+PART C. START THE NO-NETWORK CONTAINER (run on the host)
+==============================================================================
+
+C1. Optional: put a few test documents next to the bundle. Extra files do not
+    affect the checksum check.
+
+mkdir -p $HOME/osii-wheelhouse-test/test-docs
+cp $HOME/projects/OSII/demo-pdfs/*.pdf $HOME/osii-wheelhouse-test/test-docs/
+
+C2. Start the container with no network and the bundle mounted read-only.
+    osii-rhel8-airgap:test is Rocky 8.10 with the OS packages from step D0
+    already installed, since dnf cannot reach a repository without a network.
+    Add --gpus '"device=1"' after "--network none" to give it the GPU; without
+    a GPU, Granite 30B runs on the CPU and is very slow.
+
+docker run -d --name rocky8-wh-airgap --network none -v $HOME/osii-wheelhouse-test:/media/osii-wheelhouse-bundle:ro osii-rhel8-airgap:test sleep infinity
+
+C3. Open a shell in it and confirm there is no network:
+
+docker exec -it rocky8-wh-airgap /bin/sh
+curl -s -m 5 https://pypi.org > /dev/null && echo NETWORK || echo no-network
+
+Expect "no-network". You are root, so leave out "sudo" in Part D.
+
+C2-IB. Iron Bank alternative to C2 and C3. Build the image from the RPMs in
+    step A3, with no network, then start it the same way. The image runs as
+    UID 1001 and already has /opt/osii, owned by that user.
+
+docker build --network none -t osii-ironbank:test $HOME/osii-wheelhouse-test/ironbank
+docker run --rm osii-ironbank:test sh -c 'id -u; command -v tar make tesseract'
+
+Expect 1001, then the paths of tar and make (and tesseract, if you included
+the OCR RPMs).
+
+docker run -d --name osii-wh-ironbank --network none -v $HOME/osii-wheelhouse-test:/media/osii-wheelhouse-bundle:ro osii-ironbank:test sleep infinity
+docker exec -it osii-wh-ironbank /bin/bash
+curl -s -m 5 https://pypi.org > /dev/null && echo NETWORK || echo no-network
+
+In Part D on this image, skip D0 and D2 (the image already covers them) and
+run everything else as written. Use "osii-wh-ironbank" wherever Part E names
+the container. The image has no ps or pkill; Part E works without them.
+
+
+==============================================================================
+PART D. INSTALL (inside rocky8-wh-airgap, or on the air-gapped RHEL 8 system)
+==============================================================================
+
+--- D0. OS packages (already in the test image) ---
+
+sudo dnf install -y make tar xz zstd tesseract curl findutils procps-ng
+
+These come from your RHEL 8 BaseOS/AppStream media or local mirror. tesseract is
+optional (OCR of scanned documents).
+
+--- D1. Verify the bundle ---
+
+export BUNDLE=/media/osii-wheelhouse-bundle
+cd $BUNDLE && sha256sum --quiet -c SHA256SUMS && echo checksums-ok
+
+--- D2. Create the install folder ---
+
+sudo mkdir -p /opt/osii
+sudo chown $USER: /opt/osii
+
+--- D3. Install uv, Python and Node, and unpack the OSII source ---
+
+Python is unpacked directly with tar, so this step does not depend on the uv
+version. Any recent uv can be used in place of the bundled 0.13.7.
+
+tar -xzf $BUNDLE/uv/uv-x86_64-unknown-linux-gnu.tar.gz -C /tmp
+mkdir -p $HOME/.local/bin
+install -m 0755 /tmp/uv-x86_64-unknown-linux-gnu/uv /tmp/uv-x86_64-unknown-linux-gnu/uvx $HOME/.local/bin/
+tar -xzf $BUNDLE/python/cpython-3.12.16+20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz -C /opt/osii
+tar -xJf $BUNDLE/node/node-v22.23.5-linux-x64.tar.xz -C /opt/osii
+tar -xzf $BUNDLE/osii/OSII-3e8054b-with-module-locks.tar.gz -C /opt/osii
+
+--- D4. Copy the npm cache, Ollama and the models, and the Tika jar ---
+
+npm and Ollama need to write to these folders, so they are copied out of the
+read-only bundle.
+
+cp -a $BUNDLE/npm-cache /opt/osii/npm-cache
+mkdir -p /opt/osii/ollama /opt/osii/tika-cache
+tar -I zstd -xf $BUNDLE/ollama/ollama-linux-amd64.tar.zst -C /opt/osii/ollama
+cp -a $BUNDLE/ollama/models /opt/osii/ollama/models
+cp $BUNDLE/tika/tika-server-standard-3.3.3.jar /opt/osii/tika-cache/
+
+--- D5. Set the offline environment ---
+
+Run this block in every new shell before steps D6 to D10. To make it permanent,
+append it to ~/.bashrc. /opt/osii/python/bin must be on PATH, because make dev
+asks uv for "Python 3.12" and uv finds it there.
+
+export PATH=$HOME/.local/bin:/opt/osii/python/bin:/opt/osii/node-v22.23.5-linux-x64/bin:/opt/osii/ollama/bin:$PATH
+export UV_OFFLINE=1 UV_PYTHON_DOWNLOADS=never UV_CACHE_DIR=/opt/osii/uv-cache
+export npm_config_offline=true npm_config_cache=/opt/osii/npm-cache npm_config_update_notifier=false npm_config_audit=false npm_config_fund=false
+export HAYSTACK_TELEMETRY_ENABLED=False DO_NOT_TRACK=1 HF_HUB_OFFLINE=1 FASTMCP_CHECK_FOR_UPDATES=off
+export OLLAMA_HOST=127.0.0.1:11434 OLLAMA_MODELS=/opt/osii/ollama/models OLLAMA_NO_CLOUD=1
+export OLLAMA_KEEP_ALIVE=-1 OLLAMA_MAX_LOADED_MODELS=2 OLLAMA_CONTEXT_LENGTH=32768
+
+(OLLAMA_CONTEXT_LENGTH=32768 suits the 48 GB Quadro RTX 8000. Use 8192 on a
+24 GB card such as the test machine's RTX 3090.)
+
+uv --version
+python3.12 --version
+node --version
+
+Expect Python 3.12.16 and v22.23.5.
+
+--- D6. Build the core Python environment from the wheels ---
+
+The first command creates the environment. The second installs every
+third-party package from the wheel folder; --no-index means uv never looks
+anywhere else. The third installs OSII's own packages from the source tree, in
+editable mode, which is how make dev installs them.
+
+cd /opt/osii/OSII
+uv venv --python /opt/osii/python/bin/python3.12 osii-env
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels -r $BUNDLE/reqs/core.txt
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels --no-deps -e osii-core -e osii-mcp -e osii-core/services/local-extractor -e osii-core/services/local-tesseract -e osii-core/services/local-synthesizer -e osii-core/services/local-embedder -e osii-core/services/local-enricher -e osii-core/services/model-provider-bridge
+
+--- D7. Build one environment per processor module ---
+
+Same three commands for each module, in that module's own folder.
+
+cd /opt/osii/OSII/osii-processor-modules/llm-wiki-enrichers
+uv venv --python /opt/osii/python/bin/python3.12 osii-env
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels -r $BUNDLE/reqs/llm-wiki-enrichers.txt
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels --no-deps -e . -e ../../osii-core
+
+cd /opt/osii/OSII/osii-processor-modules/osii-tesseract
+uv venv --python /opt/osii/python/bin/python3.12 osii-env
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels -r $BUNDLE/reqs/osii-tesseract.txt
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels --no-deps -e . -e ../../osii-core
+
+cd /opt/osii/OSII/osii-processor-modules/tabular-dataset-processors
+uv venv --python /opt/osii/python/bin/python3.12 osii-env
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels -r $BUNDLE/reqs/tabular-dataset-processors.txt
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels --no-deps -e . -e ../../osii-core
+
+cd /opt/osii/OSII/osii-processor-modules/tika-adapter
+uv venv --python /opt/osii/python/bin/python3.12 osii-env
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels -r $BUNDLE/reqs/tika-adapter.txt
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels --no-deps -e . -e ../../osii-core
+
+cd /opt/osii/OSII/osii-processor-modules/banyan
+uv venv --python /opt/osii/python/bin/python3.12 osii-env
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels -r $BUNDLE/reqs/banyan.txt
+uv pip install --python osii-env/bin/python --no-index --find-links $BUNDLE/wheels --no-deps -e . -e ../../osii-core
+
+--- D8. Check that make dev will accept the environments ---
+
+These dry runs show what make dev's own "uv sync" would change. Expect "Would
+make no changes" for both. If one lists packages to install, that environment
+does not match its lock file, and make dev would fail offline.
+
+cd /opt/osii/OSII && UV_PROJECT_ENVIRONMENT=$PWD/osii-env uv sync --frozen --dry-run --package osii --extra rag-haystack --package osii-mcp --package osii-local-extractor --package osii-local-tesseract --package osii-local-synthesizer --package osii-local-embedder --package osii-local-enricher --package osii-model-provider-bridge
+cd /opt/osii/OSII/osii-processor-modules/tika-adapter && UV_PROJECT_ENVIRONMENT=$PWD/osii-env uv sync --dry-run --python 3.12 --project .
+
+--- D9. Create OSII's .env and add documents ---
+
+cd /opt/osii/OSII
+cp .env.example .env
+sed -i -e 's#^OLLAMA_BASE_URL=.*#OLLAMA_BASE_URL=http://127.0.0.1:11434#' -e 's#^OLLAMA_CHAT_MODEL=.*#OLLAMA_CHAT_MODEL=granite4.1:30b#' -e 's#^OLLAMA_SYNTHESIS_MODEL=.*#OLLAMA_SYNTHESIS_MODEL=granite4.1:30b#' -e 's#^OLLAMA_EMBEDDING_MODEL=.*#OLLAMA_EMBEDDING_MODEL=nomic-embed-text:v1.5#' -e 's#^OSII_OLLAMA_ALLOWED_MODELS=.*#OSII_OLLAMA_ALLOWED_MODELS=#' -e 's#^OSII_INTAKE_PRESET=.*#OSII_INTAKE_PRESET=summary-search#' -e 's#^OSII_ENABLE_BANYAN=.*#OSII_ENABLE_BANYAN=false#' .env
+echo "OSII_TIKA_CACHE_DIR=/opt/osii/tika-cache" >> .env
+grep -E '^(OSII_SOURCE_DIR|OSII_PYTHON_VERSION|OLLAMA_|OSII_OLLAMA_ALLOWED_MODELS|OSII_INTAKE_PRESET|OSII_ENABLE_BANYAN|OSII_TIKA_CACHE_DIR)=' .env
+mkdir -p /opt/osii/OSII/osii-data/source
+
+Copy documents into /opt/osii/OSII/osii-data/source. For the container test,
+using the PDFs from step C1:
+
+cp $BUNDLE/test-docs/*.pdf /opt/osii/OSII/osii-data/source/
+
+--- D10. Start Ollama, preload the models, then start OSII ---
+
+mkdir -p /opt/osii/logs
+nohup ollama serve >> /opt/osii/logs/ollama.log 2>&1 &
+curl -fs http://127.0.0.1:11434/api/version
+curl -fs -m 300 http://127.0.0.1:11434/api/embed -d '{"model":"nomic-embed-text:v1.5","input":"warmup","keep_alive":-1}' > /dev/null && echo embed-loaded
+curl -fs -m 600 http://127.0.0.1:11434/api/generate -d '{"model":"granite4.1:30b","keep_alive":-1}' > /dev/null && echo chat-loaded
+ollama ps
+
+cd /opt/osii/OSII
+make dev
+
+Wait for "[ready] OSII is running." What to expect on the way:
+  - "[setup] Preparing ..." lines. Each processor module's uv sync prints
+    "Resolved N packages" and installs nothing, because D6 and D7 built the
+    environments.
+  - "added 592 packages" from npm.
+  - On a real system, open http://localhost:5173. The no-network container
+    cannot be reached from the host browser, so check it with Part E instead.
+
+
+==============================================================================
+PART E. CHECK THE RESULT, STOP AND CLEAN UP
+==============================================================================
+
+E1. Open a second shell in the container (on the host):
+
+docker exec -it rocky8-wh-airgap /bin/sh
+
+(Iron Bank: docker exec -it osii-wh-ironbank /bin/bash)
+
+E2. Health check every OSII service. Every line should end in 200, except
+    9998: that is Tika, which has no /health page and answers 404. In testing
+    the list was 5173, 8080, 8081, 8085, 8092-8095, 8097-8100, 8102, 8511
+    and 9998.
+
+for p in 5173 8080 8081 8085 8092 8093 8094 8095 8097 8098 8099 8100 8102 8511 9998; do printf '%s ' $p; curl -s -m 5 -o /dev/null -w '%{http_code}\n' http://127.0.0.1:$p/health; done
+
+    A port that prints 000 is not listening: check the make dev shell for that
+    service's error.
+
+E3. Confirm uv installed nothing during make dev. In the make dev shell, the
+    "[setup]" lines should be followed only by "Resolved N packages" lines,
+    with no "Installed", "Downloaded" or "Prepared" lines.
+
+E4. Check the core API, the chat model connection and the document catalog.
+    Each prints JSON; look for errors in it. Processing the documents takes a
+    few minutes, more without a GPU.
+
+curl -s http://127.0.0.1:8511/api/chat/health; echo
+curl -s http://127.0.0.1:8511/api/catalog/status; echo
+
+    Check the Ollama log for errors or attempts to reach the network. No output
+    is the expected result:
+
+grep -i -E 'Traceback|could not resolve|Name or service not known|Network is unreachable' /opt/osii/logs/ollama.log | head
+
+E5. Stop OSII: press Ctrl+C once in the make dev shell. Each service prints
+    a KeyboardInterrupt traceback as it stops, and make ends with "Error 130";
+    both are normal for Ctrl+C. Then, in the same shell (it started Ollama in
+    step D10), stop Ollama:
+
+kill %1
+
+If that reports no such job (for example in a new shell), use
+pkill -f 'ollama serve' on Rocky. The Iron Bank image has no pkill; there:
+
+for d in /proc/[0-9]*; do [ "$(cat $d/comm 2>/dev/null)" = ollama ] && kill ${d#/proc/}; done
+
+E6. Clean up on the host. The bundle in $HOME/osii-wheelhouse-test is kept.
+
+docker rm -f rocky8-wh-airgap
+docker rm -f osii-wh-ironbank
+
+
+==============================================================================
+NOTES
+==============================================================================
+
+- OSII updates: if OSII's uv.lock or a module's uv.lock changes, repeat steps
+  B7 to B9 and D6 to D7. In this setup make dev never installs packages, so an
+  environment that no longer matches its lock file fails offline rather than
+  being updated.
+
+- PostgreSQL: make dev's uv sync keeps the core environment exactly matching
+  the lock file for the current storage backend. Use --extra postgres in step
+  B8, and install it in D6, only if .env sets OSII_STORAGE_BACKEND=postgres.
+
+- What was already tested (2026-11-18): steps B7 to B9 from scratch in a blank
+  Rocky 8.10 container (152 wheels, same versions as the earlier test set), and
+  steps D3 and D5 to D10 with no network and uv 0.11.25. All environments built
+  from the wheels, make dev installed nothing and every service reported
+  healthy. Ollama and the models were not part of that run, and neither was
+  the GPU.
+
+- Iron Bank (2026-11-18), on registry1.dso.mil/ironbank/redhat/ubi/ubi8-minimal:8.10:
+  the step A3 downloads, the offline image build in C2-IB (all RPMs passed
+  rpm -K), and Part D as UID 1001 with no network. All environments built,
+  make dev installed nothing, every service was healthy, Ollama returned
+  embeddings with nomic-embed-text, and Ctrl+C stopped everything. tesseract
+  4.1.1 (English) ran in the image, using Rocky's tesseract and leptonica as
+  stand-ins for Red Hat's. Not tested there: Granite chat and summaries,
+  and OCR of a scanned PDF through OSII.

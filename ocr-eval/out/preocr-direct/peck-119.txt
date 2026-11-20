@@ -1,0 +1,17 @@
+112.
+
+POPULAR PHYSICS.
+
+In order to repeat Torricelli’s experiment, take a glass tube about three feet in length, closed at one end and open at the other.
+
+Turning the closed end downwards, let it be filled with mercury. Then holding the finger over the open end, let it be inverted in a vessel of mercury, as shown in Fig. 75. On removing the finger, the mercury sinks in the tube until the column, AB, is about 30 inches high, when it comes to a state of equilibrium.
+
+In this condition, the mercury is sustained by the pressure of the air upon the surface of the free mercury in the vessel, transmitted according to the law explained in Article 70. At the level of the sea, the height of the column AB, is on an average not far from 30 inches, or 2+ feet.
+
+If we suppose the cross-section of the tube to be one square inch, the atmospheric pressure upon that surface must be sufficient to balance the weight of 30 cubic inches of mercury. Now the weight of 30 cubic inches of mercury is a little less than 15 lbs.; hence, we say the measure of the atmospheric pressure is 15 lbs. on each square inch.
+
+A pressure of 15 lbs. on each square inch, is often called an atmosphere, and this becomes a unit for expressing the pressures of gases and vapors. Thus, when we say, in any given case, that the pressure of steam in a boiler is four
+
+Describe Torricelli’s experiment. How shown that the pressure is 15 lbs. on an inch? What unit of pressure is adopted for all gases and vapors? Example.
+
+Fig. 75.

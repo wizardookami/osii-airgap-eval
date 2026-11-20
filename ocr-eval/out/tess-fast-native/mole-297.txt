@@ -1,0 +1,49 @@
+23K OF ENGINEERING FORMULA.
+
+Preurpine Exernes.
+
+G = Number of gallons to be raised in 2t hours,
+
+¥ = Number of cube fect raised in 24 hours,
+
+A = Height in feet to which the water is to be
+
+raised,
+
+HEP. = Actaal — required
+ieee o- ‘ or ; al
+4702000 fi pale
+
+20 per cent. must be added to overeome a
+freetion, &e., and 50 pr 60 per cent. more is usnally
+allowed for contingencies. making a total of 70 o¢
+80 per cent. additional power,
+To isp ne Diameren or a SrNeie-acting Pur,
+TL = Leneth of stroke in feet.
+G = Number of galls. to be deiivered per minute.
+F = Number of cub, ft. to bedelivered per minute,
+
+Vu
+
+N = Numer of strokes per minute,
+
+D = Diameter of yump in inches
+
+F = -00545 Do LN
+
+r= ‘034 1 i N. Note-—These formule
+ne fe give the net diameter of
+
+A/ “UBL LN the proap-planger; it is
+
+usual to inerewse the aren
+
+De i of the plunger Ith, te
+- / wi {5 1,N allow for leakage. Xc.
+Usrrut Numbers For Pumrs.
+D = Diameter of pump in inchs,
+S = Stroke of pump in inches.
+28 x *7854 = cubic inches,
+Dis x +002833 = gallons,
+Des x *0004545 = cubie feet.
+DAR -OBeKse— lbs. fxesh water.

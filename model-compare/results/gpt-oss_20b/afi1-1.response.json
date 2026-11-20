@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "91a84ecba6ee4f38a51d1537be63470f",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "# Air Force Instruction\u202f1\u20111: Culture, Conduct, Standards & Support Functions  \n\n**Purpose & Scope**  \nAFI\u202f1\u20111 implements AFPD\u202f1 on *Air Force Culture* and establishes mandatory standards for conduct, performance, discipline, appearance, and professional relationships for all uniformed members of the Regular AF, Reserve, and National Guard. It does **not** apply to the Space Force or civilian employees (those are governed by AFI\u202f36\u2011703). All records created under this instruction must comply with AFI\u202f33\u2011322 and the Air Force Records Disposition Schedule [afi1-1].\n\n---\n\n## Core Elements of the Air Force Environment  \n\n| Element | Key Points |\n|---------|------------|\n| **Mission, Vision & Core Functions** | *Mission*: \u201cFly, Fight, and Win.\u201d <br>*Vision*: Trusted joint partner; global vigilance, reach, power. <br>*Core Functions*: Air Superiority, Global Strike, Rapid Global Mobility, Intelligence/ISR, Command & Control [afi1-1]. |\n| **Air Force Core Values** | Integrity First, Service Before Self, Excellence In All We Do \u2013 each underpinned by specific virtues (see Table\u202fA) [afi1-1]. |\n| **MPAs & ALQs** | Four MPAs: Executing the Mission, Leading People, Managing Resources, Improving the Unit. Ten Airmen Leadership Qualities grouped under these MPAs (e.g., Job Proficiency, Initiative, Adaptability, Teamwork) [afi1-1]. |\n| **Oath & Creed** | Enlistment and Officer Oaths reaffirm commitment to the Constitution and Core Values; the Airman\u2019s Creed emphasizes duty, honor, mission focus [afi1-1]. |\n\n*Table\u202fA \u2013 Virtues for Each Core Value*  \n| Core Value | Selected Virtues |\n|------------|------------------|\n| Integrity First | Honesty, Courage, Accountability, Humility |\n| Service Before Self | Duty, Loyalty, Respect |\n| Excellence In All We Do | Mission focus, Discipline, Teamwork |\n\n---\n\n## Conduct Expectations  \n\n1. **Professional Relationships** \u2013 Preserve chain\u2011of\u2011command integrity; fraternization and unprofessional relationships prohibited (AFI\u202f36\u20112909).  \n2. **Ethical Standards** \u2013 Federal ethics rules (5\u202fCFR\u202f2635) apply: no conflicts of interest, gifts from prohibited sources, misuse of public office or property.  \n3. **Duty Performance & Mission Command** \u2013 Airmen must act decisively under commander intent; decentralization encouraged.  \n4. **Wingman Concept** \u2013 Protect and support fellow Airmen; intervene when a wingman shows distress.  \n5. **Discrimination, Harassment & Sexual Assault** \u2013 Zero tolerance; see AFI\u202f90\u20116001 (SAPR) and DAFI\u202f36\u20112710.  \n6. **Drug/Alcohol Abuse** \u2013 Prohibited use of intoxicants; ADAPT program for assistance (AFI\u202f44\u2011121).  \n7. **Financial Responsibility** \u2013 Maintain personal budgets, pay accuracy, support dependents (DAFI\u202f36\u20112906).  \n8. **Self\u2011Reporting Criminal Convictions** \u2013 Mandatory reporting to commander for certain convictions (AFI\u202f36\u20112909).  \n9. **Free Exercise of Religion & Political Activities** \u2013 Balance religious liberty with mission readiness; political neutrality required (AFI\u202f51\u2011508).  \n10. **Personal Use of Social Media** \u2013 Must not disclose classified info or create a hostile environment; follow AFH\u202f33\u2011337 and DoDI\u202f5400.17 [afi1-1].\n\n---\n\n## Appearance & Grooming  \n\n| Element | Requirement |\n|---------",
+ "citations": [
+  {
+   "file_id": "afi1-1",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 112949,
+  "input_windows": 2,
+  "model_calls": 4,
+  "strategy": "bounded_map_reduce",
+  "model": "gpt-oss:20b",
+  "document_title": "Air Force Instruction 1\u20111",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "gpt-oss:20b",
+   "title": {
+    "value": "AIR FORCE INSTRUCTION 1-1",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "author": {
+    "value": "Secretary of the Air Force",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "date": {
+    "value": "18 August 2023",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "descriptive_title": {
+    "value": "Air Force Instruction 1\u20111",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "agency": {
+    "value": "Department of the Air Force",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "document_type": {
+    "value": "Instruction",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

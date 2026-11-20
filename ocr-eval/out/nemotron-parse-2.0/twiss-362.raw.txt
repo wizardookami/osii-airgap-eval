@@ -1,0 +1,19 @@
+<x_0.4482><y_0.0461>**SOUND 337**<x_0.7959><y_0.0594><class_Page-header>
+
+<x_0.167><y_0.0891>**325. Intensity. The pitch of a note has just been found to depend on the vibration number of the source of sound, and this vibration number is inversely proportional to the wave length in the air. Thus pitch and wave length are closely connected with each other. What in the waves corresponds to intensity of vibration in the source? The intensity of a wave must depend on the intensity of vibration of the source of the wave, and this latter is greater the greater the amplitude. Thus the amplitude of the sound waves tells us in a general way of the intensity of vibration of their source. It may readily be shown that the intensity is proportional to the square of the amplitude.**<x_0.7969><y_0.3297><class_Text>
+
+<x_0.166><y_0.3328>The intensity of sound from a sounding body-a stretched string, for example-may be increased by changing the way in which the string is mounted. Thus, if the string is stretched between two heavy blocks of iron, the sound from it is not very intense, because the string has a small area, and so it slips, as it were, through the air without imparting much energy to it. But if the string is stretched over bridges on a large thin board, the bridges and the board are set into vibration by the string, and, since the board has a large area, a large amount of energy is transmitted to the air by it. Therefore the sound from the string is louder. Such a board is called a sounding board. The air in the tubes of organ pipes and other wind instruments serves a like purpose, as has just been mentioned, for the large mass of this air enables them, when set into vibration, to transfer more of their energy of vibration to the surrounding air, and so to increase the intensity of the sound.<x_0.7949><y_0.6844><class_Text>
+
+<x_0.4365><y_0.7172>## SUMMARY<x_0.541><y_0.7297><class_Section-header>
+
+<x_0.1992><y_0.7516>1. Sound originates at a vibrating body.<x_0.5879><y_0.7695><class_List-item>
+
+<x_0.167><y_0.7742>2. Sound gives us information concerning: 1, the direction of the sounding body; 2, the number of vibrations per second;<x_0.7939><y_0.8148><class_List-item>
+
+<x_0.167><y_0.818>3, the intensity; and 4, the nature of the vibrations.<x_0.6641><y_0.8359><class_List-item>
+
+<x_0.1982><y_0.8398>3. Sound is a wave motion of the air.<x_0.5537><y_0.8562><class_List-item>
+
+<x_0.2002><y_0.8625>4. Sound waves are longitudinal.<x_0.5156><y_0.8797><class_List-item>
+
+<x_0.1992><y_0.8812>5. The velocity of sound in air is 331.7 m<sup>sec</sup> at 0° C.<x_0.6797><y_0.9055><class_List-item>

@@ -1,0 +1,11 @@
+<x_0.2051><y_0.0914>276<x_0.2393><y_0.1062><class_Page-header>
+
+<x_0.3711><y_0.0945>_HIGH SCHOOL PHYSICS._<x_0.623><y_0.107><class_Title>
+
+<x_0.2051><y_0.132>**332. Latent Heat. - When a body passes slowly from one state to another, as from the solid to the liquid, there is no rise of temperature, notwithstanding the constant application of heat. When this fact was first observed, it was generally believed that heat was a kind of matter, called _caloric_. This view led to the introduction of two terms, _sensible heat_ and _latent heat_; the former denoting heat which changes the temperature of a body, and the latter heat which changes its state without affecting its temperature. The advocates of the caloric theory of heat thought that heat became hidden or concealed in the process of fusion, and they therefore called it "latent heat." We now know that this view is incorrect, and that the heat which disappears during a change of state ceases to be heat, and is energy converted into the potential form in the work of giving mobility to the molecules. The term _latent_ should therefore no longer be applied to heat.<x_0.7949><y_0.5086><class_Text>
+
+<x_0.207><y_0.5266>**333. Heat of Fusion. - When a solid fuses, a quantity of heat disappears; and, conversely, when a liquid solidifies, the amount of heat generated is the same as disappears during liquefaction. The _heat of fusion_ of a substance is the number of calories required to melt a gramme of it without change of temperature. The heat of fusion of ice is 80 calories. The manner of measuring it is illustrated by the following example: - Place 200 gm. of clean ice in 500 gm. of water at 60° C. The ice melts and reduces the temperature of the whole to 20° C. Then the heat lost by the 500 gm. of water equals the heat required to melt the ice plus the quantity required to raise the water formed from the ice from 0° C. to 20° C., or<x_0.7939><y_0.8117><class_Text>
+
+<x_0.3174><y_0.8242>\(500(60-20)=200\times L+200\times 20.\)<x_0.6895><y_0.8438><class_Formula>
+
+<x_0.2334><y_0.8508>Whence the heat of fusion _L_ equals 80.<x_0.6299><y_0.8695><class_Text>

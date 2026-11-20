@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "ada0a018e6f041eda582caf7b8857a6c",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "# Air Force Instruction\u202f17\u2011130 \u2013 Cybersecurity Program Management (2020)\n\n**Purpose & Scope**  \nAFI\u202f17\u2011130 establishes the mandatory cybersecurity program for all Air Force IT, including civilian employees, uniformed members, and contractors. It implements AF Policy Directive\u202f17\u20111, aligns with DoD Instruction\u202f8500.01, and incorporates NIST SP\u202f800\u201139 as the risk\u2011management foundation. The instruction applies to every system that receives, processes, stores, displays, or transmits Air Force information.\n\n---\n\n## 1. Core Cybersecurity Functions (NIST CSF)\n\n| Function | Key Activities | Tier |\n|----------|----------------|------|\n| **Identify** | \u2022 RMF authorization (ATO/Assess\u2011Only) <br>\u2022 Asset inventory & functional mission analysis <br>\u2022 Vulnerability scanning, supply\u2011chain risk review | T\u20111 / T\u20112 |\n| **Protect** | \u2022 Identity & access management (least privilege) <br>\u2022 Encryption at rest & in transit <br>\u2022 Configuration management (STIGs, DISA orders) <br>\u2022 Secure software development (DevSecOps) | T\u20111 / T\u20112 |\n| **Detect** | \u2022 Continuous monitoring (patching, penetration testing) <br>\u2022 Anomaly detection & log review <br>\u2022 CSSP engagement for AFIN-connected IT | T\u20111 / T\u20113 |\n| **Respond** | \u2022 Incident response plan (CNSSI\u202f1010, NIST\u202f800\u201161) <br>\u2022 Damage assessment (DFARS\u202f252.204\u20117012) <br>\u2022 Lessons\u2011learned integration | T\u20112 |\n| **Recover** | \u2022 Annual recovery testing <br>\u2022 Integration of changes into lifecycle docs | T\u20112 |\n\n*Risk is quantified as \\(R = I \\times L\\) where \\(I\\) = impact and \\(L\\) = likelihood (NIST\u202fSP\u202f800\u201130).*\n\n---\n\n## 2. Roles & Responsibilities\n\n| Role | Primary Authority | Key Duties |\n|------|-------------------|------------|\n| **Deputy CIO (SAF/CN)** | Under Secretary of the Air Force | Coordinates with U.S.A.F., represents cybersecurity in Risk Executive Function |\n| **CISO (SAF/CNZ)** | Under Secretary of the Air Force | Oversees enterprise\u2011wide program, manages guest systems, IAM, and damage assessment |\n| **Risk Executive** | CISO on behalf of CIO | Provides common risk resource for all stakeholders |\n| **Authorizing Official (AO)** | Unit/wing commander or higher | Accepts IT risk; issues ATO/Assess\u2011Only |\n| **Information System Owner / Program Manager (ISO/P)** | System owner | Plans security controls, appoints ISSM, ensures training |\n| **ISSM** | ISO/P | Maintains cybersecurity program, config. management, incident reporting |\n| **Wing Cybersecurity Office** | Wing commander | Manages COMSEC/COMPUSEC/TEMPEST, inspections, incident reporting |\n| **Unit Commander** | Unit leader | Implements program; consults wing office |\n| **Authorized User** | Any user of Air Force IT | Follows cyber\u2011awareness training and reports anomalies |\n\n*Additional bodies: Air Force Risk Management Council, Cybersecurity Technical Advisory Group, Authorizing Official Summit.*\n\n---\n\n## 3. Compliance & Recordkeeping\n\n- **Records**: Managed per AFMAN\u202f33\u2011363; disposed via AF Records Disposition Schedule.  \n- **Waivers**: Tiered (T\u20110 to T\u20113) approvals through AFI\u202f33\u2011360 and chain of command.  \n- **Reporting**: All incidents reported to AO, Wing Cybersecurity Office, and relevant DoD entities per NIST\u202f800\u201161 and CNSSI\u202f1010.  \n- **Financial & Acquisition**: FITARA, Clinger\u2011Cohen Act, and DFARS requirements integrated via AFI\u202f17\u2011110, 17\u2011140, 16\u20111402.\n\n---\n\n## 4. Key References (selected)\n\n| Document | Relevance |\n|----------|-----------|\n| NIST SP\u202f800\u201139 | Risk management framework |\n| DoDI\u202f8500.01 | Cybersecurity policy |\n| AFI\u202f17\u2011101 | RMF for Air Force IT |\n| AFMAN\u202f17\u20111301 | Computer Security (COMPUSEC) |\n| CNSSI\u202f1010 | Incident response |\n| DFARS\u202f252.204\u20117012 | Damage assessment |\n\n*Full reference list in Attachment\u202f1 of the instruction.*  \n\n---\n\n**Citation:** All information summarized from Air Force Instruction\u202f17\u2011130, 13\u202fFeb\u202f2020 [afi17-130].",
+ "citations": [
+  {
+   "file_id": "afi17-130",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 52260,
+  "input_windows": 1,
+  "model_calls": 2,
+  "strategy": "single_pass",
+  "model": "gpt-oss:20b",
+  "document_title": "Cybersecurity Program Management",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "gpt-oss:20b",
+   "title": {
+    "value": "AIR FORCE INSTRUCTION 17-130",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "author": {
+    "value": "Secretary of the Air Force",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "date": {
+    "value": "13 February 2020",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "descriptive_title": {
+    "value": "Cybersecurity Program Management",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "agency": {
+    "value": "Air Force",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "document_type": {
+    "value": "Instruction",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "cf6d2b1dcfbc4e4291638ac97279b9c8",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "**# Department of the Air Force (DAF) Support Services Overview**\n\nThe Department of the Air Force (DAF) provides a comprehensive array of support services to ensure the well-being, legal protection, and operational readiness of its personnel. These services are categorized into several key areas:\n\n1. **Chaplains and Religious Affairs**  \n   - Supports free exercise of religion for all Airmen through various forms such as religious rites, pastoral care, education, and formal accommodation processes.  \n   - Chaplains advise leaders on religious matters, spiritual fitness, morale, morals, and ethics (Source: [AFI1-1](#)).\n\n2. **Judge Advocate General\u2019s Corps (AFJAGC)**  \n   - Advises commanders on legal and policy issues, including military justice, prosecution of courts-martial, and representation in administrative separation hearings.  \n   - Provides personal legal assistance to eligible Airmen and their dependents (Source: [AFI1-1](#)).  \n   - **Uniform Code of Military Justice (UCMJ)**: Ensures protection of constitutional rights while maintaining military discipline (Source: [AFI1-1](#)).  \n   - Offers specialized representation through the Office of Special Trial Counsel (OSTC) for specific covered offenses (Source: [AFI1-1](#)).\n\n3. **Public Affairs**  \n   - Communicates timely, accurate information about DAF activities to various audiences, supporting operational success and global influence (Source: [AFI1-1](#)).\n\n4. **Equal Opportunity**  \n   - Provides services to address unlawful discrimination and harassment based on protected characteristics, ensuring a fair work environment (Source: [AFI1-1](#)).\n\n5. **Sexual Assault Prevention and Response (SAPR) Program**  \n   - Prevents and responds to sexual assault with trained teams available at all times, offering reporting options and victim advocacy (Source: [AFI1-1](#)).\n\n6. **Inspector General (IG)**  \n   - Acts as an extension of the commander, addressing issues through two systems:  \n     - **Air and Space Force Inspection System**: Assesses unit efficiency, compliance, and readiness (Source: [AFI1-1](#)).  \n     - **DAF Complaints Resolution Program**: Ensures rights to present complaints without fear of reprisal, with avenues for reporting fraud, waste, abuse, or misconduct (Source: [AFI1-1](#)).\n\n7. **Installation/Wing Safety Office**  \n   - Manages mishap prevention programs and proactive safety initiatives to protect personnel and enhance combat readiness (Source: [AFI1-1](#)).\n\nThese services collectively support the DAF\u2019s mission by fostering a respectful, lawful, and safe environment for all personnel. \n\n--- \n\n**Note:** The document title is inferred from the content describing various support services within the Department of the Air Force.",
+ "citations": [
+  {
+   "file_id": "afi1-1",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 112949,
+  "input_windows": 2,
+  "model_calls": 4,
+  "strategy": "bounded_map_reduce",
+  "model": "granite4.1:8b",
+  "document_title": "Department of the Air Force Support Services Overview",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "granite4.1:8b",
+   "title": {
+    "value": "Department of the Air Force (DAF) Support Services Overview",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "author": {
+    "value": null,
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "date": {
+    "value": null,
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "descriptive_title": {
+    "value": "Department of the Air Force Support Services Overview",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "agency": {
+    "value": "Department of the Air Force",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "document_type": {
+    "value": "overview",
+    "qualifier": "Quoted evidence could not be verified in the extracted text. synthesized summary of support services",
+    "evidence": null
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

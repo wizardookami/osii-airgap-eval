@@ -1,0 +1,38 @@
+PERIHELION MOTION 99
+
+L/p = 2πa² / cTb = 2πa / cT√(1 - ε²) ,
+
+and (84) becomes
+
+δω = 24π³a² / c²T²(1 - ε²) , (84a)
+
+which is Einstein's formula for the secular motion of the perihelion of a planet, undisturbed by other planets, per period of revolution.* This formula gives for Mercury, per century, 43" or 43".1, coinciding most remarkably with the famous
+excess of perihelion motion of that planet, unaccounted for
+by the perturbations due to the other members of the solar
+family of celestial bodies. Although the rival explanation
+based on perturbing zodiacal matter, due to Seeliger—New-
+comb (taken up more recently by Harold Jeffreys), cannot
+be considered as ultimately discarded, this is certainly a
+most conspicuous achievement, perhaps the greatest triumph
+of Einstein's theory, yielding the required excess without the
+aid of any new empirical constant in addition to the light
+velocity and the gravitation constant. As to the remaining
+planets, Einstein's formula gives for them secular perihelion
+motions too small to be either contradicted or confirmed by
+observation in the present state of the astronomer's know-
+ledge. In fact, the only other serious anomaly unaccounted
+for by newtonian celestial mechanics (unless Seeliger's theory
+is accepted) is the excessive motion of the nodes of Venus, but
+with this Einstein's theory is essentially powerless to deal,
+since it yields, for a radially symmetric centre of course,
+rigorously plane orbits. But even the outstanding node
+motion of Venus is generally felt to be much less important
+than Mercury's perihelion motion yielded so naturally by
+Einstein's theory of gravitation.
+
+*A more thorough analysis shows that this is *the only* secular pertur-
+bation, the eccentricity, the period and the remaining elements of planetary
+motion being unaffected by the deviation of Einstein's theory from that
+of classical celestial mechanics. Cf. W. de Sitter's paper in *Monthly Notices
+of the Roy. Astr. Soc.*, London, 1916, pp. 699 et seq., more especially sec-
+tion 17.

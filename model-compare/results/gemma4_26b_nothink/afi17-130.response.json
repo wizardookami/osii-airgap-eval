@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "22f5164347944186b65d9e6a64e7a626",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "# Air Force Cybersecurity Program Management\n\nAir Force Instruction (AFI) 17-130 establishes the framework for managing cybersecurity across the Department of the Air Force, applying to all civilian employees, uniformed members (Regular Air and Space Forces, Guard, and Reserve), and required contractors [afi17-130]. The instruction implements Air Force Policy Directive 17-1 and utilizes the NIST Cybersecurity Framework as its foundation [afi17-130].\n\n## Program Overview\nThe cybersecurity program aims to balance the confidentiality, integrity, availability, and non-repudiation of Air Force information against threats and vulnerabilities [afi17-130]. It covers both traditional IT (networked/standalone) and non-traditional IT (weapon systems, control systems, etc.) [afi17-130].\n\n## Roles and Responsibilities\nThe instruction defines specific roles to manage risk and mission requirements:\n\n| Role | Primary Responsibility |\n| :--- | :--- |\n| **Deputy CIO (SAF/CN)** | Coordinates cybersecurity matters with the Under Secretary of the Air Force [afi17-130]. |\n| **CISO (SAF/CNZ)** | Monitors and maintains the Air Force-wide cybersecurity program [afi17-130]. |\n| **Authorizing Official (AO)** | Accepts IT risk balanced with mission requirements; issues decisions for \"moderate\" or \"low\" risk posture [afi17-130]. |\n| **Information System Owner (ISO)** | Responsible for procurement, development, integration, and maintenance of an information system [afi17-130]. |\n| **ISSM** | Responsible for the cybersecurity program within a specific program, organization, or enclave [afi17-130]. |\n| **Unit Commander** | Implements the cybersecurity program for all IT under their purview [afi17-130]. |\n\n## Cybersecurity Framework\nThe program is organized into five core functions derived from the NIST Cybersecurity Framework. These functions are intended to be performed concurrently rather than as a serial path [afi17-130]:\n\n### 1. Identify\nFocuses on developing an organizational understanding of cybersecurity risk to systems, people, assets, and data [afi17-130]. Key activities include:\n* Implementing the **Risk Management Framework (RMF)** to obtain Authorization to Operate (ATO) [afi17-130].\n* Maintaining monthly hardware and software listings (the IT baseline) [afi17-130].\n* Performing annual **Functional Mission Analysis** to understand interconnection impacts [afi17-130].\n* Conducting monthly vulnerability scans and mitigating identified weaknesses [afi17-130].\n\n### 2. Protect\nFocuses on implementing safeguards to limit the impact of potential incidents [afi17-130]. Key activities include:\n* Implementing **Identity, Credential, and Access Management (ICAM)** based on the principle of least privilege [afi17-130].\n* Maintaining annual cyber awareness training [afi17-130].\n* Using encryption for data at rest and in transit [afi17-130].\n* Establishing **Configuration Management** processes, including STIG compliance [afi17-130].\n* Developing secure software via testing in pre-production environments or DevSecOps pipelines [afi17-130].\n\n### 3. Detect\nFocuses on identifying the occurrence of cyber incidents [afi17-130]. Key activities include:\n* Implementing tools to monitor for anomalies and events [afi17-130].\n* Utilizing **continuous monitoring** (e.g., antivirus, penetration testing) [afi17-130].\n* Requiring a **Cybersecurity Service Provider (CSSP)** for IT connected to the AFIN [afi17-130].\n\n### 4. Respond\nFocuses on taking action regarding detected incidents [afi17-130]. Key activities include:\n* Following documented procedures for notification and immediate response (e.g., quarantine or disconnect) [afi17-130].\n* Performing post-incident reviews to capture lessons learned [afi17-130].\n* Conducting damage assessments for compromised data in Defense Industrial Base unclassified systems [afi17-130].\n\n### 5. Recover\nFocuses on maintaining resilience and restoring services [afi17-130]. Key activities include:\n* Documenting and testing annual recovery plans to restore IT to pre-affected capabilities [afi17-130].\n* Integrating changes into the IT lifecycle to maximize recovery efforts [afi17-130].",
+ "citations": [
+  {
+   "file_id": "afi17-130",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 52260,
+  "input_windows": 1,
+  "model_calls": 2,
+  "strategy": "single_pass",
+  "model": "gemma4:26b",
+  "document_title": "Air Force Cybersecurity Program Management Instruction",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "gemma4:26b",
+   "title": {
+    "value": "AIR FORCE INSTRUCTION 17-130 CYBERSECURITY PROGRAM MANAGEMENT",
+    "qualifier": null,
+    "evidence": "AIR FORCE INSTRUCTION 17-130\n13 FEBRUARY 2020\nCyberspace\nCYBERSECURITY\nPROGRAM MANAGEMENT"
+   },
+   "author": {
+    "value": "Department of the Air Force",
+    "qualifier": null,
+    "evidence": "BY ORDER OF THE SECRETARY\nOF THE AIR FORCE"
+   },
+   "date": {
+    "value": "13 February 2020",
+    "qualifier": null,
+    "evidence": "13 FEBRUARY 2020"
+   },
+   "descriptive_title": {
+    "value": "Air Force Cybersecurity Program Management Instruction",
+    "qualifier": null,
+    "evidence": null
+   },
+   "agency": {
+    "value": "Department of the Air Force",
+    "qualifier": null,
+    "evidence": "BY ORDER OF THE SECRETARY\nOF THE AIR FORCE"
+   },
+   "document_type": {
+    "value": "instruction",
+    "qualifier": null,
+    "evidence": "AIR FORCE INSTRUCTION 17-130"
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

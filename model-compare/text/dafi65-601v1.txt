@@ -1,0 +1,406 @@
+BY ORDER OF THE
+SECRETARY OF THE AIR FORCE
+
+DEPARTMENT OF THE AIR FORCE
+INSTRUCTION 65-601, VOLUME 1
+6 MAY 2026
+Financial Management
+BUDGET GUIDANCE AND
+PROCEDURES
+
+COMPLIANCE WITH THIS PUBLICATION IS MANDATORY
+ACCESSIBILITY: Publications and forms are available for downloading or ordering on the ePublishing website at www.e-Publishing.af.mil.
+RELEASABILITY: There are no releasability restrictions on this publication.
+
+OPR: SAF/FMB Policy & Fiscal Control
+(FMBF)
+Supersedes: DAFI65-601V1, 22 June 2022
+
+Certified by: SAF/FMB
+(Maj Gen Frank B. Verdugo)
+Pages: 10
+
+This instruction implements Department of the Air Force Policy Directive (DAFPD) 65-6, Budget,
+by providing general budget policy and procedures for Airmen, Guardians, Commanders and
+Directors regarding the use of appropriated funds, ensuring regulatory and statutory compliance
+and standardization Department of the Air Force (DAF) wide. This publication applies to all
+uniformed members of the Regular Air Force, the Air Force Reserve, the Air National Guard, the
+United States Space Force (USSF), the Civil Air Patrol (when conducting missions as the official
+Air Force Auxiliary), all DAF civilian employees, and those with a contractual obligation to abide
+by the terms of DAF issuances. This publication is constrained by the legal framework governing
+the use of appropriated funds, as further implemented by Department of Defense (DoD) 7000.14R, Financial Management Regulation (FMR). Failure to comply with restrictions and limitations
+governing the administrative control of funds is a violation of the Antideficiency Act (ADA) (Title
+31 United States Code Section (USC) 1341, Title 31 United States Code Section 1342, Title 31
+United States Code Section 1517, Title 31 United States Code Section 1301, Title 31 United States
+Code Section 1502(a), and Title 31 United States Code Section 3302(a)). Specific guidance is
+located in other SAF/FMB publications. In cases of conflict with other Department of the Air Force
+Instructions (DAFI) the funding propriety rules stated here and in Department of the Air Force
+(DAFMAN) 65-605, Volume 1, Budget Guidance and Technical Procedures, take precedence.
+Ensure all records generated as a result of processes prescribed in this publication adhere to Air
+Force Instruction 33-322, Records Management and Information Governance Program, and are
+disposed in accordance with the Air Force Records Disposition Schedule, which is located in the
+Air Force Records Information Management System. Refer recommended changes and questions
+about this publication to SAF/FMBF using the DAF Form 847, Recommendation for Change of
+
+2
+
+DAFI65-601V1 6 MAY 2026
+
+Publication; route DAF Forms 847 from the field through the appropriate functional chain of
+command. This publication may be supplemented at any level, but all supplements must be routed
+to SAF/FMBF for coordination prior to certification and approval. (T-1). The authorities to waive
+wing/unit level requirements in this publication are identified with a Tier (“T-0, T-1, T-2, T-3”)
+number following the compliance statement. See DAFMAN 90-161, Publishing Processes and
+Procedures, for a description of the authorities associated with the Tier numbers. Submit requests
+for waivers through the chain of command to the appropriate Tier waiver approval authority, or
+alternately, to the requestor’s commander for non-tiered compliance items. Compliance with the
+attachments in this publication is mandatory.
+SUMMARY OF CHANGES
+This instruction has been revised and should be read in its entirety. Key changes include an
+updated expense/investment threshold aligned with current statutory limits; reformatting to meet
+DAFMAN 90-161 standards; and changing “Air Force” to “Department of the Air Force” to reflect
+inclusion of the United States Space Force. Refer to DAFMAN 65-605, Volume 1, for detailed
+guidance. All acronyms used are either commonly known or standard within the financial
+management community.
+
+DAFI65-601V1 6 MAY 2026
+
+3
+Chapter 1
+
+FINANCIAL MANAGEMENT IN THE DEPARTMENT OF THE AIR FORCE
+1.1. Overview. Financial management is the process of determining funding requirements,
+obtaining resources and applying those resources legally, effectively and efficiently to meet the
+Department of the Air Force's direct mission and support responsibilities. Financial management
+also includes oversight responsibilities to include evaluation of internal controls, procedures, and
+protection of government assets. Airmen, Guardians, Commanders and Directors are responsible
+for this process.
+1.2. Roles and Responsibilities. The following roles and responsibilities are established:
+1.2.1. The Assistant Secretary of the Air Force for Financial Management (SAF/FM) is
+responsible for directing and managing the financial management activities and operations of
+the Department of the Air Force. This responsibility includes, but is not limited to, setting and
+supervising the execution of policies and procedures governing the expenditure of DAF funds.
+See 10 USC § 9022, 10 USC § 135(c) (3) and Headquarters Air Force Mission Directive (HAF
+MD) 1-12, Assistant Secretary of the Air Force (Financial Management and Comptroller).
+1.2.2. The Deputy Assistant Secretary for Budget (SAF/FMB) is responsible for issuing
+guidance on organizational and appropriation funding responsibilities and the proper use of
+DAF funds.
+1.2.3. Airmen, Guardians, Commanders and Directors shall:
+1.2.3.1. Ensure all activities that prepare, justify, or execute (i.e. carry out) DAF
+appropriated funds requirements, (including Air Force business areas of the Defense
+Working Capital Fund) will:
+1.2.3.2. Approve and use funds only for Congressionally authorized purposes. (T-0).
+1.2.3.3. Program, budget and administer appropriated funds in accordance with this
+Instruction and DAFMAN 65-605, Volume 1. (T-1).
+1.2.3.4. Determine funding priorities, approve execution/spend plans, and ensure funding
+resources are allocated and executed in a legal, effective, and efficient manner. (T-1).
+1.3. Key Statutory References.
+1.3.1. Airmen, Guardians, Commanders and Directors shall obligate and expend funds only
+for the purposes authorized by law (T-0) and departmental policies. (T-1). In determining
+whether an obligation or expenditure is authorized, Airmen, Guardians, Commanders and
+Directors must determine that the funds are to be used for a purpose for which the
+appropriations were made except as otherwise provided by law. (T-0). Using appropriated
+funds for any purpose other than one authorized by law can constitute a violation of 31 USC
+§1301(a), commonly known as the “Purpose Statute.” See paragraph 1.4, below for more
+information on determining whether a proposed expense or obligation falls within the purposes
+of a particular appropriation.
+1.3.2. Airmen, Guardians, Commanders and Directors also must ensure the obligation and
+expenditure of appropriated funds are accomplished to fill a bona fide need of the period of
+availability of the fund or appropriation, as required by 31 USC §1502(a). (T-0).
+
+4
+
+DAFI65-601V1 6 MAY 2026
+1.3.2.1. A “bona fide” need is a legitimate mission requirement arising in, or in some cases
+arising prior to but continuing to exist in, the period of time within which the appropriation
+is legally available for obligation. In other words, an appropriation (money appropriated
+by Congress to the Department of the Air Force for a specific purpose for a specific period
+of time) may be obligated or spent only to meet a legitimate (bona fide) need existing in
+that same period of time. (T-0). Airmen, Guardians, Commanders and Directors should
+contact their local Judge Advocate and Financial Management offices for assistance in
+determining whether an obligation or expenditure will meet a bona fide need.
+1.3.2.2. The “period of availability of the fund or appropriation” refers to the time period
+for which Congress has made a fund or appropriation available to an agency for obligation.
+When Congress appropriates funds to the Department of Defense and its components, it
+stipulates a period of time (generally one year or a number of years) during which those
+funds must be obligated. That period is referred to as “the period of availability.” Airmen,
+Guardians, Commanders and Directors must ensure they only obligate appropriated funds
+during the appropriation’s period of availability - either to pay for expenses properly
+incurred during the period of availability or to pay for contracts properly entered into
+during that period of availability. (T-0).
+1.3.3. Airmen, Guardians, Commanders and Directors must ensure expenditures and
+obligations are not made “in advance of an appropriation” (in other words, before Congress
+has enacted an appropriation, unless otherwise authorized by law) or in excess of the amount
+of the appropriation available. (T-0). Specifically, 31 USC §1341 prohibits any officer,
+Airman, Guardian or employee of the U.S. Government from obligating, expending, or
+authorizing an obligation or expenditure of funds that exceeds the amount available in the
+relevant appropriation or fund. (T-0).
+1.3.4. Airmen, Guardians, Commanders and Directors must ensure invoices are approved and
+paid in accordance with agreed upon terms. (T-0). Failure to pay in a timely manner invoices
+for the acquisition of services or property including those for the rental of real or personal
+property, can cause the DAF to violate Title 31 United States Code Section 3901 et seq.
+(referred to as the Prompt Payment Act). Violations of the Prompt Payment Act can result in
+the assessment of interest penalties and forfeiture of discount rates.
+1.3.5. Airmen, Guardians, Commanders and Directors must become knowledgeable of the
+basic Antideficiency Act (ADA) statutes, the types of violations that can occur in the
+organization and their causes, and methods for preventing future violations. (T-0). The
+Antideficiency Act, codified in 31 USC §§ 1341, 1342 and 1517, prohibits federal agencies
+from obligating or expending federal funds in advance of or in excess of an appropriation, and
+from accepting voluntary (free) services. Consult DoD 7000.14-R, Volume 14, Chapter 2, for
+a non-exhaustive list of examples of reportable violations of the Antideficiency Act.
+1.3.5.1. A violation of the Purpose Statute may also result in a violation of the
+Antideficiency Act if an obligation or expenditure is made for a purpose for which the
+agency was given no appropriation.
+1.3.5.2. Other statutory authorities expressly prevent using appropriated funds for
+prohibited purposes. For example, Title 5 United States Code 3107, Employment of
+Publicity Experts; Restrictions, prohibits using appropriated funds to pay publicity experts
+without specific statutory authority to do so. Title 18 United States Code Section 1913 et
+
+DAFI65-601V1 6 MAY 2026
+
+5
+
+seq. (referred to as The Anti-Lobbying Act), prohibits using appropriated funds to lobby
+Congress and Public Law 115-158, Eliminating Government-funded Oil-painting Act
+(referred to as The EGO Act), prohibits using appropriated funds to procure oil paint
+portraits. Reference DAFMAN 65-605, V1 for detailed information.
+1.3.6. Airmen, Guardians, Commanders and Directors may place orders for materiel, work, or
+services with another DoD component or another government agency when it is in the
+government’s best interest. Specifically, Title 31 United States Code Section 1535 et seq.
+(commonly known as the Economy Act), is statutory transfer authority that allows government
+agencies to enter into transactions with each other, on a reimbursable basis, under certain
+circumstances. Economy Act authority may be used to authorize the placement and financing
+of orders between Department of Air Force (DAF) activities and other U.S. Government
+departments, or between DAF activities and agencies outside DoD. Airmen, Guardians,
+Commanders and Directors must apply this Act absent a more specific source of legal authority
+for the targeted transactions. (T-0).
+1.3.7. Airmen, Guardians, Commanders and Directors must ensure project orders are valid
+obligations. (T-0). A project order, as used in this context, is defined as a specific, definite,
+and certain order. When placed with, and accepted by a separately managed DoD-owned
+establishment, Title 41 United States Code Section 6307, commonly known as the “Project
+Order Statute,” directs that a project order obligates an appropriation in the same manner as an
+order or contract with a commercial enterprise. See DoD 7000.14-R, Volume 11a, Chapter 2,
+for additional information.
+1.4. Key Supreme Court and Government Accountability Office (GAO) Guidance on
+Purpose Matters.
+1.4.1. Established Rule. Unlike in many operational areas, where actions taken in the course
+of accomplishing the mission generally are permitted unless affirmatively constrained by law,
+regulation, order or binding policy, the opposite rule of analysis applies to Airmen/Guardians’
+use of appropriated funds. Specifically, the Supreme Court established long ago that, “[t]he
+expenditure of public funds is proper only when established by Congress; not that public funds
+may be expended unless prohibited by Congress.” See United States v. MacCollom, 426 U.S.
+317 (1976). That rule is binding on the entire Federal Government.
+1.4.2. Purpose Determination. In determining the purpose of an appropriation, the language of
+the appropriation act itself is the first place to look to determine the authorized purpose(s) of
+an appropriation. Where an appropriation act is specific in stating for what the funds are to be
+used, the Purpose Statute then restricts the use of those funds to that specified purpose. Where
+the appropriation act has broad language or is unclear, other legislation (e.g., organic
+legislation, authorization act, or other related statutory provisions), the legislative history of
+the appropriation act and budget request documents should be examined to ascertain an
+appropriation’s purpose.
+1.4.3. Necessary Expense Rule. In determining whether a particular item or effort falls within
+the purposes of a particular appropriation, Airmen, Guardians, Commanders and Directors
+must first consult the appropriation, itself. (T-0). However, Congress is not required to specify
+every acceptable expenditure item or effort within an appropriations act or statute. See GAO,
+Principles of Federal Appropriations Law, 4th ed., GAO-17-797SP (Washington, D.C.:2017
+Revision), Chapter 3, (Availability of Appropriations: Purpose). The purpose of the GAO,
+
+6
+
+DAFI65-601V1 6 MAY 2026
+Principles of Federal Appropriations Law, is to describe existing authorities and as a teaching
+manual; it should not be regarded as an independent source of legal authority. If the particular
+item or effort does not clearly fall within a stated purpose of an appropriation act or other
+statutory authority, Airmen, Guardians, Commanders and Directors will need to determine
+whether the proposed expenditure or obligation is for a “necessary expense.” (T-0). The
+GAO’s “Necessary Expense” test directs Airmen, Guardians, Commanders and Directors to
+establish that the following three conditions are met (taking into consideration the facts of each
+specific case) in determining whether a particular item or effort falls within the purposes of a
+particular appropriation:
+1.4.3.1. First, the expenditure must bear a logical relationship to the appropriation being
+used, making a direct contribution to carrying out the purpose of a specific appropriation.
+(T-0).
+1.4.3.2. Next, the expenditure must not be prohibited by law. (T-0).
+1.4.3.3. Lastly, the expenditure must not be provided for within the scope of another
+appropriation or statutory funding mechanism. (T-0).
+1.4.3.4. Airmen, Guardians, Commanders and Directors should contact their local Judge
+Advocate and Financial Management offices for assistance regarding necessary expenses.
+1.4.4. Personal Expenses. Appropriated funds are not available for personal expenses unless
+Congress has enacted specific, statutory authority permitting the same. In the absence of
+express statutory authority, an appropriation would only be available for personal expenses
+upon a documented legal determination, by a local Judge Advocate office, that the expense is
+essential to the effective accomplishment of a statutory responsibility and the proposed
+expenditure primarily benefits the agency, notwithstanding any collateral or incidental benefit
+to the employee. See GAO, Principles of Federal Appropriations Law, 4th ed., GAO-17-797SP
+(Washington, D.C.:2017 Revision), Chapter 3, (Availability of Appropriations: Purpose).
+Airmen, Guardians, Commanders and Directors should contact their local Judge Advocate and
+Financial Management offices for assistance regarding personal expenses.
+1.4.5. Advertising/Promotional Items. In determining whether an appropriation may be used
+for advertising and promotional purposes, Airmen, Guardians, Commanders and Directors
+must examine the agency’s statutory authority, and statutory objectives (T-0); this examination
+also should include an assessment of existing Department of the Air Force and functional
+policies and guidance (other DAFIs, etc.) that address mission specifics. See GAO, Principles
+of Federal Appropriations Law, 4th ed., GAO-17-797SP (Washington, D.C.:2017 Revision),
+Chapter 3, (Availability of Appropriations: Purpose). Airmen, Guardians, Commanders and
+Directors should contact their local Judge Advocate and Financial Management offices for
+assistance regarding advertising and promotion.
+
+1.5. Most Common Types of Appropriations and Funds.
+1.5.1. Annual Appropriation. An appropriation that is available for obligation only during a
+specified fiscal year and expires at the end of that year. Examples include the Air Force
+Operation and Maintenance (AF O&M, 3400) appropriation, and the AF Military Personnel
+(AF MILPERS, 3500) appropriation.
+
+DAFI65-601V1 6 MAY 2026
+
+7
+
+1.5.2. Multi-Year Appropriation. An appropriation available for obligation for a period in
+excess of one fiscal year. Examples include the Air Force Research, Development, Test and
+Evaluation (AF RDT&E, 3600) appropriation, available for two fiscal years, the Air Force
+Other Procurement (AF OPAF, 3080) appropriation, available for three fiscal years, and the
+Military Construction appropriation, available for five fiscal years.
+1.5.3. Working Capital Fund. A fund not restricted to a particular year that operates on the
+basis of a buyer and seller relationship. In other words, the working capital fund obtains its
+funds by “selling” goods or services to other agencies. Working capital funds are created by
+statute; an agency cannot simply decide to establish one. Examples include the Air Force
+Working Capital Fund (AF WCF, 4930) appropriation.
+1.5.4. Foreign Military Sales (FMS) Trust Fund. The FMS Trust Fund is used to hold
+payments received from purchasers and to make disbursements in fulfillment of implemented
+Foreign Military Sales cases.
+1.6. Expense and Investment.
+1.6.1. DAF activities at all levels must determine whether costs are properly classified as an
+expense or an investment. (T-0). This determination is critical to determining whether to
+budget or execute an effort within the Operation and Maintenance appropriation (as an
+expense) or within a Procurement appropriation (as an investment). (T-0). The Research,
+Development, Test and Evaluation appropriation may be used for both expenses and
+investments. See DoD 7000.14-R, Volume 2A, Chapter 1, for detailed guidance in this subject
+area. Airmen, Guardians, Commanders and Directors should contact their Financial
+Management organizations and servicing Judge Advocate office for questions in this area.
+1.6.2. An investment item that would otherwise be funded from a Procurement appropriation
+may be funded using the Operation and Maintenance appropriation if the item’s cost is less
+than $350,000. This is known as the “expense/investment threshold” which is established by
+law (Annual Appropriations Act, General Provisions), and is subject to change. Requirements
+cannot be split to remain under the threshold. (T-0). Airmen, Guardians, Commanders and
+Directors will ensure that equipment and items with system unit cost in excess of $350,000 are
+funded in the Procurement appropriations (not with the Operation and Maintenance
+appropriation). (T-0). See DoD 7000.14-R, Volume 2A, Chapter 1, for further, detailed
+guidance in this subject area.
+1.7. Frequent Areas of Fiscal Missteps. Table 1.1. Identifies a number of areas that are prone
+to misuse or mismanagement of appropriations. Follow the guidance in this DAFI and DAFMAN
+65-605, Volume 1, before making an expenditure or obligation in any of these areas. (T-1).
+Airmen, Guardians, Commanders and Directors requiring assistance in analyzing the propriety of
+an expense or obligation should contact their Financial Management office or servicing Judge
+Advocate office for additional legal or policy assistance in this area.
+
+8
+
+DAFI65-601V1 6 MAY 2026
+
+Table 1.1. Frequent Areas of Fiscal Missteps.
+Frequent Areas of Fiscal Missteps
+Honoraria – Approving/Thresholds
+Holiday Observances, Traditional Ceremonies, and Entertainment
+Awards, Coins and Gifts (Promotional Items)
+Civilian Performance Awards
+Flags for Retirees
+Refreshments at Awards Ceremonies
+Appliances and Furnishings
+Meals at Conferences, Training and Fees
+Membership in Professional Organizations
+Special Drinking Water, Sports Beverages, Bottled Water
+Licenses and Certificates
+Funding for Athletic Supplies and Fitness Equipment
+Budgeting and Funding for General Purpose Information Technology Equipment
+Air Navigation, Overflight Fees, Landing and Parking Fees
+Personalized Stationery
+Business Cards
+Commercial Printing of Business Cards
+Reporting House Appropriations Committee Survey and Investigation Staff Visits
+Reporting Visits by Representatives of Office of Management and Budget, Office of Secretary of
+Defense, or Congressional Appropriation and Budget Committees
+Disaster Relief and Civil Disturbances
+Procurement Appropriations
+Military Construction Appropriation
+Operation and Maintenance Appropriations
+Military Personnel Appropriations
+Research, Development, Test and Evaluation Appropriations
+Military Family Housing Appropriation
+
+Philip D. Weinberg
+Assistant Secretary of the Air Force
+(Financial Management and Comptroller)
+
+DAFI65-601V1 6 MAY 2026
+
+9
+Attachment 1
+
+GLOSSARY OF REFERENCES AND SUPPORTING INFORMATION
+References
+5 USC § 3107, Employment of publicity experts; restrictions
+10 USC § 135(c)(3), Under Secretary of Defense (Comptroller)
+10 USC § 9022, Financial management
+18 USC § 1913, Lobbying with appropriated moneys et seq. (Anti-Lobbying Act)
+31 USC § 1301, Application
+31 USC § 1341, Limitations on expending and obligating amounts et seq. (Antideficiency Act)
+31 USC § 1342, Limitation on voluntary services et seq. (Antideficiency Act)
+31 USC § 1502(a), Balances available
+31 USC § 1517, Prohibited obligations and expenditures et seq. (Antideficiency Act)
+31 USC § 1535, Agency agreements et seq. (Economy Act)
+31 USC § 3302, Custodians of money
+31 USC 3901 et seq. (Prompt Payment Act)
+41 USC § 6307, Contracts with Federal Government-owned establishments and availability of
+appropriations
+Public Law 115-158, Eliminating Government-funded Oil-painting Act, 27 March 2018
+DoD 7000.14-R, Volume 2A, Budget Formulation and Presentation, current edition
+DoD 7000.14-R, Volume 11A, Reimbursable Operations Policy, current edition
+DoD 7000.14-R, Volume 14, Administrative Control of Funds and Antideficiency Act Violations,
+current edition
+GAO, Principles of Federal Appropriations Law, 4th ed., GAO-17-797SP (Washington,
+D.C.:2017 Revision), Chapter 3, (Availability of Appropriations: Purpose), current edition
+United States v. MacCollom, 426 U.S. 317, 1976
+AFI 33-322, Records Management and Information Governance Program, 23 March 2020
+DAFMAN 65-605, Volume 1, Budget Guidance and Technical Procedures, 31 March 2021
+DAFMAN 90-161, Publishing Processes and Procedures, 18 October 2023
+DAFPD 65-6, Budget, 27 September 2023
+HAF MD 1-12, Assistant Secretary of the Air Force (Financial Management and Comptroller),
+13 June 2023
+
+10
+
+DAFI65-601V1 6 MAY 2026
+
+Adopted Forms
+DAF Form 679, Department of the Air Force Publication Compliance Item Waiver
+Request/Approval
+DAF Form 847, Recommendation for Change of Publication
+Abbreviations and Acronyms
+ADA—Antideficiency Act
+AFI—Air Force Instruction
+AFPD—Air Force Policy Directive
+AFR—Air Force Reserve
+ANG—Air National Guard
+DAF—Department of the Air Force
+DAFI—Department of the Air Force Instruction
+DAFMAN—Department of the Air Force Manual
+DAFPD—Department of the Air Force Policy Directive
+DoD—Department of Defense
+FMR—Financial Management Regulation
+FMS—Foreign Military Sales
+GAO—Government Accountability Office
+HAF MD—Headquarters Air Force Mission Directive
+MILPERS—Military Personnel
+O&M—Operation and Maintenance
+OPAF—Other Procurement Air Force
+RDT&E—Research, Development, Test and Evaluation
+RegAF—Regular Air Force
+USC—United States Code
+USSF—United States Space Force
+WCF—Working Capital Fund
+Office Symbols
+SAF/FM—Assistant Secretary of the Air Force (Financial Management and Comptroller)
+SAF/FMB—Deputy Assistant Secretary for Budget
+SAF/FMBF—Deputy Assistant Secretary for Budget, Policy and Fiscal Control
+
+

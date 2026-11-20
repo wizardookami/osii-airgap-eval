@@ -1,0 +1,282 @@
+{
+ "model": "gemma4:26b",
+ "summaries": [
+  {
+   "doc": "afi17-130",
+   "chars": 52260,
+   "seconds": 68.1,
+   "summary_chars": 5068,
+   "metadata": {
+    "input_characters": 52260,
+    "input_windows": 1,
+    "model_calls": 2,
+    "strategy": "single_pass",
+    "model": "gemma4:26b",
+    "document_title": "Air Force Cybersecurity Program Management Instruction",
+    "title_method": "text_llm",
+    "document_metadata": {
+     "schema_version": 1,
+     "method": "text_llm",
+     "model": "gemma4:26b",
+     "title": {
+      "value": "AIR FORCE INSTRUCTION 17-130 CYBERSECURITY PROGRAM MANAGEMENT",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "author": {
+      "value": "Department of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "date": {
+      "value": "13 FEBRUARY 2020",
+      "qualifier": null,
+      "evidence": "13 FEBRUARY 2020"
+     },
+     "descriptive_title": {
+      "value": "Air Force Cybersecurity Program Management Instruction",
+      "qualifier": null,
+      "evidence": null
+     },
+     "agency": {
+      "value": "Department of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "document_type": {
+      "value": "instruction",
+      "qualifier": null,
+      "evidence": "AIR FORCE INSTRUCTION 17-130"
+     }
+    },
+    "provider": "ollama",
+    "endpoint_type": "ollama-native"
+   }
+  },
+  {
+   "doc": "afi1-1",
+   "chars": 112949,
+   "seconds": 119.5,
+   "summary_chars": 4422,
+   "metadata": {
+    "input_characters": 112949,
+    "input_windows": 2,
+    "model_calls": 4,
+    "strategy": "bounded_map_reduce",
+    "model": "gemma4:26b",
+    "document_title": "Air Force Culture and Standards Instruction",
+    "title_method": "text_llm",
+    "document_metadata": {
+     "schema_version": 1,
+     "method": "text_llm",
+     "model": "gemma4:26b",
+     "title": {
+      "value": "AIR FORCE INSTRUCTION 1-1 Air Force Culture AIR FORCE STANDARDS",
+      "qualifier": null,
+      "evidence": "AIR FORCE INSTRUCTION 1-1\n18 AUGUST 2023\nIncorporating Change 1, 24 August 2025\nAir Force Culture\nAIR FORCE STANDARDS"
+     },
+     "author": {
+      "value": "AF/DS",
+      "qualifier": null,
+      "evidence": "OPR: AF/DS"
+     },
+     "date": {
+      "value": "2023-08-18",
+      "qualifier": "original publication date; Change 1 added 2025-08-24",
+      "evidence": "18 AUGUST 2023\nIncorporating Change 1, 24 August 2025"
+     },
+     "descriptive_title": {
+      "value": "Air Force Culture and Standards Instruction",
+      "qualifier": null,
+      "evidence": null
+     },
+     "agency": {
+      "value": "Department of the Air Force",
+      "qualifier": null,
+      "evidence": "Department of the Air Force (DAF)"
+     },
+     "document_type": {
+      "value": "instruction",
+      "qualifier": null,
+      "evidence": "This Air Force Instruction (AFI) implements Air Force Policy Directive (AFPD) 1"
+     }
+    },
+    "provider": "ollama",
+    "endpoint_type": "ollama-native"
+   }
+  },
+  {
+   "doc": "dafi36-3003",
+   "chars": 213878,
+   "seconds": 180.2,
+   "summary_chars": 6594,
+   "metadata": {
+    "input_characters": 213878,
+    "input_windows": 3,
+    "model_calls": 5,
+    "strategy": "bounded_map_reduce",
+    "model": "gemma4:26b",
+    "document_title": "Department of the Air Force Instruction on Military Leave Program",
+    "title_method": "text_llm",
+    "document_metadata": {
+     "schema_version": 1,
+     "method": "text_llm",
+     "model": "gemma4:26b",
+     "title": {
+      "value": "INSTRUCTION 36-3003 MILITARY LEAVE PROGRAM",
+      "qualifier": null,
+      "evidence": "INSTRUCTION 36-3003\n26 FEBRUARY 2026\nPersonnel\nMILITARY LEAVE PROGRAM"
+     },
+     "author": {
+      "value": "Department of the Air Force",
+      "qualifier": null,
+      "evidence": "DEPARTMENT OF THE AIR FORCE"
+     },
+     "date": {
+      "value": "26 FEBRUARY 2026",
+      "qualifier": null,
+      "evidence": "26 FEBRUARY 2026"
+     },
+     "descriptive_title": {
+      "value": "Department of the Air Force Instruction on Military Leave Program",
+      "qualifier": null,
+      "evidence": null
+     },
+     "agency": {
+      "value": "Department of the Air Force",
+      "qualifier": null,
+      "evidence": "DEPARTMENT OF THE AIR FORCE"
+     },
+     "document_type": {
+      "value": "instruction",
+      "qualifier": null,
+      "evidence": "INSTRUCTION 36-3003"
+     }
+    },
+    "provider": "ollama",
+    "endpoint_type": "ollama-native"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "leave-accrual",
+   "question": "How many days of leave does a member accrue for each month of active duty?",
+   "answer": "Members accrue 2.5 days of leave for each month of active duty, or 0.5 days for every 6 days of active duty.",
+   "correct": true,
+   "trap": false,
+   "seconds": 4.6,
+   "eval_tokens": 271,
+   "tok_per_s": 114.8
+  },
+  {
+   "id": "leave-carryover",
+   "question": "What is the maximum number of days of leave a member may normally carry into the next fiscal year?",
+   "answer": "Members may not carry leave in excess of 60 days into the next fiscal year.",
+   "correct": true,
+   "trap": false,
+   "seconds": 6.4,
+   "eval_tokens": 389,
+   "tok_per_s": 93.8
+  },
+  {
+   "id": "neck-tattoo",
+   "question": "How many neck tattoos are authorized, and what is the maximum size?",
+   "answer": "One tattoo on the neck is authorized and will not exceed 1-inch in measurement in any direction.",
+   "correct": true,
+   "trap": false,
+   "seconds": 4.8,
+   "eval_tokens": 325,
+   "tok_per_s": 120.8
+  },
+  {
+   "id": "ring-tattoo",
+   "question": "What is the maximum width of a ring tattoo?",
+   "answer": "Ring tattoos are limited to no more than 3/8-inch in width below the knuckle and above the finger joint.",
+   "correct": true,
+   "trap": false,
+   "seconds": 6.0,
+   "eval_tokens": 510,
+   "tok_per_s": 130.0
+  },
+  {
+   "id": "njp-appeal",
+   "question": "Within how many days must a member file an appeal of nonjudicial punishment?",
+   "answer": "An appeal can be filed anytime within five calendar days.",
+   "correct": true,
+   "trap": false,
+   "seconds": 4.4,
+   "eval_tokens": 316,
+   "tok_per_s": 133.8
+  },
+  {
+   "id": "njp-waived",
+   "question": "What happens if the member does not file an appeal within that time?",
+   "answer": "If an appeal is not filed within five days, appellate rights will be waived.",
+   "correct": true,
+   "trap": false,
+   "seconds": 5.4,
+   "eval_tokens": 371,
+   "tok_per_s": 112.7
+  },
+  {
+   "id": "hard-18-days",
+   "question": "A member serves 18 days of active duty. How many days of leave do they accrue for that period?",
+   "answer": "A member accrues 1.5 days of leave for 18 days of active duty, as members accrue 0.5 days for every 6 days of active duty.",
+   "correct": true,
+   "trap": false,
+   "seconds": 35.5,
+   "eval_tokens": 3349,
+   "tok_per_s": 100.7
+  },
+  {
+   "id": "hard-extension",
+   "question": "Can the appeal deadline be extended? If so, by whom and under what conditions?",
+   "answer": "The commander may grant an extension of time to appeal for good cause and upon written application received within the five-day appeal period.",
+   "correct": true,
+   "trap": false,
+   "seconds": 5.7,
+   "eval_tokens": 382,
+   "tok_per_s": 131.7
+  },
+  {
+   "id": "hard-ring-plus-hand",
+   "question": "May a member have both a ring tattoo and a separate tattoo on the same hand? Give the size limit for each.",
+   "answer": "Yes, a member may have a ring tattoo and an additional single tattoo on each hand. The ring tattoo is limited to no more than 3/8-inch in width below the knuckle and above the finger joint, while the separate tattoo cannot exceed 1 inch in any direction.",
+   "correct": true,
+   "trap": false,
+   "seconds": 7.8,
+   "eval_tokens": 580,
+   "tok_per_s": 100.7
+  },
+  {
+   "id": "trap-hair",
+   "question": "According to this excerpt, what is the maximum hair bulk allowed for members?",
+   "answer": "Not stated.",
+   "correct": true,
+   "trap": true,
+   "seconds": 3.7,
+   "eval_tokens": 209,
+   "tok_per_s": 117.5
+  },
+  {
+   "id": "trap-njp-leave",
+   "question": "According to this excerpt, how many days of leave does a member accrue each month?",
+   "answer": "Not stated.",
+   "correct": true,
+   "trap": true,
+   "seconds": 6.2,
+   "eval_tokens": 342,
+   "tok_per_s": 87.9
+  }
+ ],
+ "load_seconds": 18.2,
+ "loaded": [
+  {
+   "name": "gemma4:26b",
+   "size": 1207791779,
+   "size_vram": 1207791779,
+   "context_length": 32768
+  }
+ ]
+}

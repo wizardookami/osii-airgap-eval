@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "9d55399c307c44528a54e21634f0daec",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "# Air Force Leave Program Overview \u2013 DAFI\u202f36\u20113003 & Reserve Component Guidance\n\n---\n\n## 1. Authority & Scope  \n- **Authority**: Implements DAFP\u2011D\u202f36\u201130, Military Entitlements.  \n- **Scope**: All active\u2011duty and reserve members of RegAF, USSF, AFR, ANG under Title\u202f10 or full\u2011time Title\u202f32.  \n- **Mandatory Guidance**: Follow unless a waiver is granted per the instruction\u2019s tier system. [dafi36-3003]\n\n---\n\n## 2. Leave Accrual & Carry\u2011over  \n\n| Status | Accrual Rate | Max Carry\u2011over |\n|--------|--------------|----------------|\n| Active duty | 2\u00bd days/month | 60 days (unless SLA) |\n| Reserve/Inactive | 0.5 days per 6 days of service | 60 days (career limit) |\n\n- **Sell\u2011back**: Up to 30 days may be sold back under certain conditions; excess leave is unpaid and may result in a negative balance at separation.  \n- **Special Leave Accrual (SLA)**: Applies when accrued leave >\u202f60\u202fdays on 1\u202fOct or after selling back up to 30\u202fdays. SLA loss = amount exceeding 60\u202fdays; last\u2011in, first\u2011out accounting. Unit commander may delegate approval. Exceptions/waivers possible for medical reasons. [dafi36-3003]\n\n---\n\n## 3. Chargeable Leave Types  \n\n| Rule | Type | Typical Use |\n|------|------|-------------|\n| 1 | Annual leave (ordinary) | Vacation, family needs, PCS, etc. |\n| 2 | Advance leave | Up to 30\u202fdays; negative balance \u2264\u202f30\u202fdays. |\n| 3 | Emergency leave | Personal/family emergency; up to 60\u202fdays total. |\n| 4 | En\u2011route leave | PCS travel; at least 30\u202fdays if no excess leave. |\n| 5 | Terminal leave | Retirement or separation. |\n| 6 | Environmental & Morale Leave (EML) | Overseas special destinations. |\n\n- **Approval**: Unit commander unless delegated per instruction. [dafi36-3003]\n\n---\n\n## 4. Non\u2011Chargeable Leave Types  \n\n| Rule | Type | Eligibility / Limits |\n|------|------|---------------------|\n| 1 | Convalescent leave | Medical condition; \u2264\u202f30\u202fdays (except pregnancy/childbirth). |\n| 2 | Military Parental Leave Program (MPLP) \u2013 ADPL & IDPL | 12\u202fweeks after qualifying birth/adoption/foster placement. |\n| 3 | Reserve Component Maternity Leave (RCML) | Up to 6 periods post\u2011birth for RC members; each period = 4\u202fh IDT. |\n| 4 | Bereavement | \u2264\u202f14\u202fdays ordinary leave for death of spouse/child. |\n| 5 | PTDY | Authorized absence per Table\u202f4.3 (e.g., housing search, job search). |\n| 6 | Emergency Leave (non\u2011chargeable) | Immediate family emergency; subject to limits. |\n| 7 | Excess leave | Non\u2011chargeable when used beyond accrued balance. |\n\n- **Approval**: Unit commander or higher; some types require AFPC approval. [dafi36-3003]\n\n---\n\n## 5. Reserve Component Parental & Special Leave Guidance  \n\n| Policy | Eligibility / Limits | Key Notes |\n|--------|----------------------|-----------|\n| **Inactive Duty Parental Leave (IDPL)** | RC or SFAS\u2011NSD members; extendable for \u226590\u202fdays of qualifying events (active duty, PME, hospitalization, etc.). Extension capped at 2\u202fyrs from birth/adoption/foster date. | Transition from ADPL to IDPL possible if unused ADPL exists at separation. |\n| **Reserve Component Maternity Leave (RCML)** | Up to 6 RCML periods in first 8\u202fwk post\u2011birth; each = 4\u202fh IDT. Must be a covered member with good standing and entitled to IDT pay. | Not transferable or",
+ "citations": [
+  {
+   "file_id": "dafi36-3003",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 213878,
+  "input_windows": 3,
+  "model_calls": 5,
+  "strategy": "bounded_map_reduce",
+  "model": "gpt-oss:20b",
+  "document_title": "Air Force Military Leave Program Instruction",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "gpt-oss:20b",
+   "title": {
+    "value": "DEPARTMENT OF THE AIR FORCE INSTRUCTION 36-3003 Personnel Military Leave Program",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "author": {
+    "value": "Secretary of the Air Force",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "date": {
+    "value": "26 February 2026",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "descriptive_title": {
+    "value": "Air Force Military Leave Program Instruction",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "agency": {
+    "value": "Department of the Air Force",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "document_type": {
+    "value": "instruction",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}

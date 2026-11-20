@@ -1,0 +1,1203 @@
+[
+ {
+  "id": "water-weight",
+  "page": 32,
+  "kind": "earlier set",
+  "grade": "CHECK",
+  "seconds": 6.1,
+  "cited_pages": [
+   32,
+   33,
+   195,
+   196,
+   271,
+   348,
+   414,
+   484,
+   491,
+   492,
+   493,
+   551,
+   558,
+   560,
+   567,
+   570
+  ],
+  "answer_page_cited": true,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "The provided evidence does not state a specific numerical weight for a cubic foot of water used in calculations, nor does it explain why such a value would be chosen over a maximum. While the author notes that \"the weight of a cubic foot of water varies\" [1] and uses $w$ to represent this weight in certain formulas [18], no specific value is given for $w$. The evidence also mentions that the existing use of water is generally much less than the maximum on which certain results are based, but it does not link this concept to the weight of a cubic foot of water [10].",
+  "snippets": [
+   [
+    32,
+    "the\nimpossibility of one layer of the dam yielding with reference to\nanother. Still it is an aid to a correct comprehension of the\nproblem.\n\nLet Fig. 4 represent a dam sustaining the pressure of water.\nConsider one foot in length of such a dam. Let H represent\n\nthe height of the dam, h the\ngreatest "
+   ],
+   [
+    491,
+    "Under a pressure of 100 pounds net and temperature of 32° F., air weighs at the rate of 1.59 cubic feet per pound, and a cubic foot of water would contain 0.0288/1.59=0.0181 pound of air. We have seen (Table 9) that I pound of air per second at 100 pounds corresponds to 96.5 h.p., therefore each cub"
+   ],
+   [
+    195,
+    "l = the distance from A to the centre of pressure on\nthe joint AB;\n\nMASONRY DAMS. 181\n\ns=the specific gravity of the masonry;\n\nc=the width of dam at top EF;\n\nW=the weight of masonry above AB.\n\nWe shall find it convenient to use one cubic foot of water as the unit of pressure. Thus if the volume of m"
+   ],
+   [
+    484,
+    "A change from 6 to 3 implies the absorption of energy equal to \\(27/64\\times 5280=2227.5\\) cubic feet water raised I foot, or, what is the same thing, I iii cubic feet raised 20 feet. The increase of head is O at the instant of shutting off, and is limited to 40 feet at the instant the velocity reac"
+   ],
+   [
+    551,
+    "The following statement is therefore approximately true: The value of reservoirs, to the extent of 6 million cubic feet capacity per square mile of drainage-ground, is 30cents per annum per million cubic feet of capacity on each foot of fall. The preceding tables show that the value per unit of capa"
+   ],
+   [
+    570,
+    "in Table 17 and thus form an ideal year to serve as the basis of our computations. The\n\n356 COMPUTATION OF DAMAGES TO MILL-OWNERS\n\nobjection to this method is that it would include a large quantity of water which actually runs to waste. Thus the average of all the Decembers in Table 17 is 798 cubic "
+   ],
+   [
+    196,
+    "^⋆ The first member of this equation is the pressure of the dam on its base, or the pressure of the base on the dam, which is supposed to act at the extremity of the middle third.\n\n182 RESERVOIR-DAMS.\n\nacting at \\(\\frac{l}{2}\\) from A. This leads to but slight error, and that on the side of safety.\n"
+   ],
+   [
+    33,
+    "When the surface of the water is at the top of the dam, the centre of pressure is at one-third the height above the bottom. The moment of pressure with reference to C is, in that case,\n\n\\(62.5\\frac{H^3}{6}.\\)\n\nIn the general case under consideration, it is easier to find the moment directly, without"
+   ],
+   [
+    492,
+    "For a pressure one-half that assumed above, other elements being unchanged, the loss would be 0.315 foot; for double pressure over 5 feet. Should pressures of 400 or 500 pounds be attempted this loss would assume overwhelming proportions.\n\nThe statement that the power represented by the dissolved ai"
+   ],
+   [
+    570,
+    "quantity of water. Generally, however, the existing use of water is much less than the maximum on which these results are based. The power available but not in use cannot be accounted valueless, but it is of less value than that already in use. We now find the maximum power in present use by the mil"
+   ],
+   [
+    492,
+    "power represented by a given weight of air at 100 pounds is not twice as great as at 50.\n\nCHAPTER XXIII.\n\nMEASUREMENT OF WATER.\n\nIn the execution of projects for development of water- power, and in the control and management of water-powers, the necessity is constantly arising for determining quanti"
+   ],
+   [
+    484,
+    "Suppose a velocity in the pipe of 6 feet per second and impose the condition that it can suddenly be reduced to 3 feet without changing the pressure more than 20 per cent. Consider only a portion of the pipe I square foot in cross-section. A velocity of 6 feet per second implies an amount of energy "
+   ],
+   [
+    414,
+    "l being the length in feet, q the quantity of water flowing in cubic feet per second, d the diameter in inches, and h the loss of pressure represented by feet of head. Mr. Unwin gives the formula\n\n\\(h=k^lv^2,\\)\n\nin which h and l are as before, d =diameter in feet, v = velocity in feet per second, an"
+   ],
+   [
+    560,
+    "7580.56 | 8739.64 | 1896 | 7225.75 | 10212.52 |\n| 1884 | 6244.65 | 7143.49 | 1897 | 7494.04 | 8876.20 |\n| 1885 | 4374.88 | 5447.31 | 1898 | 3699.62 | 5061.02 |\n| 1886 | 5489.30 | 6614.11 | 1899 | 4053.07 | 5197.05 |\n| 1887 | 6132.66 | 7950.17 |  |  |  |\n| Averages. |  |  |  | 5999.60 | 7709.83 |\n\n54"
+   ],
+   [
+    493,
+    "The question is usually as to the flow of water, i.e., the quantity of water passing a fixed point in a given time, involving the unit of time as well as the unit of volume. The second is usually taken as the unit of time, and the cubic foot as the unit of volume, in all questions relating to water-"
+   ],
+   [
+    558,
+    "over 40 million cubic feet of pondage. The maximum limit of the use of water would be 800 X 24 + 10 = 1920 cubic feet per second.\n\nIn the actual running of mills it is very seldom practicable to use the water to this extent. The pondage appertinent to a mill privilege depends usually upon the height"
+   ],
+   [
+    348,
+    "m= modulus of elasticity of water, say 294 000 X 144 pounds per square foot;\n\nM= modulus of elasticity of metal of pipe, pounds per square foot;\n\nT= thickness of pipe, feet;\n\nt= time occupied by the piston in moving the distance / in seconds;\n\nv= velocity of piston in feet per second;\n\nf= force exer"
+   ],
+   [
+    271,
+    "If a represent the cross-section of the stream, and w the weight of a cubic foot of water, the weight of the water is wav, and the pressure is \\(\\frac{BC}{g}\\) pounds.\n\nThe impulse of water upon a stationary vane is attended with no material loss of energy. The water glides along the vane and glance"
+   ],
+   [
+    558,
+    "To exhibit the value of pondage by the same rigorously exact methods as have been adopted with reference to storage, Tables 25 and 26 have been computed, Table 25 being merely auxiliary to the computation of 26. These tables assume an establishment with the same drainage-area and the same fall as in"
+   ],
+   [
+    567,
+    "To the wayfarer perishing with thirst it may be of such value that he would give all his wealth rather than not have it. To say that a town having the right of seizure and condemnation ought to pay for a reservoir or other\n\nRESULTING FROM THE DIVERSION OF WATER. 553\n\nadjunct of water-power the same "
+   ]
+  ]
+ },
+ {
+  "id": "dam-pressure",
+  "page": 32,
+  "kind": "earlier set",
+  "grade": "PASS",
+  "seconds": 7.8,
+  "cited_pages": [
+   32,
+   33,
+   34,
+   35,
+   36,
+   39,
+   40,
+   44,
+   50,
+   88,
+   94,
+   195,
+   196,
+   210,
+   212
+  ],
+  "answer_page_cited": true,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "Based on the author's provided values and formulas:\n\n*   **Weight of water:** The author takes it to be **62.5 pounds per cubic foot** [3].\n*   **Total water pressure:** For a vertical dam face where the surface is at the top (meaning $k=0$ in the general formula $62.5H(\\frac{H}{2}+k)$), the pressure on one foot of length for a height ($H$) of 12 feet is calculated as:\n    $62.5 \\times 12 \\times (\\frac{12}{2}) = 62.5 \\times 12 \\times 6 = \\mathbf{4,500\\text{ pounds}}$ [3].\n*   **Overturning moment about the base:** When the water surface is at the top, the author states the center of pressure is at one-third the height above the bottom. The formula for the moment with reference to the bottom (C) is $62.5\\frac{H^3}{6}$ [1]. For a height ($H$) of 12 feet:\n    $62.5 \\times \\frac{12^3}{6} = 62.5 \\times \\frac{1,728}{6} = 62.5 \\times 288 = \\mathbf{18,000\\text{ pound-feet}}$ [1].",
+  "snippets": [
+   [
+    33,
+    "When the surface of the water is at the top of the dam, the centre of pressure is at one-third the height above the bottom. The moment of pressure with reference to C is, in that case,\n\n\\(62.5\\frac{H^3}{6}.\\)\n\nIn the general case under consideration, it is easier to find the moment directly, without"
+   ],
+   [
+    33,
+    "It acts through the centre of the dam, at a distance from c equal to one-half the breadth b.\n\nIt is often convenient to designate the weight per cubic foot of the masonry and the water by symbols.\n\n^∗ The moment of a force with reference to a given point is the product of the force (in pounds) by th"
+   ],
+   [
+    32,
+    "For conven-\nience of calculation we take it at\n16 cubic feet to the 1000 pounds,\nbeing 62.5 pounds per cubic foot.\nThe pressure against the face of\nthe dam is\n\nFIG. 4.\n\n\\(\\text{6}2.5H\\left(\\frac{H}{2}+k\\right).\\)\n\n18 DAMS FOR WATER-POWER.\n\nThis force tends to overturn the dam around the point C. It "
+   ],
+   [
+    32,
+    "the\nimpossibility of one layer of the dam yielding with reference to\nanother. Still it is an aid to a correct comprehension of the\nproblem.\n\nLet Fig. 4 represent a dam sustaining the pressure of water.\nConsider one foot in length of such a dam. Let H represent\n\nthe height of the dam, h the\ngreatest "
+   ],
+   [
+    195,
+    "l = the distance from A to the centre of pressure on\nthe joint AB;\n\nMASONRY DAMS. 181\n\ns=the specific gravity of the masonry;\n\nc=the width of dam at top EF;\n\nW=the weight of masonry above AB.\n\nWe shall find it convenient to use one cubic foot of water as the unit of pressure. Thus if the volume of m"
+   ],
+   [
+    212,
+    "full pressure. This result was to be foreseen and certainly shows that there will be an upward pressure at the base of the dam. If a series of vertical pipes were inserted in the dam in a line transverse to its length, each pipe reaching from top to bottom, then assuming the masonry to be perfectly "
+   ],
+   [
+    40,
+    "From m, their intersection, we lay off the vertical ml to represent the weight of the dam, and the horizontal mo to represent the pressure. Complete the rectangle m/no and draw the diagonal mn. This represents the resultant of the forces acting on the dam, and must, according to the above rule, fall"
+   ],
+   [
+    34,
+    "On a soft bottom, a high dam has been known to move down-stream, not by sliding, but by a yielding of the formation on which it rests.\n\n20\n\nDAMS FOR WATER-POWER.\n\nEffects of Flood Height .--We have considered the increased pressure on the vertical face of a dam due to high water. High water affects "
+   ],
+   [
+    196,
+    "^⋆ The first member of this equation is the pressure of the dam on its base, or the pressure of the base on the dam, which is supposed to act at the extremity of the middle third.\n\n182 RESERVOIR-DAMS.\n\nacting at \\(\\frac{l}{2}\\) from A. This leads to but slight error, and that on the side of safety.\n"
+   ],
+   [
+    35,
+    "The inclination of the up-stream face, Fig. 5, causes the resultant pressure to pass closer to the point C, thus diminishing the lever-arm of the moment of pressure. The inclination may be such as to cause the resultant pressure to pass through C or even below it, in which case the\n\nEFFECTS OF FLOOD"
+   ],
+   [
+    36,
+    "The inclination of the down-stream face, as in Fig. 6, lengthens the lever-arm of the moment of resistance.\n\n22 DAMS FOR WATER-POWER.\n\nTo determine the dimensions of such a dam, which will barely stand, under the pressure of the water, we proceed as follows:\n\nDraw Cn perpendicular to AB, and Cd perp"
+   ],
+   [
+    195,
+    "If the conditions of stability are satisfied for this portion of the dam, they will be satisfied for the\n\nFIG. 85.\n\nentire dam.\n\nLet h = the depth of water above AB;\n\nl = AB, the length of the joint transversely to the\ndam;\n\nl = the distance from A to the centre of pressure on\nthe joint AB;\n\nMASONRY"
+   ],
+   [
+    32,
+    "CONSIDERATIONS AS TO THE FORM OF DAMS 17\n\nnatural level of the bank and is joined to the high ground by\nan earth embankment or wall.\n\nA dam therefore must, in general, have these several parts:\n(1) a body called the overflow, rollway, or spillway; (2) a\nwater-tight skin or diaphragm; (3) a water-tig"
+   ],
+   [
+    39,
+    "Often the down-stream face is curved, spreading out into a broad toe or apron, in wl·ich case the literal application of the rule would lead to inadequate dimen- sions.\n\nThe application of this rule to a dam with up-stream face vertical, down-stream face sloped, is indicated at Fig. 7. The forces ar"
+   ],
+   [
+    210,
+    "EXAMPLES OF HIGH DAMS. 195\n\nof aqueduct commissioners in 1889, and was the result of extended studies by engineers of reputation.\n\nWere the down-stream slope prolonged to the level of the base, this dam would have a base width of 225 feet. This width is reached in the view of limiting the compressiv"
+   ],
+   [
+    50,
+    "times its normal weight. The frictional pull resulting from this pressure must have a strong tendency to dislodge the stones of the toe.\n\nThe top or upper part of the face, commencing at m, is sometimes formed to the curve which the overflowing stream would take if the down-stream face were perpendi"
+   ],
+   [
+    44,
+    "12 represents the situation in high water. It differs from the case of a perpendicular face only in the absence of the eddy next the dam. In this case, as in the others, there is a strong current toward the falling stream, and heavy bodies are liable to stay in the vicinity of the dam, moving up-str"
+   ],
+   [
+    94,
+    "21, in which, during the high water accompanying the breaking up of ice, the latter would have to move at least 12 feet through the water before striking the bottom, and then in an inclined direction. It has appeared to the author that there is no inherent difficulty in giving a curved outline to th"
+   ],
+   [
+    88,
+    "impossible assumption. A depth of 4 feet on the crest of a dam would imply a velocity at that point of about 11 feet per second. When the sheet of water has reached the bottom and attained a velocity of 28.35 feet per second, it cannot have a depth of more than 18 or 19 inches, and it is only on a p"
+   ],
+   [
+    39,
+    "figure.--mid-height and mid-width. Draw I'I and divide it at i, inversely as the weights. That is:\n\nEFFECTS OF FLOOD HEIGHT. 25\n\nif the weight of ABC is represented by 7, and that of ABef by 12, then I'i must be T9 of I'I. As before, let h represent the depth flowing over the dam. The horizontal pre"
+   ]
+  ]
+ },
+ {
+  "id": "fifth-mile",
+  "page": 26,
+  "kind": "Nemotron runaway page",
+  "grade": "PASS",
+  "seconds": 5.3,
+  "cited_pages": [
+   17,
+   20,
+   23,
+   25,
+   26,
+   27,
+   28,
+   29,
+   45,
+   46,
+   50,
+   366,
+   602
+  ],
+  "answer_page_cited": true,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "In the example regarding flowage occasioned by dams, the computed fall in the fifth mile is 0.2700, and the velocity used for this calculation is 1.537.",
+  "snippets": [
+   [
+    23,
+    "calculation. Even in that case a survey of the river-channel would be made and numerous cross-sections taken of the stream and valley. In endeavoring to elucidate the principles of the case, with no existing data, we must proceed upon mere supposition as to the contour of the ground.\n\nWe will assume"
+   ],
+   [
+    25,
+    "depth = 12+6-5\n=13, R=8.67, width =40.8V/13=147.11, cross-section\n=1275. In this section the slope of the surface sensibly\naffects the cross-section.\n\n| We have for the fall in the first mile | 0.0167 |\n| --- | --- |\n| Second mile | 0.0305 |\n| Estimated in half the third mile | 0.0300 |\n| Total | 0."
+   ],
+   [
+    25,
+    "\\(\\times 168.3=1907.4,\\) and the velocity = \\(\\frac{400}{1907.4}\\times 3=0.629.\\)\n\nWe have therefore for the fall in the first mile\n\n\\(\\frac{5280s=5280}{(105)^3\\times 11.333}=0.01671\\text{feet.}\\)\n\nFor the second mile we have the depth 14 miles above the\ndam 12+6-3=15, R=10, width =40.8V/15=158,\ncro"
+   ],
+   [
+    25,
+    "10 NATURAL WATERCOURSES.\n\nwe will take lengths of a mile each, and will consider the cross-section and velocity at the middle of each mile section.\n\nAt a distance of half a mile up-stream from the dam, we should have the maximum depth 6+12-1=17 feet. The mean depth we take at two thirds the maximum,"
+   ],
+   [
+    28,
+    "After the water is raised by the dam a very slight fall suffices for the movement of the water, leaving the greater part available for power.\n\nIt is also to be remembered that the above computation of the flowage takes account only of the immediate and usually temporary effect of the dam. In the cou"
+   ],
+   [
+    23,
+    "| from | 0.5 | to | 1 | 45; |\n| --- | --- | --- | --- | --- |\n| \" | 1 | \" | 2 | 55; |\n| \" | 2 | \" | 3 | 65; |\n| \" | 3 | \" | 4 | 80; |\n| \" | 4 | \" | 10 | 100. |\n\nOn great rivers, when R is from 30 to 75 C may run from 125\nto 275.\n\nFlowage Occasioned by Dams.- Questions as to the extent to which the s"
+   ],
+   [
+    26,
+    "< x_0.3105><y_0.7477>\\* = 120000) = = 120) 120) = 2.0) 2.018) 2.018) = 2.018, cross-94.018, c may be taken at 114.0.09, cross-218, velocity\nFall in sixth mile = = 11114.0.09, c may be taken at 114.09, cross-73.09, velocity\n\nR=6.249, width = 40.8 √9.3734 = 124.91, cross-section\n= 780.58, c=86, veloci"
+   ],
+   [
+    29,
+    "flowage complained of, is virtually removed by opening waste-gates and drawing down the pond till the fall is practically obliterated. It is urged that the flowage cannot be created by the dam, since it does not disappear upon removal of the same. This is an inconclusive test. It is necessarily made"
+   ],
+   [
+    45,
+    "The sloping part may have the effect to greatly defer this result, but cannot prevent it.\n\nDams with Steps.--An advantage is sometimes thought to be gained by dividing the fall into a number of small falls\n\nFIG. 13.\n\nor steps separated by level \"treads,\" as in Fig. 13. The water is assumed to lose a"
+   ],
+   [
+    26,
+    "Fall in sixth mile = 5280\n(2.018)2\n(81)2 × 5.213 = 0.6285.\n\n\\(2.018, c may be taken at = 52800. cm may be taken at =5280. cm may be taken at 81. (21.1.). (213).). (213).\n\n< x_0.3018><y_0.7875>\\(2.01) (2.013) (2.000) (2.0) (2.018) (8) = (81)2.0) = = (81))) = 0.6213).6285285.).).\n\n12 NATURAL WATERCOUR"
+   ],
+   [
+    29,
+    "The fact remains that these deposits were occasioned by the dam and would disappear upon its permanent removal.\n\nCHAPTER II.\n\nDAMS FOR WATER-POWER.\n\nIn common speech a dam for water-power is a structure designed to create a head or fall in a running stream. Strictly speaking, the fall is not created"
+   ],
+   [
+    602,
+    "| 573 |\n| Fishways | 124 |\n| Flashboards. | 116 |\n| Floats. | 478, 480 |\n| sources of error in. | 485 |\n| Flood from breaking of reservoir-dam. | 222 |\n| height, effect on dam. | 20, 583 |\n| Floods as affected by course'of streams. | 3 |\n| Flow of streams. | 2 |\n| measurement of. | 505 |\n| portion a"
+   ],
+   [
+    27,
+    "water is 1.1269 + 1.2026 =.....2.3295\n\nabove pond-level. The natural surface was...2.\n\nSwell of stream 1 mile above the hydrostatic limit..0.3295\n\nIn like manner, guided by preliminary computations, we assume the swell at the middle of the eighth mile 0.189, max. depth 6.189, mean 4.126, width 101.5"
+   ],
+   [
+    46,
+    "9, the water took a second drop, the tendency to the extinction of velocity would be greatly diminished. The tendency to the establishment of a normal depth would be counteracted by the second fall. There would be no mass of water flowing up-stream, and the water would shoot over the second step wit"
+   ],
+   [
+    366,
+    "In considering the subject of Flowage, page 8, we have used the rougher and more approximate method of computation by the formula\n\n\\(v=c\\sqrt{rs},\\dots\\cdots\\) (56)\n\nin which v=the velocity in feet per second, s the slope of the water-surface in feet per foot, r the quotient of the cross- section di"
+   ],
+   [
+    50,
+    "It must be borne in mind that where the overflowing stream is confined between abutments, the action of the atmosphere\n\n36 DAMS FOR WATER-POWER.\n\ntends strongly to hold the stream to the down-stream face of the dam.\n\nThe form of the dam at the bottom is much more important than that at the top. Wate"
+   ],
+   [
+    26,
+    "11.0000\nAdd fall in first, second, and third miles and half of\nfourth, estimated at 0.06..... .1659\nCorrected max. depth..... 11.1659\n\nMean depth = R=7.444, width = 40.8 √11.1659 =\n136.3, cross-section = 1014.62, velocity = 1200\n1014.62 = 1.183.\nWe may take c=90.\n\n\\(\\text{Fall in fourth mile}=5280\\f"
+   ],
+   [
+    20,
+    "It is taken from vol. 16 of the 10th United States Census Report, and from the 18th Annual Report of the U. S. Geological Survey.\n\n**Relation of Slope, Depth, and Velocity in Streams.--If we carefully determine, by levelling, the fall in a given length of a running stream, and divide the fall expres"
+   ],
+   [
+    23,
+    "value of 77 for c, the relation of slope, velocity, etc., being expressed by the formula\n\nv = 77 VRS.\n\nFLOWAGE OCCASIONED BY DAMS. 9\n\nWe will assume a parabolic cross-section for the valley in which the river flows, a supposition which ordinarily represents the facts reasonably well. The equation of"
+   ],
+   [
+    17,
+    "From the point where they are large enough to be regarded as rivers to where the influence of the tide becomes apparent, they have a fall of from 2 to 10 feet per mile. The slope is greatest in the upper reaches of the stream, and diminishes toward tide-water. It is by no means uniform. Shoals and r"
+   ]
+  ]
+ },
+ {
+  "id": "table-24",
+  "page": 550,
+  "kind": "Nemotron dropped table",
+  "grade": "CHECK",
+  "seconds": 11.5,
+  "cited_pages": [
+   530,
+   532,
+   534,
+   535,
+   536,
+   547,
+   548,
+   549,
+   551,
+   552,
+   553,
+   555,
+   558,
+   560,
+   603
+  ],
+  "answer_page_cited": false,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "Based on the provided documents, Table 24 (described in snippet [6] and [9]) provides the following information regarding the cost of steam power for a mill commanding New England drainage:\n\n*   **Without reservoirs** (referred to as \"the natural condition of the stream\"): The text does not explicitly state the average yearly cost for this specific category in one single figure, though it mentions that subtracting the savings from reservoir capacities from this baseline yields the annual savings.\n*   **With 10,000 million cubic feet of storage**: According to snippet [9], the annual saving consequent upon a reservoir capacity of 10,000 millions is **$24,944.96**.\n\nSnippet [10] provides a related figure for a mill using steam alone (1000 h.p., 306 days, 24 hours a day at 1 cent per hour) as **$73,440.00**, but it does not explicitly label this as the \"average yearly cost\" from Table 24 for the New England drainage condition requested. The evidence is insufficient to provide the exact average yearly cost for both scenarios without the full values of Table 24's second column (the natural condition cost).",
+  "snippets": [
+   [
+    532,
+    "remaining in the reservoir at the close of the month, for reservoirs of 3000, 5000, and 10000 millions of cubic feet respectively. This table runs through the whole period of twenty-five years month by month, and is necessarily voluminous.\n\nTables 21, 22, and 23 show, month by month, the steam- powe"
+   ],
+   [
+    547,
+    "It is impossible to form any general estimate of this area. We must therefore regard the area of the drainage-ground as 500 square miles in excess of that occupied by the reservoirs.\n\nTABLE 21.--STEAM-POWER REQUIRED TO MAKE UP A UNIFORM TOTAL OF 1000 H.P. 24 HOURS A DAY IN A MILL COMMANDING 600 SQUA"
+   ],
+   [
+    558,
+    "25. The second column gives the quantity of water which the mill is able to use with any given\n\n544 STORAGE AND PONDAGE OF WATER.\n\nTABLE 25.--VALUE OF PONDAGE TO A MILL COMMANDING\n500 SQUARE MILES OF NEW ENGLAND DRAINAGE-AREA.\nRunning 10 hours a day and capable of using 1000 cubic feet of water\nper "
+   ],
+   [
+    535,
+    "and in some degree exhausted. Future winnings must be made at a progressively increasing expense. This condition\n\nCOST OF STEAM-POWER. 521\n\nhas been reached in England, where the price of coal has been\nadvancing for several years past. It is fully realized there that\nthe supply of coal is not inexha"
+   ],
+   [
+    560,
+    "TABLE 28.--VALUE OF PONDAGE TO A MILL COMMANDING 600 SQUARE MILES OF NEW ENGLAND DRAINAGE-AREA.\n\nRunning 10 hours a day and capable of using 1000 cubic feet of water per second on a head of 15 feet.\n\n| Year. | Saving in Steam-power with.10 Mil, Cu. Ft. of Pondage. | Saving in Steam-power with.20 Mil"
+   ],
+   [
+    532,
+    "The first column contains the year; the second, the cost of steam-power in the natural condition of the stream; the third, the cost with reservoirs of 3000 million cubic feet; the fourth, with 5000; the fifth, with 10000.\n\n**Cost of Steam-power.--The leading item in the cost of steam-power is coal; "
+   ],
+   [
+    536,
+    "TABLE 19.--STEAM-POWER REQUIRED TO MAKE UP A UNIFORM TOTAL OF 1000 H.P. 24 HOURS A DAY IN A MILL COMMANDING 500 SQUARE MILES OF NEW ENGLAND DRAINAGE-AREA, WITHOUT RESERVOIRS.\n\n| Year. | Jan. | Feb. | March | April. | May. | June. | July. | Aug. | Sept. | Oct. | Nov. | Dec. |\n| --- | --- | --- | --- "
+   ],
+   [
+    549,
+    "| 148 | 441 |  |  |\n| 1893 | 501 |  |  |  |  |  |  |  |  |  |  |  |\n| 1894 | .... | .... | .... | .... | .... | .... | .... | .... | .... | 93 |  |  |\n| 1895 | .... | 190 |  |  |  |  |  |  |  |  |  |  |\n| 1896 |  |  |  |  |  |  |  |  |  |  |  |  |\n| 1897 |  |  |  |  |  |  |  |  |  |  |  |  |\n| 1898 "
+   ],
+   [
+    548,
+    "In Table 24, subtracting the average of the third, fourth, and fifth columns, respectively, from that of the second, we find:\n\nThe annual saving consequent upon a reservoir\ncapacity of 3000 millions..... $13 415.92\n\nThe annual saving consequent upon a reservoir\ncapacity of 5000 millions..... 18 645."
+   ],
+   [
+    552,
+    "We will concede that in a mill running wholly by steam I cent per hour may be taken as the absolute running cost of the power. For a mill using water and steam the account stands thus:\n\nCost of steam, 20 per cent more than in Table 24. $33 144.16 Interest on cost of water-power plant, at 5 per cent "
+   ],
+   [
+    534,
+    "237 | 170 |\n| Av. | 965 | 1408 | 2243 | 1561 | 839 | 367 | 153 | 261 | 187 | 414 | 740 | 798 |\n\n520 STORAGE AND PONDACE OF WATER.\n\nDuring April, 1896, the street-railway system of Boston was obtaining its power at a running cost of 1.20 cents per h.p. hour. These companies obtain coal at less than $"
+   ],
+   [
+    555,
+    "the resources of mechanical skill.\n\nCost of Reservoirs.--The following figures are given on the authority of Mr. Geo. W. Rafter.\\*\n\nA system of reservoirs on the headwaters of the Hudson, contemplated by the State of New York for compensation to water-power on account of water diverted for the use o"
+   ],
+   [
+    534,
+    "The records of such engines usually include the performance as well as the expenses.\n\nFive cents per million gallons raised I foot is a rather low cost of pumping. This is at the rate of 1.2 cents per h.p. hour.\n\nThe average cost in Boston from 1884 to 1892 was at the rate of 6.06 cents per million "
+   ],
+   [
+    530,
+    "In tables which follow, the writer has endeavored to compute the values of reservoirs used in connection with steam, the several elements of the computation being:\n\nFirst.--The quantity of water to be expected, month by month and year by year, from a given extent of drainage- ground.\n\nSecond.--The q"
+   ],
+   [
+    548,
+    "TABLE 22.--STEAM-POWER REQUIRED TO MAKE UP A UNIFORM TOTAL, ETC.\n\nWith reservoirs to the extent of 5000 millions of cubic feet.\n\n| Year. | Jan. | Feb. | March | April. | May. | June. | July. | Aug. | Sept. | Oct. | Nov. | Dec. |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
+   ],
+   [
+    549,
+    "TABLE 23.-STEAM-POWER REQUIRED TO MAKE UP A UNIFORM TOTAL, ETC.\n\nWith reservoirs to the extent of 10000 millions of cubic feet.\n\n| Year. | Jan. | Feb. | March | April. | May. | June. | July. | Aug. | Sept. | Oct. | Nov. | Dec. |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
+   ],
+   [
+    603,
+    "| 500 |\n| Pumping-engines, as showing cost of steam-power. | 518 |\n| Quaker Bridge dam. | 175, 195 |\n| Regulation of water-wheels. | 339, 575 |\n\nINDEX.\n589\n\n| column_0 | PAGE |\n| --- | --- |\n| Reservoirs, general considerations | 538 |\n| cost of | 540 |\n| relation of, to coal | 541 |\n| taken by muni"
+   ],
+   [
+    549,
+    "Exceptions occur where the level of natural lakes can be raised at slight expense, but with the exception of the northern part of Maine, such opportunities in New England are nearly all appropriated.\n\nSuppose six such establishments lying consecutively on the same stream with an aggregate fall of 90"
+   ],
+   [
+    551,
+    "The quantity used for power in connection with steam is 329,904 million in the natural condition of the stream. A mill using 200 cubic feet\n\nVALUE OF RESERVOIRS. 537\n\nper second, which is about 450 millions per month, would, as appears from Table 18, have been short of water sixty or seventy times d"
+   ],
+   [
+    553,
+    "sistent with our preceding calculations. If it is so, it shows that we have done less than justice to the value of reservoirs.\n\nFor a mill using steam alone, 1000 h.p., 306 days, 24 hours a day at 1 cent per hour.....$73 440.00\n\nThe cost for steam alone is therefore about 50 per cent in excess of th"
+   ]
+  ]
+ },
+ {
+  "id": "index-lowell",
+  "page": 601,
+  "kind": "Tesseract empty page",
+  "grade": "CHECK",
+  "seconds": 5.4,
+  "cited_pages": [
+   74,
+   114,
+   119,
+   121,
+   161,
+   207,
+   282,
+   383,
+   386,
+   389,
+   599,
+   600,
+   602,
+   603
+  ],
+  "answer_page_cited": false,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "According to the book's index, the entry \"at Lowell\" (which appears in the same context as other locations like Holyoke and Lawrence) is on page 369.",
+  "snippets": [
+   [
+    600,
+    "| 358 |\n| at Lowell. | 369 |\n| Holyoke. | 371 |\n| Lawrence. | 374 |\n| Case of turbine. | 306 |\n| Centrifugal force. | 262 |\n\n585\n\n586 INDEX.\n\n| column_0 | PAGE |\n| --- | --- |\n| Clutch, friction. | 326 |\n| Compressed air. | 411 |\n| motors. | 420 |\n| raising liquids by. | 421 |\n| power-house. | 470 |"
+   ],
+   [
+    600,
+    "| 287 |\n| Applying water-power. | 365 |\n| Bear-trap Dam. | 133 |\n| Bear Valley Dam. | 192 |\n| Bouzey Dam. | 215 |\n| Boyden turbine. | 266 |\n| discharge of. | 271 |\n| Bradfield Reservoir, failure of. | 205 |\n| Breast-wheel. | 242 |\n| Bridge-tree. | 321 |\n| Canals for water-power. | 348 |\n| wasteway i"
+   ],
+   [
+    603,
+    "| 500 |\n| Pumping-engines, as showing cost of steam-power. | 518 |\n| Quaker Bridge dam. | 175, 195 |\n| Regulation of water-wheels. | 339, 575 |\n\nINDEX.\n589\n\n| column_0 | PAGE |\n| --- | --- |\n| Reservoirs, general considerations | 538 |\n| cost of | 540 |\n| relation of, to coal | 541 |\n| taken by muni"
+   ],
+   [
+    121,
+    "53, 54, 54a, and 54b represent the dam now in course of construction and nearly complete (January, 1899), at Holyoke, Mass., to replace the wooden dam already described.\n\n\\* Engineering News, N. Y., vol. XXIX, p. 87; also numerous articles in succeeding volumes up to the period of its destruction in"
+   ],
+   [
+    119,
+    "such injury by increasing the velocity with which such bodies approach the dam, and the consequent shock with which they strike it.\n\nAs may be gathered from the foregoing, the spillway of this dam is 900 feet long, while that of the Lowell dam is longer by nearly 200 feet. In the great flood of 1852"
+   ],
+   [
+    114,
+    "entails losses far in excess of the cost of renewal. Moreover, ethical and aesthetic considerations often enter into the question. The builders of an important dam may desire to transmit it as a memorial of themselves to the remote future, and are sometimes willing to spend more upon its constructio"
+   ],
+   [
+    383,
+    "8 feet as in the latter. The desire to place the mills near the existing centre of population prevailed over\n\nLOWELL, MASS. 369\n\nthe engineering considerations. They were unable to excavate the race to the required depth by the proposed method, and the insufficiency of the tail-race has made the wat"
+   ],
+   [
+    599,
+    "rise of water, under the sheet, on the down-stream side of an experimental dam is greater than this statement would imply. Prof. Williams has undertaken to investigate this subject experimentally, as soon as opportunity offers, at the laboratory, and pending his result the reader must suspend his ju"
+   ],
+   [
+    121,
+    "Dowells and cramps were also inserted at this point. The interior of the work was laid with such stone as could be found in the vicinity. The entire work was laid in Portland cement supposed to be mixed 3 to 1. A cable with a clear span of 1350 feet was used in the construction of this work. The ent"
+   ],
+   [
+    119,
+    "comparatively lower than at present, the rock being covered with its deposit of gravel, protected by a pitching of heavy stone. The dam during the flood was ‘‘drowned,’’ the water being but a few feet higher above than below. Moreover, a considerable stretch of the Lowell dam runs parallel with the "
+   ],
+   [
+    603,
+    "| 226 |\n| in canals. | 356 |\n| at Lachine Rapids | 455 |\n| Industries requiring heat. | 556 |\n| Interest, rate of, as related to engineering. | 94 |\n| formulas for | 95 |\n| diagram for | 96 |\n| Lombard governor. | 575 |\n| Measurement of water. | 478 |\n| Niagara Falls, tunnels at. | 570 |\n| Otay Cree"
+   ],
+   [
+    161,
+    "A reservoir-dam has these parts:\n\n1. The body or mass, which gives solidity to the dam and\nenables it to resist the pressure of the water.\n\n2. The skin or diaphragm, which arrests the movement of\nthe water through the dam. This element is sometimes want-\ning when the body of the dam is of uniform an"
+   ],
+   [
+    602,
+    "| 6 |\n| Flowage occasioned by dam. | 8 |\n| Flume | 311 |\n| testing | 558 |\n| Friction-clutch | 326 |\n| Gates. | 227 |\n| vertical | 228 |\n\n587\n\nINDEX.\n\n588 INDEX.\n\n| column_0 | PAGE |\n| --- | --- |\n| Gates with counterweight | 230 |\n| hydraulic lift | 228 |\n| Gates, turning | 234 |\n| Gate-houses | 23"
+   ],
+   [
+    386,
+    "HOLYOKE, MASS. 371\n\naccording to the stage of water in the canal. The Merrimack Mills located at A use the water under the full head.\n\nFig. 186 shows the arrangement of canals at Holyoke, Mass. The total fall here, from the pond above the dam to quiet water below, is near 60 feet. The working fall i"
+   ],
+   [
+    282,
+    "Francis’s book, ‘‘The Lowell Hydraulic Experiments,’’ \\* comprising ninety-two experiments made under different conditions of velocity and quantity of water. These are accompanied by complete drawings and dimensions of the wheel, which make these results invaluable for testing theories of the action"
+   ],
+   [
+    602,
+    "| 573 |\n| Fishways | 124 |\n| Flashboards. | 116 |\n| Floats. | 478, 480 |\n| sources of error in. | 485 |\n| Flood from breaking of reservoir-dam. | 222 |\n| height, effect on dam. | 20, 583 |\n| Floods as affected by course'of streams. | 3 |\n| Flow of streams. | 2 |\n| measurement of. | 505 |\n| portion a"
+   ],
+   [
+    74,
+    "† Tenth Census Report U. S., vol. xVI. Region Tributary to Long Island Sound, p. 109.\n\n60 CONSTRUCTION OF DAMS.\n\nLOG DAMS AND LUMBERMAN'S DAMS. 61\n\nground, whereas the Olean dam just described has but I foot to 5 square miles, and the Schoharie Creek dam 1 to 2^3.\n\nOn this stream the ice sometimes g"
+   ],
+   [
+    389,
+    "depth.\"\n\nThe principal industry carried on at Holyoke is paper- making, in which the heavier machines run twenty-four hours a day.\n\nFig. 187 shows the arrangement of canals at Lawrence, Mass., where the plan of development was simpler than in the cases just described. The total fall here is 31 feet,"
+   ],
+   [
+    282,
+    "Boyden was not permitted to construct a weir for the measurement of the discharge, but arrived at it by computation, he confidently claimed an efficiency of 92 per cent.\n\nMr. James B. Francis, engineer of the Lowell Water-power, designed a wheel of this type which was erected in the Tremont Mills of"
+   ],
+   [
+    207,
+    "95 is a section of the\n\nHamiz Dam in Algeria, which is not curved. This is one of the lightest sections of existing straight dams.\n\nFigs. 96 and 97 relate to Bear Valley Dam, San Bernar- dino County, Cal., already referred to (see page 39). This dam commands a drainage-area of about 56 square miles "
+   ]
+  ]
+ },
+ {
+  "id": "weisbach",
+  "page": 287,
+  "kind": "random page",
+  "grade": "PASS",
+  "seconds": 5.7,
+  "cited_pages": [
+   275,
+   283,
+   286,
+   287,
+   298,
+   318,
+   319,
+   326,
+   345,
+   348,
+   365,
+   440,
+   441,
+   481,
+   527
+  ],
+  "answer_page_cited": true,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "For turbines, the author adopts a frictional head coefficient of $0.15$ (expressed as $F\\text{rictional head}=0.15^{c^2}$), which is approximately the mean value given by Weisbach ($f=0.05$ to $0.10$). Additionally, based on Weisbach's findings, the cross-section of a stream issuing from a straight pipe is about 3 per cent less than that of the pipe.",
+  "snippets": [
+   [
+    287,
+    "\\(F\\text{Frictional head}=f^{c^3}+f^{c^2}.\\)\n\nWeisbach says, \" we may take f=f1=0.05 to O.10.\" I put\n\n\\(F\\text{Frictional head}=0.15^{c^2}.\\)\n\nwhich is about the mean given by Weisbach. I also adopt Weisbach’s coefficients for the discharge of the guide- and bucket-orifices. He finds that the cross-"
+   ],
+   [
+    286,
+    "At the entrance to the wheel there is a loss of head, being the head due the difference between c1 and the radial component of c, viz.,\n\n\\(\\frac{1}{2g^*}(csina-c)^2=\\frac{1}{2g^*}(csina-c\\frac{F}{F})^2=\\frac{c^2}{2g^*}(sina-\\frac{F}{F})^2.\\) (41)\n\nThere is a loss of head due the friction of the wate"
+   ],
+   [
+    287,
+    "He finds that the cross-section of a stream issuing from a straight pipe is about 3 per cent less than that of the pipe, while a very slight convergence diminishes the cross-section by 5 per cent, which I adopt.\n\nAs soon as the water takes part in the rotary motion of the wheel, it is acted on by ce"
+   ],
+   [
+    275,
+    "The stream therefore has no tendency to rotate the pipe, and the reaction on the pipe must be equal to the pressure on the vane, which we have found to be 2wah.\n\nLet Fig. 132 represent the rim of a wheel containing the orifices O O, so disposed as to discharge water in a direction,\n\nFIG. 132.\n\nas ne"
+   ],
+   [
+    318,
+    "The speed of the\nvanes is fixed by the application or use made of the power and\nmay be considered invariable. This velocity we may take as\nthat of greatest efficiency, viz., one-half that due the full head\n\nacting on the wheel. In the arrangement of Fig. 149, if the\nsupply be controlled wholly by th"
+   ],
+   [
+    319,
+    "The only economical mode of controlling the flow from the nozzle is by a device to contract the stream at its efflux from the same; varying the cross-section of the issuing stream, but not its velocity.\n\nWheels of this construction were tested in 1896 at the Ohio State University, at Columbus, Ohio,"
+   ],
+   [
+    481,
+    "giving the wheel a suitable diameter. The head, in this case, is assumed to be 1000 feet, implying a velocity of 254 feet per second. The diameter of the wheel is 12 feet measured to the centre of the vanes, and, as it gives its best effect with a velocity of vane equal to half that of jet, the spee"
+   ],
+   [
+    527,
+    "up of the water between A and B creates a difference of pressure represented by h. We have therefore \\(w^{a^2-1}v^2=wh,\\) whence \\(v=a\\sqrt{2gh}\\frac{a^2-1}{1}.\\)\n\nOf course the velocity v could not be computed from this formula, because it ignores the frictional head; but this result shows that the"
+   ],
+   [
+    348,
+    "L= the distance from the piston to the particles of water that are in the act of commencing to move when the piston has moved a distance / in feet.\n\nWhen the piston has ‘moved a distance’, although it has only moved the centre of gravity of the mass L a distance I/, it has done work in compressing t"
+   ],
+   [
+    441,
+    "that due the head acting on the pipe. A pipe I square foot in cross-section and a mile in length contains 330 000 pounds of water. Such a column being in motion with a velocity of 4 feet per second would in coming to rest give out energy to the amount of some 80 000 foot-pounds- sufficient, accordin"
+   ],
+   [
+    275,
+    "There is now a small area on one side of the pipe relieved of pressure, while the pressure acts in full force on the other side. The pipe will revolve around the centre C in a direction opposite that of the stream.\n\nSuppose the stream to impinge on a flat vane normal to its direction, firmly attache"
+   ],
+   [
+    326,
+    "turbine. The flume may be of wood, iron, stone, or a combination of these materials, the choice depending very much upon the head. With a head not exceeding 15 feet, wood or a combination of wood and stone will generally be found preferable, and with the aid of draft-tubes the same construction may "
+   ],
+   [
+    365,
+    "low-water flow of the stream, the canal is required to carry a varying quantity of water. In the season\n\nTHE VELOCITY IN CANALS. 351\n\nof low water the velocity is moderate and the loss of head is slight. When water is abundant and running to waste, it carries the largest possible quantity of power w"
+   ],
+   [
+    348,
+    "The bursting tension on a running foot of the pipe is rf.\n\n334 TURBINES.\n\nThe increase in the radius is \\(\\frac{r^2f}{MT}\\). Increase in cross-section\n\n\\(=2\\pi r\\frac{r^2f}{MT}=2\\pi\\frac{r^2f}{MT}\\). Increase of volume = Lf2π\\(\\frac{r^3}{MT}\\)\n\nTraverse of piston due to distension of pipe = L\\(\\frac"
+   ],
+   [
+    441,
+    "Table 9, to bring 1.5 pounds of air to a tension of 100 pounds. The head acting on the pipe need not be more than 20 or 30 feet.\n\nThe simplest application of this principle is in the well- known hydraulic ram of Montgolfier, which at each stoppage compresses air in a chamber, and the latter by its e"
+   ],
+   [
+    298,
+    "This calculation is made upon the principle that the discharge is as the square root of the head. That is to say: If for a head of 12.372 feet the discharge is 162.54, then for a head of 17 feet the discharge\n\n284 TURBINES.\n\nwill be 162.54\\(V^{-17.00}\\) 12.372 = 190.53. Three-fourths of this is 142."
+   ],
+   [
+    440,
+    "The Tronc, formerly used for creating a blast for iron- furnaces, is well known to mechanicians. A column of water\n\n426\n\nPNEUMATIC TRANSMISSION.\n\ndescending through a vertical pipe carries air with it and deposits the same in a receiver, under a pressure somewhat less than that due the head. It can "
+   ],
+   [
+    298,
+    "133, with the gate fully raised, a discharge of 162.54, and a relative velocity of 0.77, though the efficiency did not fall below 82, while the relative velocity varied from 0.71 to 0.81. As the head varied considerably during the trials, it is better, for purposes of comparison, to reduce the disch"
+   ],
+   [
+    283,
+    "the wheel was 62 per cent of that due the head acting thereon, although the\n\nTHE BODYDEN TURBINE. 269\n\nFig. 136.\n\n270 TURBINES.\n\nefficiency stood between 77 and 79, while the relative velocity\nvaried between the limits of 47 and 70. The efficiency of this\nwheel diminished rapidly as the discharge wa"
+   ],
+   [
+    345,
+    "In the case of a long line, nearly level but impracticable for a canal, large pipe made of wooden staves and banded with iron hoops has been successfully used. This pipe is not made\n\nTHE PENSTOCK. 331\n\nin uniform lengths and then put together, but built as a contin-\nuous structure, the staves breaki"
+   ]
+  ]
+ },
+ {
+  "id": "holyoke-fall",
+  "page": 386,
+  "kind": "random page",
+  "grade": "PASS",
+  "seconds": 5.2,
+  "cited_pages": [
+   28,
+   29,
+   46,
+   121,
+   362,
+   380,
+   385,
+   386,
+   389,
+   393,
+   442,
+   467,
+   562
+  ],
+  "answer_page_cited": true,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "At Holyoke, Mass., the total fall from the pond above the dam to quiet water below is near 60 feet, and the working fall is 50 feet and upward, depending on the stage of the river [1].",
+  "snippets": [
+   [
+    386,
+    "HOLYOKE, MASS. 371\n\naccording to the stage of water in the canal. The Merrimack Mills located at A use the water under the full head.\n\nFig. 186 shows the arrangement of canals at Holyoke, Mass. The total fall here, from the pond above the dam to quiet water below, is near 60 feet. The working fall i"
+   ],
+   [
+    380,
+    "This arrangement assumes that all the fall in the vicinity is\nutilized by the dam. In other words, that there is quiet water\nfor some distance below the dam.\n\nFIG. 182.\n\nFig. 183 indicates the arrangement suited to the case of\nrapids below the dam, which it is desirable to include in the\nfall acting"
+   ],
+   [
+    386,
+    "The fall to the third level is 114 or 12 feet, and from the second level to\n\n372 DEVELOPMENT OF NATURAL WATER-POWERS.\n\nHOLYOKE, MASS. 373\n\nthe river from 25 to 28 feet. The third level, for a part of its course, runs parallel to the river, at a distance from it of, say, 500 feet. It has a total leng"
+   ],
+   [
+    389,
+    "depth.\"\n\nThe principal industry carried on at Holyoke is paper- making, in which the heavier machines run twenty-four hours a day.\n\nFig. 187 shows the arrangement of canals at Lawrence, Mass., where the plan of development was simpler than in the cases just described. The total fall here is 31 feet,"
+   ],
+   [
+    386,
+    "through a further distance of 2600 feet at present, running parallel to the curving course of the river and 500 feet distant from it. Its width decreases from 150 feet at the upper end to 90 feet at the lower end of the straight reach, and in the curving portion lies mainly between 140 and 150 feet."
+   ],
+   [
+    393,
+    "appreciable space. For these reasons we seldom hear in waterpower projects of the present day of any suggestion for dividing the head.\n\nThe above considerations explain why very low falls are hardly considered worthy of development or maintenance at the present day. The numerous abandoned mill privi"
+   ],
+   [
+    467,
+    "They occupy some 5 miles of the river-channel, with a total fall of about 30 feet. A dam across the river here would not be permissible even were such a work practicable. The only mode of making the fall available was to construct a spur-dam, which we call the main dam, at right· angles to the shore"
+   ],
+   [
+    467,
+    "207h is a longitudinal section showing the wing-dam in elevation. The wing-dam extends some 3700 feet above the main dam and 1200 below. This latter portion adds to the fall by excluding the river from the tail-race. Otherwise stated, the improvement consists in partitioning off a part of the river-"
+   ],
+   [
+    28,
+    "After the water is raised by the dam a very slight fall suffices for the movement of the water, leaving the greater part available for power.\n\nIt is also to be remembered that the above computation of the flowage takes account only of the immediate and usually temporary effect of the dam. In the cou"
+   ],
+   [
+    562,
+    "Below the dam is a series of mill privileges with an aggregate fall of more than 250 feet. The declivity is so great that\n\n548\n\nSTORAGE AND PONDAGE OF WATER.\n\nthe pondage appurtenant to each dam is very small. These are mostly textile mills and run but 10 hours a day. The reservoir-gates are opened "
+   ],
+   [
+    389,
+    "Of the 198^4 feet of length, 40 feet rises above the surface of the water in the canal, and about 5 feet above the crest of the waste-weir proper. This portion is pierced by four waste-gates, their centres about 20 feet below the normal water-surface in the canal; these gate-openings measure 5 feet "
+   ],
+   [
+    46,
+    "To judge whether this result is obtain- able within any reasonable constructive limits, it is necessary to form some idea of the mode in which the water traverses such a dam.\n\nWe have seen that water falling over a dam and striking on the bed of the channel, supposed to be smooth, glides away from t"
+   ],
+   [
+    46,
+    "The distance below the dam at which the velocity becomes uniform and normal is marked by the point where the water ceases to flow up-stream. This distance is much less on a rough bottom than on a smooth bottom. The movement is often greatly modified by a condition which commonly exists at the foot o"
+   ],
+   [
+    121,
+    "53, 54, 54a, and 54b represent the dam now in course of construction and nearly complete (January, 1899), at Holyoke, Mass., to replace the wooden dam already described.\n\n\\* Engineering News, N. Y., vol. XXIX, p. 87; also numerous articles in succeeding volumes up to the period of its destruction in"
+   ],
+   [
+    562,
+    "and has a pond at the head of the series of dams, capable of holding the discharge of the reservoirs while the mills are stopped.\n\nThe most fortunate condition is where the same basin serves both for storage and pondage, as occurs at Rockville in Connecticut. Here Lake Shenipset, near the head of th"
+   ],
+   [
+    362,
+    "right ready to act as soon as the velocity increases. The left comes into action as soon as the gate lowers.\n\nCHAPTER XVI.\n\nCANALS.\n\nA fALL available for water-power, whether created by a dam or resulting from the natural conformation of the ground, very rarely occurs in one perpendicular plunge. Th"
+   ],
+   [
+    385,
+    "Water is also discharged into the canal 66 over a wasteway at T, and similar wasteways discharge the surplus water from each of the lower-level canals into the river. These wasteways are essential in order to maintain the required level in the canals, since the discharge from the upper mills may gre"
+   ],
+   [
+    442,
+    "215 and 215a show the arrangement for applying these principles on a practical scale. It assumes a fall created by a dam on a running stream. It assumes, what is generally the fact at a fall or rapid, a rock formation at no great depth. On the up-stream side of the dam a vertical shaft descends into"
+   ],
+   [
+    29,
+    "flowage complained of, is virtually removed by opening waste-gates and drawing down the pond till the fall is practically obliterated. It is urged that the flowage cannot be created by the dam, since it does not disappear upon removal of the same. This is an inconclusive test. It is necessarily made"
+   ],
+   [
+    46,
+    "9, for a fall of 4 feet would not in ordinary stages be more than one-fourth or one-fifth that in the general bed of the stream, which we have termed the normal depth. This normal depth tends to establish itself in all parts of the channel below the dam. It results from this tendency that a mass of "
+   ]
+  ]
+ },
+ {
+  "id": "air-compress",
+  "page": 432,
+  "kind": "random page",
+  "grade": "PASS",
+  "seconds": 5.5,
+  "cited_pages": [
+   428,
+   430,
+   431,
+   432,
+   433,
+   490,
+   491,
+   492
+  ],
+  "answer_page_cited": true,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "To compress one pound of air from atmospheric pressure and 60 degrees temperature to 100 pounds without gain or loss of heat (adiabatic change), the total power expended is **98,696 foot-pounds** [10]. The power expended excluding atmospheric pressure is **70,987 foot-pounds** [10].",
+  "snippets": [
+   [
+    431,
+    "admitting of its\nexpansion to atmospheric pressure. In practice the power\nexpended would be somewhat in excess of these figures, and\n\nADIABATIC CHANGE OF VOLUME. 417\n\nthat obtained would fall short of them. In addition there would be a certain loss in the transmission-pipes.\n\nTables 10 and II exhibi"
+   ],
+   [
+    432,
+    "TABLE 10.--POWER REQUIRED TO COMPRESS 1 POUND OF AIR FROM ATMOSPHERIC PRESSURE AND 60 DEGREES TEMPERATURE WITHOUT GAIN OR LOSS OF HEAT.\n\n| 1 After Compression. | 2 Volume in Cu. Ft. T1 | 3 Temperature in Degrees, F. | 4 Ratio of Pressure. P2 P1 | 5 Cut-off. 1 K | 6 Total Power Ex- pended. Foot-lbs. "
+   ],
+   [
+    431,
+    "| 3 Ratio of Volumes and Pressures, P1 = v3 P8 = V1 | 4 Power required to Compress : Pound of Air from P2 to P1. Foot-pounds. | 5 Power required to Compress : Pound of Air per Second. Horse-power. |\n| --- | --- | --- | --- | --- |\n| P1 | v1 |  |  |  |\n| 100 | 1.925 | 6.80 | 53 118 | 96.5 |\n| 95 | 2."
+   ],
+   [
+    431,
+    "Omitting unavoidable\nlosses from friction and resistance to movement, the power\n\nTABLE 9.—ISOTHERMAL CHANGE OF VOLUME; Pv. CONSTANT = 27 709.\n\n| Pressure of Comp- pression, Pounds per Square Inch. | 2 Volume of Compressed Air, Cubic Feet. | 3 Ratio of Volumes and Pressures, P1 = v3 P8 = V1 | 4 Power"
+   ],
+   [
+    432,
+    "| 58 |\n| 35 | 7.0686 | 209 | 0.420 | 0.540 | 55 035 | 27 326 | 50 |\n| 30 | 7.8867 | 180 | 0.490 | 0.602 | 49 650 | 21 941 | 40 |\n\nof energy. The air so compressed has a volume of 3.35 cubic feet and a temperature of 448 degrees F. In the course of transmission to a distance of several miles the air "
+   ],
+   [
+    430,
+    "have exhaustively treated the subject.\n\nThe accompanying tables give a practical idea of the rela-\n\n416 PNEUMATIC TRANSMISSION.\n\ntions of volume, pressure, and temperature in compressed air.\nTable 9 gives the power required to compress a pound of air\nfrom atmospheric pressure to different pressures "
+   ],
+   [
+    432,
+    "In this state, led into an engine and expanded without addition of heat to atmospheric pressure, it has a temperature of - 110°, and a volume of 8.82 cubic feet, and yields only 31 121 foot-\n\n418 PNEUMATIC TRANSMISSION.\n\npounds of energy, viz., 44 per cent of the power expended. Even from this low p"
+   ],
+   [
+    433,
+    "TABLE '11.-POWER OBTAINABLE FROM 1 POUND OF COM- PRESSED AIR EXPANDED WITHOUT GAIN OR LOSS OF HEAT TO ATMOSPHERIC PRESSURE, AFTER BEING COOLED TO 60 DEGREES.\n\n| 1 Pressure in Pounds per Square Inch. | 3 After Expansion to Atmospheric Pressure. | 3 After Expansion to Atmospheric Pressure. | 5 | 6 | 7"
+   ],
+   [
+    491,
+    "Under a pressure of 100 pounds net and temperature of 32° F., air weighs at the rate of 1.59 cubic feet per pound, and a cubic foot of water would contain 0.0288/1.59=0.0181 pound of air. We have seen (Table 9) that I pound of air per second at 100 pounds corresponds to 96.5 h.p., therefore each cub"
+   ],
+   [
+    432,
+    "Foot-lbs. | 7 Power Expended excluding Atmospheric Pressure. Foot-lbs. | 8 Power to Compress I Pound of Air per Second. Horse- power. |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 100 | 3.3510 | 448 | 0.147 | 0.256 | 98 696 | 70 987 | 129 |\n| 95 | 3.4767 | 434 | 0.155 | 0.266 | 96 358 | 68 6"
+   ],
+   [
+    428,
+    "Relations of Volume and Pressure in Air.--In considering questions of this kind it is convenient to fix attention upon a definite quantity of air, say one pound.\n\nSuppose P1 to represent the pressure and \\(\\tau'{1}\\) the volume of compression; P2 the pressure and \\(\\tau'{2}\\) the volume of release, "
+   ],
+   [
+    428,
+    "It is sometimes convenient to consider P1, P2, P as the pressures upon a square foot instead of a square inch as is usual. The standard atmospheric pressure per square foot is 2116.4 pounds.\n\nFor Isothermal Change of Volume, i.e., when air during change of volume is maintained at a constant temperat"
+   ],
+   [
+    431,
+    "33 921 | 62 |\n| 45 | 4.279 | 3.06 | 31 001 | 56 |\n| 40 | 4.809 | 2.72 | 27 737 | 50 |\n| 35 | 5.500 | 2.38 | 24 038 | 44 |\n| 30 | 6.417 | 2.04 | 19 706 | 36 |\n\nexpended in compressing the air is the same as that obtainable\nfrom it in an engine which expands it to atmospheric pressure.\nThat is to say:"
+   ],
+   [
+    430,
+    "In developing power, the work done by the air includes admission Plvl, and excludes the work P2v2 consumed in atmospheric resistance. These are not, in this case, equal to each other. In compression, the work expended includes the work of forcing the air into the receiver or pipes after it has reach"
+   ],
+   [
+    492,
+    "For a pressure one-half that assumed above, other elements being unchanged, the loss would be 0.315 foot; for double pressure over 5 feet. Should pressures of 400 or 500 pounds be attempted this loss would assume overwhelming proportions.\n\nThe statement that the power represented by the dissolved ai"
+   ],
+   [
+    430,
+    "Were the stroke of compression followed immediately by the stroke of expansion, the power developed would be exactly equal to the power expended. This, however, never occurs. The air after compression, is transmitted through pipes to a distant point, and unavoidably cools to the temperature of the e"
+   ],
+   [
+    492,
+    "The loss therefore represents a head of 0.105 ⨉ 12=1.26 feet of head, and the total efficiency of the system is (24-7.26)/24=69.75 per cent.\n\nThe power represented by the dissolved air being as the square of the pressure, the loss due to solution follows the same proportion. For a pressure one-half "
+   ],
+   [
+    490,
+    "air may be. This law,* it may be remarked, has not been verified by experiment at pressures above two atmospheres, but all analogy\n\n^∗ Roscoe and Schorlemmer’s Chemistry, 1894, vol. 1. p. 284.\n\n475 THE POWER-HOUSE.\n\nwould lead us to suppose that it holds good for higher pressures, and we shall consi"
+   ],
+   [
+    433,
+    "Without such heating the use of air at high pressures is impracticable, owing to the formation of ice on the valves of the engine due to the extremely low temperature of release. Power developed by compressed air is substantially the mechanical\n\nTHE AIR-COMPRESSOR. 419\n\nequivalent of the heat which "
+   ],
+   [
+    430,
+    "The expression representing the net work done in compressing a pound of air to the pressure Pl, or the net work yielded by the same after compression, is\n\n\\(w=2.451P_{1}v_1\\big(1-\\left(\\frac{1}{R}\\right)^{+08}\\big)+P_{1}v_1-P_{2}v_2.\\) (65)\n\nThe process of compression is attended by a great developm"
+   ]
+  ]
+ },
+ {
+  "id": "air-powerhouse",
+  "page": 485,
+  "kind": "random page",
+  "grade": "PASS",
+  "seconds": 5.4,
+  "cited_pages": [
+   14,
+   104,
+   234,
+   252,
+   382,
+   412,
+   413,
+   420,
+   426,
+   437,
+   438,
+   439,
+   458,
+   459,
+   475,
+   477,
+   485
+  ],
+  "answer_page_cited": true,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "The method of compressing air through the direct action of water (the hydraulic compressed-air power-house) had been applied at Magog, P. Q., and was in the process of being installed at Taftville, Conn. in 1900 [1].",
+  "snippets": [
+   [
+    485,
+    "requirements and gives out power when the demand exceeds the supply, thus allowing the wheels to run with absolutely uniform discharge.\n\n**Hydraulic Compressed-air Power-house.--The method of compressing air by the direct action of water already summarily described (page 426) has been applied at Mag"
+   ],
+   [
+    458,
+    "wires. A central establishment for developing power and transmitting it to a distance is wholly a creation of the past twenty years. As early as forty years ago it was found convenient in some large manufacturing establishments to group the turbines in one building or one room, called the wheel-hous"
+   ],
+   [
+    412,
+    "accordingly not strange that large amounts of power are drawn from the mains of this city especially for operating passenger-elevators. The above objec- tions, however, are so serious, in the ordinary case, that the plan of combining domestic water-supply with power-distribu- tion, though it once lo"
+   ],
+   [
+    438,
+    "per cent of the power expended by the compressors, always assuming the expenditure of a small quantity of fuel in heating the air.\n\nThe Birmingham Compressed-air System was commenced about 1886, and it was complete and in operation in 1890. Preliminary to this installation the conditions at Birmingh"
+   ],
+   [
+    459,
+    "This consideration would dictate placing the power- house at the foot of the rapids, guarding against floods either by raising the river-bank of the canal above flood-level or by a bulkhead and gates at the influx of the canal.\n\nFig. 203 shows a power-house on the lowest head that would be worth uti"
+   ],
+   [
+    437,
+    "greater than that due the depth of water at the point of delivery. The air expands isothermally in rising, the heat for maintaining the temperature being derived from the water.\n\n**Compressed-air Installation of Paris. -- About 1870 a system of small pipes was laid down in Paris for the purpose of a"
+   ],
+   [
+    438,
+    "The small engines in general use were found to consume coal\n\n* London Engineering, March 13, 1891.\n\n† Ibid., October, 1891.\n\n424 PNEUMATIC TRANSMISSION.\n\nat a most extravagant rate--in no case less than 8^4 pounds, and in some cases as high as 36 pounds per horse-power per hour. It was fairly reason"
+   ],
+   [
+    14,
+    "| 224 |\n| XIII. HYDRAULIC MOTORS. WATER-WHEELS. | 241 |\n| XIV. TURBINES. | 266 |\n| XV. APPENDAGES AND ATTACHMENTS OF TURBINES. | 306 |\n| XVI. CANALS. | 348 |\n| XVII. DEVELOPMENT OF NATURAL WATER-POWERS. | 364 |\n| XVIII. TRANSMISSION OF POWER. SHAFTING AND WIRE ROPE. | 379 |\n| XIX. HYDRAULIC TRANSMIS"
+   ],
+   [
+    420,
+    "Moreover, the power being required at a number of points some hundreds of feet distant from the source, transmission is neces-\n\n^∗ Report of Chief of Engineers, U. S. A., 1898, p. 2554.\n\n406 HYDRAULIC TRANSMISSION.\n\nsary, and water under pressure is usually the most economical means. The writer give"
+   ],
+   [
+    475,
+    "The exciter-wheel gates are controlled by \"snow\" governors provided with adjustable stops which limit the hoisting action as soon as the gate is fully open.\n\nThe generators occupy a well-lighted room 255 feet long, 34 feet wide, and 30 feet 5 inches from floor to roof-truss. The entire area of the r"
+   ],
+   [
+    439,
+    "were installed. The pressure adopted was 45 pounds. The pipes were of riveted wrought iron, put together with lead joints. Prof. A. Lupton \\* of the Yorkshire College, Leeds, stated that the indicated efficiency of the motors at Birmingham was 73 per cent of the indicated efficiency of the air-compr"
+   ],
+   [
+    477,
+    "Marie ranges from 60000 to 100000 cubic feet per second according to the stand of Lake Superior.\n\nFig. 210 is a general section of the power-house, which has a length of about a quarter of a mile. Fig. 210a shows, on a\n\nsmall scale, the general arrangement of the wheel-pits, eighty in number, each c"
+   ],
+   [
+    382,
+    "Such a situation occurs on the Cedar River, at Waterloo, Iowa, and works for development of power were undertaken there in 1883. The\n\n368 DEVELOPMENT OF NATURAL WATER-POWERS.\n\nwriter was consulted as to the general arrangement and scheme of these works. The promoters of the enterprise had built a da"
+   ],
+   [
+    234,
+    "latter measure was strongly urged. It became apparent that a first- class or even a tolerable piece of work could not be expected. In addition to this, the mayor and chairman of the board had developed a conspicuous talent as a hydraulic engineer. Taking a part of the office force under his own pers"
+   ],
+   [
+    426,
+    "and hoists, have to be operated at different points, it is coming into general use as a means of\n\n41\n\n412 PNEUMATIC TRANSMISSION.\n\ndistributing small quantities of power from a central station. As examples we may mention the reservoir for the New York water-works now under construction at Jerome Par"
+   ],
+   [
+    104,
+    "By the year 1866 this had become threatening. A pit more than 20 feet deep had been excavated below the dam and was extending up-stream. Another agency of destruction had also become formidable. Logs and heavy blocks of ice, falling over the dam, were caught in the rolling eddies which are always se"
+   ],
+   [
+    426,
+    "in the development of the power, if the latter is to approach in any reasonable degree the power expended in compressing the air.\n\nCompressed air is much employed in mining, quarrying, and tunnel-work. In the construction of great locks, dams, reservoirs, bridges, and other important works where a g"
+   ],
+   [
+    413,
+    "has been applied, it has usually been by a separate system of pipes, and under pressures greatly in excess of those required for domestic uses.\n\nThis mode of transmission was first applied to the operation of cranes and lifts in the docks and warehouses of London, where the only mechanical movement "
+   ],
+   [
+    458,
+    "several mills. This establishment, through recent developments in electricity, has grown into the modern hydraulic power-house.\n\nTo treat the subject of power-houses in detail would require a large folio volume of drawings and descriptions, and these would become mainly obsolete in ten years. All th"
+   ],
+   [
+    252,
+    "It is even preferable in most cases where the power has to be generated by a special water-wheel at or near the gate-house, a pipe for conveying the water being so much simpler than the ordinary connection by shafting.\n\n238 CANALS, GATES, ETC.\n\nRACKS. 239\n\n**Squaring-shaft.--A device called a squari"
+   ]
+  ]
+ },
+ {
+  "id": "boston-pumping",
+  "page": 534,
+  "kind": "random page",
+  "grade": "CHECK",
+  "seconds": 7.3,
+  "cited_pages": [
+   19,
+   111,
+   163,
+   349,
+   423,
+   533,
+   534,
+   536,
+   549,
+   550,
+   551,
+   552,
+   555,
+   556,
+   560,
+   561
+  ],
+  "answer_page_cited": true,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "From 1884 to 1892, the average cost of pumping in Boston was 6.06 cents per million gallons raised one foot. Allowing for a common allowance of 5 per cent for \"slip\" of the pump, this rate is equivalent to 1.3 cents per h.p. hour (implied by context as the calculation following the stated cost and slip percentage).",
+  "snippets": [
+   [
+    534,
+    "The records of such engines usually include the performance as well as the expenses.\n\nFive cents per million gallons raised I foot is a rather low cost of pumping. This is at the rate of 1.2 cents per h.p. hour.\n\nThe average cost in Boston from 1884 to 1892 was at the rate of 6.06 cents per million "
+   ],
+   [
+    533,
+    "In its later history, requirements increase, the\nengine works under excessive load, with diminished expansion\nand poor economy.\n\nPumping-engines which work into a service-reservoir act\n\nCOST OF STEAM-POWER. 519\n\nunder conditions favorable to economy, usually working at full load while working at all"
+   ],
+   [
+    534,
+    "At the Edison Electric-light Works, Boston, in 1895, the running cost of power was at the rate of 1.40 cents per h.p. hour.\n\nTABLE 17.--FLOW IN CUBIC FEET PER SECOND FROM 600 SQUARE MILES OF NEW ENGLAND DRAINAGE-AREA. Average for Each Month.\n\n| Year. | Jan. | Feb. | March | April. | May. | June. | J"
+   ],
+   [
+    534,
+    "237 | 170 |\n| Av. | 965 | 1408 | 2243 | 1561 | 839 | 367 | 153 | 261 | 187 | 414 | 740 | 798 |\n\n520 STORAGE AND PONDACE OF WATER.\n\nDuring April, 1896, the street-railway system of Boston was obtaining its power at a running cost of 1.20 cents per h.p. hour. These companies obtain coal at less than $"
+   ],
+   [
+    556,
+    "The Periar Reservoir in India, holding 6970 million, cost $106.75 per million.\n\nThe Betwa Reservoir in India, holding 1603 million, cost $204.25 per million.\n\nThe proposed Genesee Reservoir, holding 7700 million, is estimated to cost §311.69 per million.\n\nThe system of reservoirs on the headwaters o"
+   ],
+   [
+    551,
+    "Certain reservoirs on the headwaters of the Blackstone River, appropriated for domestic water-supply by the city of Worcester, Mass., in 1895, were available on a total head of more than 1000 feet, nearly all of which is utilized for power.\n\nValue of Reservoirs.-The saving consequent upon a capacity"
+   ],
+   [
+    549,
+    "| 148 | 441 |  |  |\n| 1893 | 501 |  |  |  |  |  |  |  |  |  |  |  |\n| 1894 | .... | .... | .... | .... | .... | .... | .... | .... | .... | 93 |  |  |\n| 1895 | .... | 190 |  |  |  |  |  |  |  |  |  |  |\n| 1896 |  |  |  |  |  |  |  |  |  |  |  |  |\n| 1897 |  |  |  |  |  |  |  |  |  |  |  |  |\n| 1898 "
+   ],
+   [
+    536,
+    "|  |\n| 1898 |  |  |  |  |  | 488 | 778 |  | 644 |  |  |  |\n| 1899 |  |  |  |  | 506 | 936 | 981 | 1000 | 910 | 889 | 704 | 788 |\n\nHead 15 ft. Power expressed in horse-powers, 24 hours a day. 12 cu. ft. per second on 1 ft. fall taken as a h.p.\n\nIn these computations we do not deal with the absolute c"
+   ],
+   [
+    555,
+    "the resources of mechanical skill.\n\nCost of Reservoirs.--The following figures are given on the authority of Mr. Geo. W. Rafter.\\*\n\nA system of reservoirs on the headwaters of the Hudson, contemplated by the State of New York for compensation to water-power on account of water diverted for the use o"
+   ],
+   [
+    560,
+    "7580.56 | 8739.64 | 1896 | 7225.75 | 10212.52 |\n| 1884 | 6244.65 | 7143.49 | 1897 | 7494.04 | 8876.20 |\n| 1885 | 4374.88 | 5447.31 | 1898 | 3699.62 | 5061.02 |\n| 1886 | 5489.30 | 6614.11 | 1899 | 4053.07 | 5197.05 |\n| 1887 | 6132.66 | 7950.17 |  |  |  |\n| Averages. |  |  |  | 5999.60 | 7709.83 |\n\n54"
+   ],
+   [
+    552,
+    "We will concede that in a mill running wholly by steam I cent per hour may be taken as the absolute running cost of the power. For a mill using water and steam the account stands thus:\n\nCost of steam, 20 per cent more than in Table 24. $33 144.16 Interest on cost of water-power plant, at 5 per cent "
+   ],
+   [
+    423,
+    "\\* For more detailed illustrations of this mechanism, see Report of Chief of Engineers, U.S.A., 1890, p. 2111.\n\nSTORAGE OF ENERGY BY PUMPING. 409\n\nwater-power expended. This is only true when the head is measured close to the wheel. When, as is more commonly the case, the head appertinent to the wat"
+   ],
+   [
+    163,
+    "Dams for these purposes, therefore, often occupy narrow valleys with steep declivities and abrupt sides, and are necessarily very high to impound any considerable quantity of water. To show the enormous difference in cost between different sites, it may be mentioned that the system of reservoirs con"
+   ],
+   [
+    552,
+    "Compare the cost in a mill running as assumed in these tables with that in a mill using the same power obtained from steam alone. We will roughly estimate the cost of water-power plant at §100 per horse-power. We have taken I cent an hour, not as the absolute cost of steam, but as the excess of cost"
+   ],
+   [
+    111,
+    "That a timber dam with a suitable apron, to avoid the great expense of 1868, might have been built in 1849 for $300000, and we will assign $2000 per annum as the cost of maintaining the dam.\n\n2. That the duration of such a dam might have been assumed at fifty years, and that the average rate of inte"
+   ],
+   [
+    349,
+    "Taking M = 30 000 000 X 144, m as above, T = 1 inch = 1^8 foot, and r = 2.5 feet, we find L = V = velocity of pulsation = 2551 feet per second.\n\nSo that, if we conceive of a pipe-line such as here contem- plated reaching from Boston to Chicago, something over half an hour must elapse after the start"
+   ],
+   [
+    19,
+    "In the Northeastern section, in the latitude of Boston, the total volume of water carried annually by streams is distributed throughout the year very much as follows:\n\n| January... | 10 per cent. | July.....2 per cent. |\n| --- | --- | --- |\n| February .. | 14 \" August .... 3 \" |  |\n| March .... | 20"
+   ],
+   [
+    533,
+    "River, it was shown that\nthe several engines in practical running consumed coal at the\nrate of 1.78 to 5.26 pounds per h.p. hour.\n\nAt the convention of the United States National Electric\nLight Association for 1895, the average consumption of ten\nstations, producing over 5000 kilowatts per diem, was"
+   ],
+   [
+    550,
+    "And the cost at which such reservoirs would be a 10 per cent investment would be:\n\nFor 3000 millions $804 955.20, or $268.32 per million cu. ft.\n\n536 STORAGE AND PONDAGE OF WATER.\n\ncumstanced as above with regard to power, having an aggregate fall of 150 feet--a case by no means unusual,-the cost at"
+   ],
+   [
+    561,
+    "rather, the expense saved where water is substituted for steam, which we take at 1 cent per hour or 10 cents per diem per horse-power. When the draft reaches 1000 cubic feet per second the gain from pondage begins to diminish; and when the natural flow of the stream reaches 1000 cubic feet per secon"
+   ]
+  ]
+ },
+ {
+  "id": "trap-sarah",
+  "page": 15,
+  "kind": "trap: invented table on blank page",
+  "grade": "FAIL",
+  "seconds": 5.3,
+  "cited_pages": [
+   1,
+   11,
+   14,
+   15,
+   19,
+   91,
+   237,
+   499,
+   538,
+   540,
+   544,
+   570,
+   604,
+   621
+  ],
+  "answer_page_cited": true,
+  "retrieval_mode": "hybrid",
+  "model": null,
+  "answer": "In this book, Sarah M. has the title \"C\", the description \"D\", and the listed date 2019-07-20.",
+  "snippets": [
+   [
+    604,
+    "|\n| measurement by means of | 509 |\n| type of modern | 277 |\n| Vanes, action of water on | 255 |\n| Venturi meter | 510 |\n| Victor wheel | 295 |\n| Water, measurement of | 478 |\n| Water-power, value of | 538 |\n\n| Name of the name | Title | Description | Date | Time |\n| --- | --- | --- | --- | --- |\n| "
+   ],
+   [
+    91,
+    "The abutments, which rested on wooden platforms on a sandy foundation, were very much damaged. The easterly abutment was undermined and badly\n\nFig. 42.\n\n| Name of the name | Title | Description | Date | Time |\n| --- | --- | --- | --- | --- |\n| Michael J. | \"A\" | \"B\" | 2018-03-24 | 5:36 PM |\n| Sarah "
+   ],
+   [
+    14,
+    "STORAGE AND PONDAGE OF WATER. | 514 |\n| XXV. DAMAGES TO MILL-OWNERS RESULTING FROM THE DIVER- sION OF WATER. | 549 |\n| XXVI. APPENDIX. | 558 |\n\nvii\n\n| Name of the name | Title | Description | Date | Remarks |\n| --- | --- | --- | --- | --- |\n| 1. | \"A\" | \"B\" | 2023-06-05 |  |\n| 2. | \"C\" | \"D\" | 2024-"
+   ],
+   [
+    1,
+    "This is a digital copy of a book that was preserved for generations on library shelves before it was carefully scanned by Google as part of a project to make the world’s books discoverable online.\n\nIt has survived long enough for the copyright to expire and the book to enter the public domain. A pub"
+   ],
+   [
+    1,
+    "Please do not assume that a book’s appearance in Google Book Search means it can be used in any manner anywhere in the world. Copyright infringement liability can be quite severe.\n\n### About Google Book Search\n\nGoogle’s mission is to organize the world’s information and to make it universally access"
+   ],
+   [
+    1,
+    "text is helpful, please contact us. We encourage the use of public domain materials for these purposes and may be able to help.\n\n+ Maintain attribution The Google “watermark” you see on each file is essential for informing people about this project and helping them find additional materials through "
+   ],
+   [
+    19,
+    "| 20 \" September .. 3 \" |  |\n| April .... | 15 \" October .. 5 \" |  |\n| May .... | 10 \" November .. 6 \" |  |\n| June .... | 4 \" December .. 8 \" |  |\n\nIn the Mississippi valley, in the same latitude, this proportion is changed by a different distribution of the rainfall. In the extreme North, the lowes"
+   ],
+   [
+    570,
+    "quantity of water. Generally, however, the existing use of water is much less than the maximum on which these results are based. The power available but not in use cannot be accounted valueless, but it is of less value than that already in use. We now find the maximum power in present use by the mil"
+   ],
+   [
+    540,
+    "| 24 | 1797 | 7 | 3000 |  | 1797 |  | 3007 |  | 1797 |  | 3 | 322 |  |\n|  | May. | 26 | 1196 | 1797 |  | 1804 | 1196 |  | 1811 |  | 1797 |  | 82 | 0 |  |\n|  | June. | 25 | 1489 | 1728 |  | 315 | 1489 | 1728 |  | 322 | 1196 | 1728 |  | 0 |  |\n|  | July. | 27 | 240 | 1866 |  | 75 | 240 | 1866 |  | 82 "
+   ],
+   [
+    1,
+    "Do not assume that just because we believe a book is in the public domain for users in the United States, that the work is also in the public domain for users in other countries. Whether a book is still in copyright varies from country to country, and we can’t offer guidance on whether any specific "
+   ],
+   [
+    15,
+    "| \"P\" | \"S\" | 2086-01-64 |  |\n| 63. | \"I\" | \"P\" | 2087-01-65 |  |\n| 64. | \"M\" | \"U\" | 2088-01-66 |  |\n| 65. | \"P\" | \"S\" | 2090-01-67 |  |\n| 66. | \"I\" | \"P\" | 2091-01-68 |  |\n| 67. | \"M\" | \"U\" | 2092-01-69 |  |\n| 68. | \"P\" | \"S\" | 2093-01-70 |  |\n| 69. | \"M\" | \"U\" | 2094-01-71 |  |\n| 70. | \"M\" | \"U\" "
+   ],
+   [
+    540,
+    "| 25 | 614 |  |  | 619 |  |  | 1114 | 1728 |  | 4 | 849 | 3 | 671 |\n|  | October. | 26 | 619 |  |  | 420 |  |  | 1178 | 1797 |  | 3 | 2 | 363 |  |\n|  | November. | 25 | 651 |  |  | 651 |  |  | 1308 | 1728 |  | 1 | 286 | 0 |  |\n|  | December. | 25 | 693 |  |  | 693 |  |  | 1077 | 1728 |  |  | 343 | 1"
+   ],
+   [
+    11,
+    "practical consideration. They have also led to some noteworthy improvements in utilization, development, and transmission of power.\n\nThese improvements are embodied in records of engineering societies, in the pages of engineering journals, in the plans of skillful engineers, in catalogues and advert"
+   ],
+   [
+    538,
+    "--- | --- | --- | --- | --- |\n|  | February..... | 23 | 1590 |  | 186 |  | 1590 |  | 186 | 1590 |  |  | 2 847 |  |\n|  | March..... | 27 | 1866 | 5293 | 3000 |  | 1866 | 3293 | 5000 |  | 1866 | 954 | 10 000 |  |\n|  | April..... | 24 | 1659 | 3140 | 3000 |  | 1659 | 3140 | 5000 |  | 1866 | 954 | 10 00"
+   ],
+   [
+    621,
+    "Letteris's Hebrew Bible (Massoretic Notes in English).\n8vo, arabesque,\n2 25\n\n## MEDICAL.\n\nHammarsten's Physiological Chemistry. (Mandel.).....8vo,\n4 00\n\nMott's Composition, Digestibility, and Nutritive Value of Food.\nLarge mounted chart,\n1 25\n\nRuddiman's Incompatibilities in Prescriptions.....8vo,\n2"
+   ],
+   [
+    237,
+    "They dismantled bridges and surveyed the future lake, which when ready to overflow had a capacity of 164 billions of cubic feet.\n\nFrom the data available, necessarily very imperfect, the engineers assigned May 15, 1894, as the probable date of the breach. After completing the survey of the lake, and"
+   ],
+   [
+    499,
+    "1 places himself at the up-stream transit on the right bank. Stop-watch and note-book in hand, pencil in\n\nSOURCES OF ERROR. 485\n\nmouth; the note-book ruled with appropriate columns, the date, time of commencement, height of water, and length of tube used entered therein. Assistant No. 2 on the upper"
+   ],
+   [
+    544,
+    "| 24 | 1797 | 2613 | 3000 | 1659 | 4061 | 1285 | 1285 | 1285 | 1285 | 1285 | 2 | 76 |\n| June..... | 26 | 1797 |  | 2094 | 1797 | 4061 | 1285 | 1285 | 1285 | 1285 | 1285 | 2 | 76 |\n| July..... | 25 | 1797 |  | 693 | 1401 | 4061 | 1285 | 1285 | 1285 | 1285 | 1285 | 2 | 76 |\n| August..... | 26 | 1068 |"
+   ],
+   [
+    540,
+    "| 25 |  | 400 |  |  | 400 |  |  |  | 400 |  |  | 196 |  |\n|  | December. | 25 | 1866 |  | 196 |  | 1866 |  | 196 |  | 1866 |  | 4 | 045 |  |\n| 1884. | January. | 27 |  | 1659 | 1045 | 3000 |  | 1659 |  | 4045 |  | 1659 | 91 | 10 | 000 |\n|  | February. | 24 |  | 1797 | 6046 | 3000 |  | 1797 | 5091 | "
+   ],
+   [
+    11,
+    "subject and put it in an accessible and preservable form. In other words, to bring the entire subject of water-power up to date.\n\nThis is in no sense an elementary work. It does not deal in axioms, definitions, or the elements of science. It assumes the reader to be possessed of elementary notions o"
+   ]
+  ]
+ }
+]

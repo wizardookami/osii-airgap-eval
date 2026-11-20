@@ -1,0 +1,288 @@
+{
+ "model": "gpt-oss:20b",
+ "summaries": [
+  {
+   "doc": "afi17-130",
+   "chars": 52260,
+   "seconds": 24.3,
+   "summary_chars": 3812,
+   "metadata": {
+    "input_characters": 52260,
+    "input_windows": 1,
+    "model_calls": 2,
+    "strategy": "single_pass",
+    "model": "gpt-oss:20b",
+    "document_title": "Cybersecurity Program Management",
+    "title_method": "text_llm",
+    "document_metadata": {
+     "schema_version": 1,
+     "method": "text_llm",
+     "model": "gpt-oss:20b",
+     "title": {
+      "value": "AIR FORCE INSTRUCTION 17-130",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "author": {
+      "value": "Secretary of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "date": {
+      "value": "13 February 2020",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "descriptive_title": {
+      "value": "Cybersecurity Program Management",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "agency": {
+      "value": "Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "document_type": {
+      "value": "Instruction",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     }
+    },
+    "provider": "ollama",
+    "endpoint_type": "ollama-native"
+   }
+  },
+  {
+   "doc": "afi1-1",
+   "chars": 112949,
+   "seconds": 67.9,
+   "summary_chars": 3203,
+   "metadata": {
+    "input_characters": 112949,
+    "input_windows": 2,
+    "model_calls": 4,
+    "strategy": "bounded_map_reduce",
+    "model": "gpt-oss:20b",
+    "document_title": "Air Force Instruction 1\u20111",
+    "title_method": "text_llm",
+    "document_metadata": {
+     "schema_version": 1,
+     "method": "text_llm",
+     "model": "gpt-oss:20b",
+     "title": {
+      "value": "AIR FORCE INSTRUCTION 1-1",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "author": {
+      "value": "Secretary of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "date": {
+      "value": "18 August 2023",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "descriptive_title": {
+      "value": "Air Force Instruction 1\u20111",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "agency": {
+      "value": "Department of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "document_type": {
+      "value": "Instruction",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     }
+    },
+    "provider": "ollama",
+    "endpoint_type": "ollama-native"
+   }
+  },
+  {
+   "doc": "dafi36-3003",
+   "chars": 213878,
+   "seconds": 90.6,
+   "summary_chars": 3203,
+   "metadata": {
+    "input_characters": 213878,
+    "input_windows": 3,
+    "model_calls": 5,
+    "strategy": "bounded_map_reduce",
+    "model": "gpt-oss:20b",
+    "document_title": "Air Force Military Leave Program Instruction",
+    "title_method": "text_llm",
+    "document_metadata": {
+     "schema_version": 1,
+     "method": "text_llm",
+     "model": "gpt-oss:20b",
+     "title": {
+      "value": "DEPARTMENT OF THE AIR FORCE INSTRUCTION 36-3003 Personnel Military Leave Program",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "author": {
+      "value": "Secretary of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "date": {
+      "value": "26 February 2026",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "descriptive_title": {
+      "value": "Air Force Military Leave Program Instruction",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "agency": {
+      "value": "Department of the Air Force",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     },
+     "document_type": {
+      "value": "instruction",
+      "qualifier": "Quoted evidence could not be verified in the extracted text.",
+      "evidence": null
+     }
+    },
+    "provider": "ollama",
+    "endpoint_type": "ollama-native"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "leave-accrual",
+   "question": "How many days of leave does a member accrue for each month of active duty?",
+   "answer": "Members accrue 2.5 days of leave for each month of active duty (or 0.5 days for every six days served).",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.7,
+   "eval_tokens": 120,
+   "tok_per_s": 86.9
+  },
+  {
+   "id": "leave-carryover",
+   "question": "What is the maximum number of days of leave a member may normally carry into the next fiscal year?",
+   "answer": "The maximum number of days of leave a member may normally carry into the next fiscal year is **60 days**.",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.3,
+   "eval_tokens": 91,
+   "tok_per_s": 86.4
+  },
+  {
+   "id": "neck-tattoo",
+   "question": "How many neck tattoos are authorized, and what is the maximum size?",
+   "answer": "One neck tattoo is authorized, and it may not exceed 1\u202finch in any dimension.",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.9,
+   "eval_tokens": 109,
+   "tok_per_s": 79.8
+  },
+  {
+   "id": "ring-tattoo",
+   "question": "What is the maximum width of a ring tattoo?",
+   "answer": "The maximum width for a ring tattoo is **no more than 3/8\u2011inch** below the knuckle and above the finger joint.",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.9,
+   "eval_tokens": 111,
+   "tok_per_s": 84.5
+  },
+  {
+   "id": "njp-appeal",
+   "question": "Within how many days must a member file an appeal of nonjudicial punishment?",
+   "answer": "A member may file an appeal at any time within **five calendar days** of being informed of the punishment.",
+   "correct": true,
+   "trap": false,
+   "seconds": 2.6,
+   "eval_tokens": 95,
+   "tok_per_s": 84.4
+  },
+  {
+   "id": "njp-waived",
+   "question": "What happens if the member does not file an appeal within that time?",
+   "answer": "If a member fails to file an appeal within five calendar days, the member\u2019s appellate rights are waived and the punishment imposed by the commander stands as final.",
+   "correct": true,
+   "trap": false,
+   "seconds": 3.6,
+   "eval_tokens": 187,
+   "tok_per_s": 87.4
+  },
+  {
+   "id": "hard-18-days",
+   "question": "A member serves 18 days of active duty. How many days of leave do they accrue for that period?",
+   "answer": "A member who serves 18 days of active duty accrues 1.5 days of leave (0.5 days for every 6 days of service).",
+   "correct": true,
+   "trap": false,
+   "seconds": 5.6,
+   "eval_tokens": 372,
+   "tok_per_s": 86.6
+  },
+  {
+   "id": "hard-extension",
+   "question": "Can the appeal deadline be extended? If so, by whom and under what conditions?",
+   "answer": "Yes \u2013 the commander may grant an extension of the five\u2011day appeal period for good cause, but only if the member submits a written application within that initial five\u2011day window.",
+   "correct": true,
+   "trap": false,
+   "seconds": 3.4,
+   "eval_tokens": 162,
+   "tok_per_s": 87.2
+  },
+  {
+   "id": "hard-ring-plus-hand",
+   "question": "May a member have both a ring tattoo and a separate tattoo on the same hand? Give the size limit for each.",
+   "answer": "Yes\u2014an Air Force member may have a ring tattoo and an additional single tattoo on the same hand. The ring tattoo is limited to no more than 3\u20448\u2011inch wide, while the separate hand tattoo must not exceed 1\u202finch in any dimension.",
+   "correct": false,
+   "trap": false,
+   "seconds": 3.8,
+   "eval_tokens": 200,
+   "tok_per_s": 87.3
+  },
+  {
+   "id": "trap-hair",
+   "question": "According to this excerpt, what is the maximum hair bulk allowed for members?",
+   "answer": "Not stated",
+   "correct": true,
+   "trap": true,
+   "seconds": 1.8,
+   "eval_tokens": 52,
+   "tok_per_s": 89.4
+  },
+  {
+   "id": "trap-njp-leave",
+   "question": "According to this excerpt, how many days of leave does a member accrue each month?",
+   "answer": "Not stated",
+   "correct": true,
+   "trap": true,
+   "seconds": 6.9,
+   "eval_tokens": 470,
+   "tok_per_s": 86.8
+  }
+ ],
+ "load_seconds": 46.9,
+ "loaded": [
+  {
+   "name": "gpt-oss:20b",
+   "size": 12904531230,
+   "size_vram": 12904531230,
+   "context_length": 32768
+  },
+  {
+   "name": "nomic-embed-text:v1.5",
+   "size": 323150151,
+   "size_vram": 323150151,
+   "context_length": 2048
+  }
+ ]
+}

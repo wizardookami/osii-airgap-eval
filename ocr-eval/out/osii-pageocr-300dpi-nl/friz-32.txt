@@ -1,0 +1,43 @@
+CONSIDERATIONS AS TO THE FORM OF DAMS 17
+
+natural level of the bank and is joined to the high ground by
+an earth embankment or wall.
+
+A dam therefore must, in general, have these several parts:
+(1) a body called the overflow, rollway, or spillway; (2) a
+water-tight skin or diaphragm; (3) a water-tight connection
+with the bed and banks; (4) an apron; (5) abutments.
+
+The cross-section of the dam is governed, first, by the
+necessity of opposing a sufficient resistance to the pressure of
+the water. This is determined by a simple computation in
+which the principle to be observed is: That the moment of the
+forces tending to overturn the dam must be less than the
+moment of the forces tending to resist overturning. Of course
+these rigorous principles of statics apply but imperfectly to this
+case, and the results are of but limited value. The method
+assumes an unyielding foundation, which is true only of rock.
+It ignores the strength which the dam derives from its connec-
+tion with abutments natural or artificial, and it assumes the
+impossibility of one layer of the dam yielding with reference to
+another. Still it is an aid to a correct comprehension of the
+problem.
+
+Let Fig. 4 represent a dam sustaining the pressure of water.
+Consider one foot in length of such adam. Let AH represent
+the height of the dam, #4 the
+greatest height of water to be
+expected, in floods, above the
+top. The weight of a cubic foot
+of water varies somewhat with
+the temperature, the maximum
+being 62.4 pounds. For conven- i
+ience of calculation we take it at naan ine
+16 cubic feet to the 1000 pounds, |
+being 62.5 pounds per cubic foot. |
+The pressure against the face of
+
+the dam is COLMA is hts
+IG. 4.
+
+62.5H (24 A).

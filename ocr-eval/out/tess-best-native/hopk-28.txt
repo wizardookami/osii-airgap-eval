@@ -1,0 +1,30 @@
+A power of 0.21 erg-ten, or 0.28 horse power,
+quired to drive the machine at 720 revolutions ©
+circuit. An examination of the table shows
+efficiency of the machine is about 90 per cent,
+of friction. Comparing experiments 11 and 13, a
+the last four experiments, it is seen that the ele r
+force is proportional to the speed of rotation wif
+errors of observation. Experiments 14, 15, and :
+intended to ascertain the effect of displacing the
+mutator brushes.
+
+The principal object of the experiments was to
+how the electromotive force depended on the
+This relation is represented by the curve shown in
+
+Vola
+
+Curves of Force and Current
+‘Speed 720 revolutions per wimte
+
+Current
+0 5 ED a 50 Cd
+Fi16. 4.—CuURVE oF FORCE AND CURRENT.
+
+in which the abscissa represent the currents flowing, or h
+values of in the table, and the ordinates the el
+motive forces, or the values of Z reduced to a speed of 74
+revolutions per minute. The curve may also be take
+represent the intensity of the magnetic field, It will b
+

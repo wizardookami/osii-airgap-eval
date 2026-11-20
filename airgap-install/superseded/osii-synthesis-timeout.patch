@@ -1,0 +1,17 @@
+--- a/osii-core/osii/processors/remote.py	2026-11-18 09:26:43.247837235 -0500
++++ b/osii-core/osii/processors/remote.py	2026-11-18 09:26:43.263865140 -0500
+@@ -379,7 +379,13 @@
+         self.version = descriptor["version"]
+         self.display_name = descriptor["display_name"]
+         self.description = descriptor["description"]
+-        self._client = ProcessorClient(self.base_url)
++        # A long document is summarized in several model calls (map-reduce), and the
++        # whole job must finish inside this single HTTP request. Allow it more than
++        # the 120 s ProcessorClient default. Override with OSII_SYNTHESIS_TIMEOUT_SECONDS.
++        self._client = ProcessorClient(
++            self.base_url,
++            timeout=float(os.environ.get("OSII_SYNTHESIS_TIMEOUT_SECONDS", "1800")),
++        )
+ 
+     def describe(self) -> dict[str, Any]:
+         return dict(self._descriptor)

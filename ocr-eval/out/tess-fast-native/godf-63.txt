@@ -1,0 +1,78 @@
+Lead Fillersa—Sometimes sheet lead about % inch
+thick is used as a filler between a shoe and the masonry.
+This is to torm a cushion or equalizer to distribute the
+pressure.
+
+Shoes—When it becomes necessary to give a larger
+spread to a load than could be given by a simple bearing
+plate, a shoe is employed. In the shoes, ribs and webs
+are used to distribute the load.
+
+Fig. 6 shows a simple built shoe for a truss or girder.
+Usually a separate masonry plate is placed under truss
+shoes, of the same size as, or somewhat larger than,
+the bottom plate of the shoe. The area of plate in con-
+tact with the masonry is found by dividing the maxi-
+mum load by the allowed unit pressure on the masonry.
+The thickness of the base plate and the thickness of
+angles is determined by the amount of projection, as
+in the case of bearing plates.
+
+The thickness of metal in a bearing plate between
+two ribs or webs would be found from the bending
+stresses due to the upward load. If the plate be con-
+
+sidered as a continuous or fixed-ended beam and an up-
+- ward unit pressure of 250 lbs. be assumed, using 12000
+and 3000 as units on steel and cast iron respectively, we
+will find that in steel bases the distance between ribs
+or webs should be about ten times the thickness and in
+cast iron it should be about five times the thickness of
+the plate. It is well to keep the thickness of plate
+well above these limits, since there is no chance for de-
+flection of the plate to attain the calculated stresses. A
+good rule for cast iron bases is to make the thickness
+of plate not less than one-fourth of the clear distance
+between webs and that of cast or built steel plates not
+less than one-eighth of the clear distance between webs.
+Where angles are used, this latter can be taken as the
+clear distance between vertical legs of angles.
+
+Fig. 7 shows a much used style of shoe for truss spans.
+The webs of the inclined end post of truss are spaced about
+the same distance apart as the webs of the shoe, and the
+end post has outside jaw plates. The cover plate on the
+shoe serves to stiffen the two webs together against
+swaying by lateral forces.
+
+Fig. 8 shows a cast steel shoe for a girder. This
+serves as a raising block and shoe. The two bolt holes
+are for anchor bolts into the masonry. If made of cast
+iron this shoe should be of about 1%-in. metal.
+
+Fig. 9 shows a cast iron shoe made for a 75-ft. girder
+span. The smaller holes are for bolting to the girder
+and the larger ones are for anchor bolts. The other
+holes are, of course, core holes made to allow removal
+of the sand.
+
+When a cast shoe, such as those in Figs. 8, 9, or 10,
+is to rest on a masonry plate or on dressed stone, it
+should be planed on the bottom. If provision is made
+for placing the shoe in a bed of cement mortar or grout,
+it may be left rough on the bottom. Of course if the
+shoe rests on rollers, it must be planed on the bottom.
+
+Built steel shoes generally have the’ bottom plates
+
+laned at the sliding end of bridge. They should always
+e planed in roller shoes. In fixed shoes the base plate
+is seldom planed.
+
+Fig. 10 shows a cast iron raising block, or shoe, oF
+bolster designed for a 100 ft. lattice girder span for rail-
+road work. The built shoe in Fig. 13 and the segmental
+rollers in Fig. 15 are for the same bridge.
+
+52
+

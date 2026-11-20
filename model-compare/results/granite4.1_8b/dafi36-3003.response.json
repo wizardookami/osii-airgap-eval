@@ -1,0 +1,133 @@
+{
+ "api_version": "v1",
+ "request_id": "4f1cd3cb347c4b6e8f437e7749423f9a",
+ "processor": {
+  "api_version": "v1",
+  "name": "ollama.synthesizer",
+  "version": "1.2.1",
+  "display_name": "Ollama Synthesizer",
+  "description": "Processor API adapter for an explicitly selected ollama chat model.",
+  "kind": "synthesizer",
+  "capabilities": {
+   "batch_reduction": "wiki",
+   "media_types": [],
+   "file_extensions": [],
+   "scope_types": [
+    "object",
+    "folder",
+    "collection",
+    "root"
+   ],
+   "output_kinds": [
+    "wiki_markdown"
+   ]
+  },
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "instructions": {
+     "type": "string",
+     "title": "Synthesis prompt",
+     "description": "Instructions placed before the grounded source material.",
+     "default": "Write a concise grounded Mathpix Markdown synthesis. Use LaTeX math delimiters for mathematical notation and preserve tables when useful. Cite source file IDs in square brackets. Do not introduce facts absent from the sources. Begin with # followed by a concise descriptive document title inferred from the content, not an opaque filename.",
+     "format": "textarea"
+    },
+    "temperature": {
+     "type": "number",
+     "title": "Temperature",
+     "description": "Lower values make synthesis more repeatable.",
+     "minimum": 0,
+     "maximum": 2,
+     "default": 0.2
+    },
+    "extract_metadata": {
+     "type": "boolean",
+     "title": "Suggest document metadata",
+     "description": "One additional text-model call per document; fields may be blank or qualified.",
+     "default": true
+    },
+    "window_chars": {
+     "type": "integer",
+     "title": "Characters per synthesis window",
+     "minimum": 4000,
+     "maximum": 160000,
+     "default": 100000
+    },
+    "max_input_windows": {
+     "type": "integer",
+     "title": "Maximum input windows",
+     "minimum": 1,
+     "maximum": 64,
+     "default": 32
+    },
+    "max_tokens": {
+     "type": "integer",
+     "title": "Maximum output tokens",
+     "minimum": 256,
+     "maximum": 4000,
+     "default": 1200
+    }
+   },
+   "additionalProperties": false
+  },
+  "model_requirements": {}
+ },
+ "markdown": "**Document Title:** DAFI36-3003: Summary of Leave Policies and Key Definitions for Air Force Reserve and National Guard Personnel\n\n---\n\n# **Leave Policies Overview**\n\n## 1. **Active Duty Parental Leave (ADPL)**\n- **Eligibility**: Birth, non-birth parent, adoptive parent, or long-term foster parent.\n- **Conditions**:\n  - Post-deployment reintegration period begins after a \u226590-day deployment.\n  - Attendance at in-residence professional military education/training for \u226590 days.\n  - Hospitalization or in-patient status for \u226590 days.\n  - Other extenuating circumstances approved by the Secretary of the Air Force (4.2.2.2.9.1).\n- **Extension**: Day-for-day extension up to 2 years from birth/adoption date (4.2.2.2.10).\n\n## 2. **Inactive Duty Parental Leave (IDPL)**\n- **Eligibility**: RC or SFAS-NSD members.\n- **Timing**: Within 3 months after qualifying event, before PCS or embarkation.\n- **Leave Period**: Up to 12 weeks per event.\n- **Extension**: Approved by unit commander via AF/A1PA or SF/S1PA (4.2.2.2.11).\n\n## 3. **Special Leave Accrual (SLA)**\n- **Purpose**: Retain leave beyond the usual 60-day limit for members in hostile fire/imminent danger areas.\n- **Eligibility**:\n  - \u2265120 consecutive days in hostile fire/imminent danger pay area.\n  - Assignment to qualifying operational missions per SAF/MR guidelines (4.2.2.2.9.1).\n- **Carryover**: Up to 90 days until the end of the second fiscal year following leave loss.\n\n## 4. **Unique Leave Provisions**\n### Consecutive Overseas Tour (COT) & IPCOT\n- **COT**: Travel from consecutive overseas assignment before or during the second tour.\n- **IPCOT**: Similar to COT for assignments at the same overseas duty station.\n### Exceptional Circumstances\n- **Deferred COT**: Used within 1 year post-operation if deferred due to military necessity.\n- **ETP**: Requests via AF/A1 or SF/S1 for members unable to meet standard criteria.\n\n## 5. **Bereavement Leave**\n- **Eligibility**: Loss of spouse or child.\n- **Duration**: Up to 14 days, non\u2011chargeable.\n- **Usage**: Must be requested in advance; operational constraints may affect timing/duration (4.2.4).\n\n## 6. **Permissive Temporary Duty (PTDY)**\n- **Types**:\n  - House hunting, moving-related activities, and special circumstances as per Table 4.3.\n- **Nature**: Non\u2011chargeable, subject to operational constraints.\n\n## 7. **Emergency Leave of Absence**\n- **Purpose**: Serious medical conditions of immediate family members or qualifying emergencies.\n- **Approval**: Based on necessity and availability; non\u2011chargeable.\n\n## 8. **Excess Leave**\n- **Eligibility**: Extra leave beyond accrued balance in extraordinary circumstances.\n- **Approval**: Subject to operational feasibility; may involve debt collection procedures (4.2.7).\n\n---\n\n# **Key Definitions from DAFI36-3003**\n\n| Term | Definition |\n|------|------------|\n| **Absent Over Leave** | Absent beyond authorized leave period. |\n| **Accrued Leave** | Earned at 2\u00bd days/month, reduced to 60 days annually unless SLA approved. |\n| **Active Duty** | Full-time military service, including Reserve Component training. |\n| **Adoption** | Arrangement by a qualified agency as per 10 USC \u00a7 1052. |\n| **Bereavement Leave** | Non\u2011chargeable leave for funeral arrangements of family members. |\n| **Birth Parent** | Service member parent who gives birth or is the adoptive/step/foster parent under specific conditions. |\n| **Commander** | Officer exercising command authority over a military organization. |\n| **CONUS** | Continental United States (48 contiguous states + DC). |\n| **Family Member** | Spouse, minor children from present marriage, legally adopted stepchildren, or persons for whom the service member provides financial support. |\n| **Immediate Family** | Parents, children, siblings, sole surviving blood relative, and in loco parentis persons for emergency leave. |\n| **In loco parentis** | Person who stood in place of a parent for \u22655 years before age 21 or military entry, providing home, food, clothing, medical care, and moral guidance. |\n| **Leave Master Record** | Contains all accrued, taken, used, or lost leave for orders over 30 days. |\n| **Non\u2011covered Assisted Reproductive Technology (ART)** | Specific medical procedures related to ART, such as egg retrieval and in vitro fertilization. |\n| **OCONUS** | Outside the Continental United States. |\n| **Parental Leave** | Non\u2011chargeable leave following birth, adoption, or placement for adoption/foster care. |\n| **Placement for Adoption** | Contractual agreement between prospective adoptive parents and a qualifying agency before legal finalization. |\n| **Selected Reserve** | Units and individuals in the Ready Reserve essential to initial wartime missions. |\n| **Spouse** | Legally married individual recognized by any U.S. state, possession, or territory. |\n| **Space Force Active Status\u2013Not on Sustained Duty (SFAS-NSD)** | Part\u2011time status for U.S. Space Force members serving in active status but not continuously full\u2011time assigned. |\n| **",
+ "citations": [
+  {
+   "file_id": "dafi36-3003",
+   "segment_id": null,
+   "page": null,
+   "char_start": null,
+   "char_end": null,
+   "source_origin": {}
+  }
+ ],
+ "metadata": {
+  "input_characters": 213878,
+  "input_windows": 3,
+  "model_calls": 5,
+  "strategy": "bounded_map_reduce",
+  "model": "granite4.1:8b",
+  "document_title": "Air Force Reserve and National Guard Military Leave Policies",
+  "title_method": "text_llm",
+  "document_metadata": {
+   "schema_version": 1,
+   "method": "text_llm",
+   "model": "granite4.1:8b",
+   "title": {
+    "value": "DAFI36-3003",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "author": {
+    "value": "Secretary of the Air Force",
+    "qualifier": "Quoted evidence could not be verified in the extracted text. Opr (AF/A1PA)",
+    "evidence": null
+   },
+   "date": {
+    "value": "26 FEBRUARY 2026",
+    "qualifier": null,
+    "evidence": "26 FEBRUARY 2026"
+   },
+   "descriptive_title": {
+    "value": "Air Force Reserve and National Guard Military Leave Policies",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "agency": {
+    "value": "Department of the Air Force",
+    "qualifier": "Quoted evidence could not be verified in the extracted text.",
+    "evidence": null
+   },
+   "document_type": {
+    "value": "Instruction",
+    "qualifier": null,
+    "evidence": "INSTRUCTION 36-3003"
+   }
+  },
+  "provider": "ollama",
+  "endpoint_type": "ollama-native"
+ },
+ "warnings": []
+}
