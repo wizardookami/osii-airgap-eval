@@ -10,6 +10,10 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 MODELS=$(cd "${MODELS_DIR:-$HERE/models}" && pwd)
+# Ollama inside the container (UID 1001) writes small index files into the models
+# folder; hand the folder to that user. Runs as root inside a throwaway container
+# from the same image, so no sudo is needed.
+docker run --rm --user 0 --network none -v "$MODELS":/models --entrypoint chown osii-airgap:e38340f -R 1001:1001 /models
 docker run -d --name osii --restart unless-stopped \
   --network host --gpus all \
   -v osii-data:/data -v "$MODELS":/models \

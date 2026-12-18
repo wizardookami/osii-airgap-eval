@@ -1,0 +1,70 @@
+OSII ready-to-launch image: rebuilding it from pieces
+=====================================================
+
+The OSII image and its models (about 35 GB) are split into numbered 2000 MB
+pieces, osii-dist.part-000, osii-dist.part-001, and so on. PIECES.txt lists
+each piece with its size and SHA-256 checksum. reassemble.sh joins them back
+into the folder "osii-image-dist" and checks everything. It needs only bash,
+tar and coreutils (standard on RHEL); no network and no other programs.
+
+1. DOWNLOAD (connected machine)
+
+   From the GitHub release, download every osii-dist.part-* file plus
+   PIECES.txt, reassemble.sh and REASSEMBLE.txt, all into one folder. Then
+   check them:
+
+     bash reassemble.sh --check .
+
+   It must end with "All N pieces are present and correct."
+
+2. BURN TO DVD
+
+   Two pieces fit on one 4.7 GB DVD. Put PIECES.txt, reassemble.sh and
+   REASSEMBLE.txt on EVERY disc, so any disc can start the rebuild:
+
+     disc 1: osii-dist.part-000 osii-dist.part-001 + the three small files
+     disc 2: osii-dist.part-002 osii-dist.part-003 + the three small files
+     ...
+
+   Burn as UDF, or ISO 9660 with Joliet/Rock Ridge (the default in most
+   burning tools), so the file names are kept exactly. Label each disc with
+   its piece numbers. After burning, a disc can be checked on its own (the
+   other pieces show as missing):
+
+     bash /path/to/mounted/disc/reassemble.sh --check /path/to/mounted/disc
+
+3. REBUILD (air-gapped machine)
+
+   Choose a folder on local disk with about 37 GB free (35 GB for the result
+   plus 2 GB while a piece is copied). Start from that folder, not from the
+   disc, so the disc can be ejected:
+
+     cd /srv
+     bash /run/media/$USER/<disc label>/reassemble.sh --disc /run/media/$USER/<disc label> --to /srv
+
+   The script copies each piece to disk, checks it, unpacks it and deletes
+   the copy. When it needs the next disc it asks: eject, insert the next
+   disc, wait for it to mount, and press Enter. If the new disc mounts under
+   a different folder (its label differs), type that folder instead of
+   pressing Enter. Type q to stop; nothing partial is kept, so run it again.
+
+   If a piece fails its checksum, the script stops and names it. Re-burn
+   that piece (or re-download it) and run the script again from the start.
+
+   Alternative: copy all pieces from all discs into one folder on disk
+   first, then:
+
+     bash /that/folder/reassemble.sh --from /that/folder --to /srv
+
+   This needs about 70 GB free (pieces plus result). Delete the pieces after.
+
+4. INSTALL
+
+   When the script prints "Done: ... complete and verified", follow
+   /srv/osii-image-dist/README.md:
+
+     cd /srv/osii-image-dist
+     docker load -i osii-airgap-e38340f.tar
+     ./run-osii.sh
+
+   Then open http://localhost:5173 on that machine.

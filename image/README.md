@@ -12,6 +12,7 @@ These files build `osii-airgap:<commit>`, a Docker image on Iron Bank's tesserac
 | `osii-start` | Container entry point: starts Ollama and OSII, and stops both cleanly |
 | `export-models.sh` | Copies chosen Ollama models from an existing Ollama folder or volume into the models folder that ships with the image |
 | `dist/` | The README and launch script for the transfer folder |
+| `release/` | `make-pieces.sh` cuts the transfer folder into 2000 MB pieces for a GitHub release and DVDs. `reassemble.sh` and `REASSEMBLE.txt` rebuild it on the air-gapped machine, one disc at a time, with bash, tar and coreutils only. |
 
 ## Build
 
@@ -36,6 +37,14 @@ docker save -o ../osii-image-dist/osii-airgap-e38340f.tar osii-airgap:e38340f
 ```
 
 Then copy `dist/README.md` and `dist/run-osii.sh` into the transfer folder, and write its `SHA256SUMS`.
+
+To publish it as pieces (see the `image-e38340f` release):
+
+```bash
+UPLOAD_CMD='gh release upload image-e38340f "$1" --repo wizardookami/osii-airgap-eval' release/make-pieces.sh ../osii-image-dist ../pieces 2000M
+```
+
+Then upload `PIECES.txt`, `release/reassemble.sh` and `release/REASSEMBLE.txt` to the same release.
 
 ## Notes
 

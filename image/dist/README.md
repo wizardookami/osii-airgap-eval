@@ -42,7 +42,9 @@ docker info | grep -i runtimes
 
 ## Install
 
-Copy this folder to the machine, then:
+If you received this folder as numbered pieces (`osii-dist.part-*` from the GitHub release or on DVDs), rebuild it first with `reassemble.sh`, following `REASSEMBLE.txt`. The script checks every piece and every file.
+
+Otherwise, copy this folder to the machine. Then:
 
 ```bash
 sha256sum -c SHA256SUMS

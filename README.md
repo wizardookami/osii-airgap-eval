@@ -2,7 +2,7 @@
 
 This repository has the plan for installing [sandialabs/OSII](https://github.com/sandialabs/OSII) (commit `3e8054b`) on an air-gapped system. It also has the tests run to choose which models and OCR tools to carry there.
 
-To run OSII from a prebuilt image instead of installing it, see [`image/`](image/) and [`image/dist/README.md`](image/dist/README.md).
+To run OSII from a prebuilt image instead of installing it, see [`image/`](image/) and [`image/dist/README.md`](image/dist/README.md). The built image and its models are attached to the [`image-e38340f` release](https://github.com/wizardookami/osii-airgap-eval/releases/tag/image-e38340f) as 2000 MB pieces for DVD transfer; [`image/release/REASSEMBLE.txt`](image/release/REASSEMBLE.txt) explains how to download, burn and rebuild them.
 
 Start with these two:
 
