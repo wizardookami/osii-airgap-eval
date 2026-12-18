@@ -2,6 +2,8 @@
 
 This repository has the plan for installing [sandialabs/OSII](https://github.com/sandialabs/OSII) (commit `3e8054b`) on an air-gapped system. It also has the tests run to choose which models and OCR tools to carry there.
 
+To run OSII from a prebuilt image instead of installing it, see [`image/`](image/) and [`image/dist/README.md`](image/dist/README.md).
+
 Start with these two:
 
 - **Install plan:** [`airgap-install/OSII-AIRGAP-PLAN.txt`](airgap-install/OSII-AIRGAP-PLAN.txt) covers the download, transfer, install and restart steps, using the premade wheelhouse method.
@@ -22,6 +24,7 @@ Start with these two:
 | `airgap-install/premade/osii-files/` | Changed OSII files for the Nemotron option and for turning thinking off (plan step 3.4) |
 | `airgap-install/premade/osii-lan-proxy.mjs` | Optional proxy so other machines can open the dashboard (plan step 3.11) |
 | [`airgap-install/superseded/`](airgap-install/superseded/) | Earlier plans kept for reference: the uv-cache email method, wheelhouse notes and test steps, the RHEL 8 native install, and an older UBI 8 Dockerfile that needed AppStream. Replaced by the plan above. |
+| [`image/`](image/) | Build files for the ready-to-launch Iron Bank image of OSII `main` (commit `e38340f`), and the README and launch script that ship with it. The built image and models aren't stored here. |
 | [`report/`](report/) | The test report (Markdown export) |
 | [`test-container/`](test-container/) | The test container: `setup.sh`, the changed OSII files and `osii-test-changes.patch`. It includes the LAN-access changes, which are for testing only and are not part of the install plan. |
 | [`nemotron-parse-server/`](nemotron-parse-server/) | The Nemotron server as run on the test host, with its README |

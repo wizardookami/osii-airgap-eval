@@ -1,0 +1,53 @@
+#!/bin/bash
+# Container entry point: start Ollama (models in /models), then OSII.
+# docker stop (SIGTERM) or Ctrl+C (SIGINT) stops both cleanly.
+#
+# Launch settings (docker run -e):
+#   OSII_OLLAMA_PORT       Ollama port, default 11434 (use another if the host
+#                          already runs Ollama there; OLLAMA_BASE_URL follows it)
+#   OLLAMA_CONTEXT_LENGTH  default 32768 (suits a 48 GB GPU; use 8192 on 24 GB)
+#   OSII_EXTERNAL_OLLAMA   set to a URL to use an Ollama outside the container
+#   OSII_PRELOAD_MODELS    space-separated models to load at start (default: chat + embedding)
+set -uo pipefail
+mkdir -p /data/source /data/osii-data /data/logs
+
+port=${OSII_OLLAMA_PORT:-11434}
+ollama_pid=
+if [ -n "${OSII_EXTERNAL_OLLAMA:-}" ]; then
+  export OLLAMA_BASE_URL="$OSII_EXTERNAL_OLLAMA"
+else
+  export OLLAMA_HOST=127.0.0.1:$port OLLAMA_BASE_URL=http://127.0.0.1:$port
+  export OLLAMA_CONTEXT_LENGTH=${OLLAMA_CONTEXT_LENGTH:-32768} OLLAMA_KEEP_ALIVE=${OLLAMA_KEEP_ALIVE:--1} OLLAMA_MAX_LOADED_MODELS=${OLLAMA_MAX_LOADED_MODELS:-2}
+  ollama serve >> /data/logs/ollama.log 2>&1 &
+  ollama_pid=$!
+  for _ in $(seq 1 60); do curl -fs "$OLLAMA_BASE_URL/api/version" > /dev/null && break; sleep 1; done
+  echo "[osii-start] Ollama $(curl -fs "$OLLAMA_BASE_URL/api/version") on $OLLAMA_BASE_URL; models:"
+  ollama list | sed 's/^/  /'
+fi
+
+chat_model=${OLLAMA_CHAT_MODEL:-$(sed -n 's/^OLLAMA_CHAT_MODEL=//p' /opt/osii/OSII/.env)}
+embed_model=${OLLAMA_EMBEDDING_MODEL:-$(sed -n 's/^OLLAMA_EMBEDDING_MODEL=//p' /opt/osii/OSII/.env)}
+for m in ${OSII_PRELOAD_MODELS:-$embed_model $chat_model}; do
+  ( curl -fs -m 900 "$OLLAMA_BASE_URL/api/generate" -d "{\"model\":\"$m\",\"keep_alive\":-1}" > /dev/null \
+    || curl -fs -m 900 "$OLLAMA_BASE_URL/api/embed" -d "{\"model\":\"$m\",\"input\":\"warmup\",\"keep_alive\":-1}" > /dev/null ) \
+    && echo "[osii-start] loaded $m" || echo "[osii-start] could not load $m (is it in /models?)" &
+done
+
+export PYTHONUNBUFFERED=1
+cd /opt/osii/OSII
+setsid make dev < /dev/null &
+osii_pid=$!
+
+stop() {
+  echo "[osii-start] stopping"
+  kill -INT -- "-$osii_pid" 2>/dev/null
+  for _ in $(seq 1 30); do kill -0 "$osii_pid" 2>/dev/null || break; sleep 1; done
+  kill -KILL -- "-$osii_pid" 2>/dev/null
+  [ -n "$ollama_pid" ] && kill "$ollama_pid" 2>/dev/null
+  exit 0
+}
+trap stop TERM INT
+wait "$osii_pid"
+status=$?
+[ -n "$ollama_pid" ] && kill "$ollama_pid" 2>/dev/null
+exit $status

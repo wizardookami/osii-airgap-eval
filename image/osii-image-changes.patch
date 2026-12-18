@@ -1,0 +1,230 @@
+diff --git a/osii-core/osii/domain/artifacts/extraction_variants.py b/osii-core/osii/domain/artifacts/extraction_variants.py
+index f19847e..ae91090 100644
+--- a/osii-core/osii/domain/artifacts/extraction_variants.py
++++ b/osii-core/osii/domain/artifacts/extraction_variants.py
+@@ -360,7 +360,7 @@ def extract_document_variant(
+             meta["file"]["mime"], meta["hash"]["sha256"], meta["file"]["size_bytes"],
+             {**meta.get("meta", {}), **{key: meta["file"][key] for key in ("mtime_utc", "birthtime_utc") if key in meta["file"]}})
+         saved = SidecarProcessingCommitter(osii_root).commit(ProcessingCommit(request_id, file_id, request, response,
+-            descriptor, source=source, make_primary=bool(promote), text_separator="",
++            descriptor, source=source, make_primary=bool(promote), text_separator="\n\n",  # image change: matches remote.py
+             provenance={**provenance.get("config", {}), "expert_context": expert_context,
+                         "expert_context_supplied": bool(expert_context)}))
+         return {**result, **saved.result}
+diff --git a/osii-core/osii/processors/remote.py b/osii-core/osii/processors/remote.py
+index 70b1c84..52ee18f 100644
+--- a/osii-core/osii/processors/remote.py
++++ b/osii-core/osii/processors/remote.py
+@@ -52,6 +52,7 @@ from osii.extraction.common import (
+     update_provenance,
+ )
+ from osii.processor_sdk.document_metadata import DocumentMetadata
++from osii.domain.storage.objects import append_text_file
+ 
+ 
+ def _commit_input(root: Path, file_id: str) -> InputRevision:
+@@ -257,7 +258,8 @@ class RemoteExtractor:
+         self.version = descriptor["version"]
+         self.display_name = descriptor["display_name"]
+         self.description = descriptor["description"]
+-        self._client = ProcessorClient(self.base_url)
++        # Image change: OCR of a long scanned PDF runs far past the 120 s default.
++        self._client = ProcessorClient(self.base_url, timeout=float(os.environ.get("OSII_EXTRACTION_TIMEOUT_SECONDS", "7200")))
+ 
+     def describe(self) -> dict[str, Any]:
+         return dict(self._descriptor)
+@@ -326,6 +328,9 @@ class RemoteExtractor:
+                 raise RuntimeError(detail)
+             state.units_attempted = len(response.segments)
+             for index, segment in enumerate(response.segments, start=1):
++                if index > 1:
++                    # Image change: keep extractor blocks apart in text.txt (outside every segment span).
++                    append_text_file(osii_store, doc_ctx["file_id"], "\n\n")
+                 persist_segment(
+                     osii_store=osii_store,
+                     doc_ctx=doc_ctx,
+@@ -391,7 +396,8 @@ class RemoteSynthesizer:
+         self.version = descriptor["version"]
+         self.display_name = descriptor["display_name"]
+         self.description = descriptor["description"]
+-        self._client = ProcessorClient(self.base_url)
++        # Image change: summaries of long documents run past the 120 s default.
++        self._client = ProcessorClient(self.base_url, timeout=float(os.environ.get("OSII_SYNTHESIS_TIMEOUT_SECONDS", "1800")))
+ 
+     def describe(self) -> dict[str, Any]:
+         return dict(self._descriptor)
+diff --git a/osii-core/osii/rag/generation.py b/osii-core/osii/rag/generation.py
+index 289e462..98e2278 100644
+--- a/osii-core/osii/rag/generation.py
++++ b/osii-core/osii/rag/generation.py
+@@ -1,3 +1,5 @@
++import os
++
+ import requests
+ 
+ from osii.rag.config import ChatSettings
+@@ -45,6 +47,12 @@ def run_chat_completion(
+                         max_tokens=settings.chat_max_tokens)
+ 
+ 
++def _ollama_think() -> dict:
++    """Image change: honor OSII_OLLAMA_THINK here too (chat calls Ollama directly, not through the bridge)."""
++    think = os.environ.get("OSII_OLLAMA_THINK", "").strip().lower()
++    return {} if not think else {"think": {"false": False, "true": True}.get(think, think)}
++
++
+ def run_messages(*, provider: str, settings: ChatSettings, model: str,
+                  messages: list[dict], max_tokens: int) -> str:
+     """Generate a bounded Markdown artifact using the configured chat connection."""
+@@ -56,8 +64,9 @@ def run_messages(*, provider: str, settings: ChatSettings, model: str,
+                 "stream": False,
+                 "messages": messages,
+                 "options": {"num_predict": max_tokens},
++                **_ollama_think(),
+             },
+-            timeout=120,
++            timeout=float(os.environ.get("OSII_CHAT_TIMEOUT_SECONDS", "600")),
+         )
+         response.raise_for_status()
+         return (response.json().get("message", {}).get("content") or "").strip() or "[EMPTY_MODEL_OUTPUT]"
+@@ -89,7 +98,7 @@ def complete_experiment_messages(*, provider: str, settings: ChatSettings, model
+         try:
+             response = requests.post(f"{settings.ollama_base_url}/api/chat",
+                 json={"model": model, "stream": False, "format": "json", "messages": messages,
+-                      "options": {"num_predict": max_tokens}}, timeout=(5, 30))
++                      "options": {"num_predict": max_tokens}, **_ollama_think()}, timeout=(5, 30))
+             response.raise_for_status()
+             data = response.json()
+             return str(data.get("message", {}).get("content") or ""), {
+diff --git a/osii-core/services/model-provider-bridge/app/main.py b/osii-core/services/model-provider-bridge/app/main.py
+index 25d8f46..23e418f 100644
+--- a/osii-core/services/model-provider-bridge/app/main.py
++++ b/osii-core/services/model-provider-bridge/app/main.py
+@@ -17,6 +17,12 @@ from fastapi import FastAPI, Header, HTTPException
+ from pydantic import BaseModel, Field
+ 
+ from app.env_credentials import resolve_secret
++
++# Image changes: longer model calls for large models on long documents, and
++# OSII_OLLAMA_THINK (false/true/low/medium/high) sent as Ollama's "think" option.
++MODEL_CALL_TIMEOUT = float(os.environ.get("OSII_MODEL_CALL_TIMEOUT_SECONDS", "900"))
++_think = os.environ.get("OSII_OLLAMA_THINK", "").strip().lower()
++OLLAMA_THINK = {} if not _think else {"think": {"false": False, "true": True}.get(_think, _think)}
+ from app.ollama_context import (
+     OllamaPromptIncomplete,
+     complete_document_chat,
+@@ -276,7 +282,7 @@ class ProviderSynthesizer(Synthesizer):
+ 
+         def complete(messages, *, metadata=False):
+             if self.provider == "ollama":
+-                provider_payload = {"model": model, "messages": messages, "stream": False, "options": {"num_predict": max_tokens, "temperature": temperature}}
++                provider_payload = {"model": model, "messages": messages, "stream": False, "options": {"num_predict": max_tokens, "temperature": temperature}, **OLLAMA_THINK}
+                 if metadata:
+                     from osii.processor_sdk import DocumentMetadata
+                     fields = ("descriptive_title", "title", "author", "date", "agency", "document_type")
+@@ -287,7 +293,7 @@ class ProviderSynthesizer(Synthesizer):
+                 try:
+                     payload = complete_document_chat(
+                         lambda body: CLIENTS["ollama"].request(
+-                            "POST", "/api/chat", payload=body, timeout=180, capability="synthesis"
++                            "POST", "/api/chat", payload=body, timeout=MODEL_CALL_TIMEOUT, capability="synthesis"
+                         ),
+                         provider_payload,
+                     )
+@@ -297,7 +303,7 @@ class ProviderSynthesizer(Synthesizer):
+                     raise
+                 markdown = payload.get("message", {}).get("content", "")
+             else:
+-                payload = CLIENTS[self.provider].request("POST", "/chat/completions", payload={"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}, timeout=180, capability="synthesis")
++                payload = CLIENTS[self.provider].request("POST", "/chat/completions", payload={"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}, timeout=MODEL_CALL_TIMEOUT, capability="synthesis")
+                 choices = payload.get("choices") or []
+                 markdown = choices[0].get("message", {}).get("content", "") if choices else ""
+                 if (choices and choices[0].get("finish_reason") == "length"
+@@ -335,7 +341,7 @@ class DocumentMetadataEnricher(Enricher):
+         response = requests.post(context.gateway_url.rstrip("/") + "/chat/completions",
+             headers={"Authorization": "Bearer " + context.token},
+             json={"model": context.bindings["chat"], "messages": [{"role": "user", "content": metadata_prompt(text, "")}],
+-                  "max_tokens": 1600, "temperature": 0}, timeout=180)
++                  "max_tokens": 1600, "temperature": 0}, timeout=MODEL_CALL_TIMEOUT)
+         response.raise_for_status()
+         content = response.json()["choices"][0]["message"]["content"]
+         metadata = parse_document_metadata(content, text=text, model=context.bindings["chat"])
+@@ -543,14 +549,14 @@ def gateway_chat(
+         options = {"num_predict": request.max_tokens}
+         if request.temperature is not None:
+             options["temperature"] = request.temperature
+-        provider_payload = {"model": actual_model, "messages": request.messages, "stream": False, "options": options}
++        provider_payload = {"model": actual_model, "messages": request.messages, "stream": False, "options": options, **OLLAMA_THINK}
+         if isinstance(response_format, JsonSchemaResponseFormat):
+             provider_payload["format"] = response_format.json_schema.schema_
+         elif response_format and response_format.type == "json_object":
+             provider_payload["format"] = "json"
+         try:
+             payload = complete_document_chat(
+-                lambda body: _gateway_request(client, "POST", "/api/chat", payload=body, timeout=180),
++                lambda body: _gateway_request(client, "POST", "/api/chat", payload=body, timeout=MODEL_CALL_TIMEOUT),
+                 provider_payload,
+             )
+         except OllamaPromptIncomplete as exc:
+@@ -583,7 +589,7 @@ def gateway_chat(
+         provider_payload["temperature"] = request.temperature
+     if response_format is not None:
+         provider_payload["response_format"] = response_format.model_dump(by_alias=True, exclude_none=True)
+-    payload = _gateway_request(client, "POST", "/chat/completions", payload=provider_payload, timeout=180)
++    payload = _gateway_request(client, "POST", "/chat/completions", payload=provider_payload, timeout=MODEL_CALL_TIMEOUT)
+     payload["osii"] = {"connection": alias, "provider_type": provider_type}
+     return payload
+ 
+@@ -624,9 +630,9 @@ def chat(provider: str, request: ChatRequest) -> dict[str, Any]:
+         raise HTTPException(status_code=404, detail="Unknown provider")
+     model = request.model or _model(provider, "chat")
+     if provider == "ollama":
+-        payload = CLIENTS[provider].request("POST", "/api/chat", payload={"model": model, "messages": request.messages, "stream": False}, timeout=180, capability="chat")
++        payload = CLIENTS[provider].request("POST", "/api/chat", payload={"model": model, "messages": request.messages, "stream": False, **OLLAMA_THINK}, timeout=MODEL_CALL_TIMEOUT, capability="chat")
+         content = payload.get("message", {}).get("content", "")
+         return {"model": model, "provider": provider, "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}]}
+-    payload = CLIENTS[provider].request("POST", "/chat/completions", payload={"model": model, "messages": request.messages, "max_tokens": request.max_tokens}, timeout=180, capability="chat")
++    payload = CLIENTS[provider].request("POST", "/chat/completions", payload={"model": model, "messages": request.messages, "max_tokens": request.max_tokens}, timeout=MODEL_CALL_TIMEOUT, capability="chat")
+     payload["provider"] = provider
+     return payload
+diff --git a/osii-dashboard/dashboard/src/features/files/components/GroundedSegmentEditor.tsx b/osii-dashboard/dashboard/src/features/files/components/GroundedSegmentEditor.tsx
+index ed1b0d5..af25c26 100644
+--- a/osii-dashboard/dashboard/src/features/files/components/GroundedSegmentEditor.tsx
++++ b/osii-dashboard/dashboard/src/features/files/components/GroundedSegmentEditor.tsx
+@@ -144,6 +144,8 @@ export function GroundedSegmentEditor({
+     return () => { window.removeEventListener("beforeunload", warn); onEditingChange?.(false); };
+   }, [isEditing, onEditingChange]);
+   const segmentRefs = useRef<Record<string, HTMLElement | null>>({});
++  // Image change: the segment whose page was last jumped to, so Previous/Next segments can page away from it.
++  const jumpedToSegmentId = useRef<string | null>(null);
+   useEffect(() => {
+     if (isEditing) return;
+     const editedById = new Map(
+@@ -157,6 +159,7 @@ export function GroundedSegmentEditor({
+ 
+     setDraftSegments(next);
+     setSegmentPage(0);
++    jumpedToSegmentId.current = null;
+   }, [baseSegments, editedQuery.data?.segments, readOnly, showEdits, isEditing]);
+ 
+   const matchingSegments = useMemo(() => {
+@@ -185,10 +188,17 @@ export function GroundedSegmentEditor({
+ 
+   useEffect(() => {
+     const targetId = activeSearchSegmentId || activeSegmentId;
+-    if (!targetId) return;
++    if (!targetId) { jumpedToSegmentId.current = null; return; }
+ 
+     const targetIndex = draftSegments.findIndex(segment => segment.id === targetId);
+-    if (targetIndex >= 0 && Math.floor(targetIndex / segmentPageSize) !== segmentPage) { setSegmentPage(Math.floor(targetIndex / segmentPageSize)); return; }
++    if (targetIndex < 0) return;
++    const targetPage = Math.floor(targetIndex / segmentPageSize);
++    // Jump to the selected segment's page only when the selection changes, not when the user pages.
++    if (jumpedToSegmentId.current !== targetId) {
++      jumpedToSegmentId.current = targetId;
++      if (targetPage !== segmentPage) { setSegmentPage(targetPage); return; }
++    }
++    if (targetPage !== segmentPage) return;
+     const node = segmentRefs.current[targetId];
+     if (node) {
+       node.scrollIntoView({

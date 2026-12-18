@@ -1,0 +1,26 @@
+#!/bin/bash
+# Build-time only: start OSII once with network so make dev builds every Python
+# environment and installs the dashboard packages, wait until it is ready, stop.
+# Library data goes to a scratch folder that is removed afterward.
+set -euo pipefail
+export OSII_RUNTIME_DIR=/tmp/osii-warm/osii-data OSII_SOURCE_DIR=/tmp/osii-warm/source PYTHONUNBUFFERED=1
+mkdir -p "$OSII_RUNTIME_DIR" "$OSII_SOURCE_DIR"
+cd /opt/osii/OSII
+setsid make dev > /tmp/osii-warm/make-dev.log 2>&1 < /dev/null &
+pid=$!
+ready=0
+for _ in $(seq 1 360); do
+  if grep -q '\[ready\]' /tmp/osii-warm/make-dev.log \
+     || { curl -fs -m 5 -o /dev/null http://127.0.0.1:8511/health && curl -fs -m 5 -o /dev/null http://127.0.0.1:5173/; }; then ready=1; break; fi
+  if ! kill -0 "$pid" 2>/dev/null; then break; fi
+  sleep 5
+done
+kill -INT -- "-$pid" 2>/dev/null || true
+for _ in $(seq 1 60); do kill -0 "$pid" 2>/dev/null || break; sleep 1; done
+kill -KILL -- "-$pid" 2>/dev/null || true
+cat /tmp/osii-warm/make-dev.log | grep -v '^\s*$' | tail -40
+if [ "$ready" != 1 ]; then echo "osii-warmup: OSII did not reach [ready]" >&2; exit 1; fi
+# Keep uv's cache: each start re-checks OSII's own packages and needs the build
+# tools stored there. The npm cache is not needed once node_modules is installed.
+rm -rf /tmp/osii-warm /opt/osii/npm-cache
+echo "osii-warmup: OK"
